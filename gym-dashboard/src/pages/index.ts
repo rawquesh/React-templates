@@ -1,0 +1,13 @@
+export { Dashboard } from './Dashboard';
+export { Members } from './Members';
+export { Attendance } from './Attendance';
+export { MembershipPlans } from './MembershipPlans';
+export { Trainers } from './Trainers';
+export { ClassesSchedule } from './ClassesSchedule';
+export { Payments } from './Payments';
+export { Reports } from './Reports';
+export { Branches } from './Branches';
+export { Announcements } from './Announcements';
+export { SettingsPage } from './Settings';
+export { HelpSupport } from './HelpSupport';
+export { LoginPage } from './LoginPage';

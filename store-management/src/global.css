@@ -1,0 +1,235 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: Inter, sans-serif;
+
+  /* Primary */
+  --color-primary: #2563eb;
+  --color-primary-hover: #1d4ed8;
+  --color-primary-soft: #eff6ff;
+  --color-primary-border: #bfdbfe;
+  --color-primary-text: #ffffff;
+
+  /* Surface & Background */
+  --color-surface: #ffffff;
+  --color-bg: #f8fafc;
+  --color-bg-alt: #f1f5f9;
+
+  /* Borders */
+  --color-border: #e2e8f0;
+  --color-border-hover: #cbd5e1;
+
+  /* Text */
+  --color-text: #0f172a;
+  --color-text-secondary: #475569;
+  --color-text-muted: #94a3b8;
+  --color-text-inverse: #ffffff;
+
+  /* Status Colors */
+  --color-success: #16a34a;
+  --color-success-soft: #f0fdf4;
+  --color-success-text: #15803d;
+  --color-warning: #d97706;
+  --color-warning-soft: #fffbeb;
+  --color-warning-text: #b45309;
+  --color-danger: #dc2626;
+  --color-danger-soft: #fef2f2;
+  --color-danger-text: #b91c1c;
+  --color-info: #0891b2;
+  --color-info-soft: #ecfeff;
+  --color-info-text: #0e7490;
+
+  /* Neutral Scale */
+  --color-neutral-50: #f8fafc;
+  --color-neutral-100: #f1f5f9;
+  --color-neutral-200: #e2e8f0;
+  --color-neutral-300: #cbd5e1;
+  --color-neutral-400: #94a3b8;
+  --color-neutral-500: #64748b;
+  --color-neutral-600: #475569;
+  --color-neutral-700: #334155;
+  --color-neutral-800: #1e293b;
+  --color-neutral-900: #0f172a;
+
+  /* Sidebar defaults */
+  --color-sidebar-bg: #0f172a;
+  --color-sidebar-hover: #1e293b;
+  --color-sidebar-active: #1d4ed8;
+  --color-sidebar-text: #94a3b8;
+  --color-sidebar-text-active: #ffffff;
+  --color-sidebar-border: #1e293b;
+
+  /* Layout */
+  --sidebar-width: 256px;
+  --sidebar-collapsed: 72px;
+  --header-height: 64px;
+
+  /* Border Radius */
+  --radius-sm: 6px;
+  --radius: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: var(--color-primary);
+  color: var(--color-primary-text);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-neutral-300);
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-neutral-400);
+}
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* ============================================================
+   Theme: Sidebar Light (light sidebar, light pages)
+   ============================================================ */
+[data-theme='sidebar-light'] {
+  --color-sidebar-bg: #ffffff;
+  --color-sidebar-hover: #f1f5f9;
+  --color-sidebar-active: #2563eb;
+  --color-sidebar-text: #64748b;
+  --color-sidebar-text-active: #ffffff;
+  --color-sidebar-border: #e2e8f0;
+}
+
+/* ============================================================
+   Theme: Dark Mode (dark sidebar, dark pages)
+   ============================================================ */
+[data-theme='dark'] {
+  --color-surface: #1e293b;
+  --color-bg: #0f172a;
+  --color-bg-alt: #1e293b;
+  --color-border: #334155;
+  --color-border-hover: #475569;
+  --color-text: #f1f5f9;
+  --color-text-secondary: #94a3b8;
+  --color-text-muted: #64748b;
+  --color-text-inverse: #0f172a;
+
+  --color-neutral-50: #1e293b;
+  --color-neutral-100: #334155;
+  --color-neutral-200: #475569;
+  --color-neutral-300: #64748b;
+  --color-neutral-400: #94a3b8;
+  --color-neutral-500: #cbd5e1;
+
+  --color-sidebar-bg: #0f172a;
+  --color-sidebar-hover: #1e293b;
+  --color-sidebar-active: #1d4ed8;
+  --color-sidebar-text: #94a3b8;
+  --color-sidebar-text-active: #ffffff;
+  --color-sidebar-border: #334155;
+
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.3);
+  --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.4), 0 1px 2px -1px rgb(0 0 0 / 0.4);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.4), 0 2px 4px -2px rgb(0 0 0 / 0.4);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.4), 0 4px 6px -4px rgb(0 0 0 / 0.4);
+}
+
+/* Dark theme: override bg-white to use surface color */
+[data-theme='dark'] .bg-white {
+  background-color: var(--color-surface) !important;
+}
+
+[data-theme='dark'] .bg-\[white\] {
+  background-color: var(--color-surface) !important;
+}
+
+[data-theme='dark'] .text-black {
+  color: var(--color-text) !important;
+}
+
+/* Dark theme: override white border to use surface border */
+[data-theme='dark'] .border-white {
+  border-color: var(--color-border) !important;
+}
+
+/* Dark theme: override white text used on dark elements to keep it white */
+[data-theme='dark'] .text-white {
+  color: #ffffff !important;
+}
+
+/* Dark theme: bg-white with opacity variants - blend surface with white at given alpha */
+[data-theme='dark'] .bg-white\/10 { background-color: color-mix(in srgb, var(--color-surface) 10%, transparent) !important; }
+[data-theme='dark'] .bg-white\/20 { background-color: color-mix(in srgb, var(--color-surface) 20%, transparent) !important; }
+[data-theme='dark'] .bg-white\/90 { background-color: color-mix(in srgb, var(--color-surface) 90%, transparent) !important; }
+[data-theme='dark'] .bg-white\/\[90\%\] { background-color: color-mix(in srgb, var(--color-surface) 90%, transparent) !important; }
+
+/* Dark theme: bg-neutral-50 should also use surface for near-white backgrounds */
+[data-theme='dark'] .bg-\[var\(--color-neutral-50\)\] {
+  background-color: var(--color-surface) !important;
+}
+
+/* Dark theme: dark text on light backgrounds fallback */
+[data-theme='dark'] .text-\[var\(--color-neutral-900\)\] {
+  color: var(--color-text) !important;
+}
+
+[data-theme='dark'] body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+}
+
+[data-theme='dark'] ::-webkit-scrollbar-track {
+  background: var(--color-bg);
+}
+
+[data-theme='dark'] ::-webkit-scrollbar-thumb {
+  background: var(--color-neutral-600);
+}
+
+[data-theme='dark'] ::-webkit-scrollbar-thumb:hover {
+  background: var(--color-neutral-500);
+}
