@@ -24,11 +24,10 @@
 
       nav {
         width: var(--sidebar-width);
-        background: #fff;
+        background: var(--primary-color);
         height: 100vh;
         position: fixed;
         overflow-y: auto;
-        border-right: 1px solid #ddd;
         display: flex;
         flex-direction: column;
         box-sizing: border-box;
@@ -41,7 +40,7 @@
       }
 
       nav h1 {
-        color: var(--primary-color);
+        color: #fff;
         margin-top: 0;
         font-size: 1.5rem;
         text-align: center;
@@ -58,7 +57,7 @@
 
       nav ul li a {
         text-decoration: none;
-        color: #555;
+        color: #fff;
         display: block;
         padding: 8px 12px;
         border-radius: 6px;
@@ -67,42 +66,42 @@
 
       nav ul li a:hover,
       nav ul li a.active {
-        background-color: rgba(37, 99, 235, 0.1);
-        color: var(--primary-color);
+        background-color: rgba(255, 255, 255, 0.2);
         font-weight: bold;
       }
 
       .sidebar-footer {
         padding: 16px;
         font-size: 0.75rem;
-        color: #737373;
-        border-top: 1px solid #e5e5e5;
-        background-color: rgba(244, 244, 245, 0.5);
+        color: rgba(255, 255, 255, 0.8);
+        border-top: 1px solid rgba(255, 255, 255, 0.2);
         display: flex;
         flex-direction: column;
         gap: 8px;
       }
 
-      .sidebar-footer p {
-        margin: 0;
+      .sidebar-footer .agency-name {
+        font-weight: 700;
+        color: #fff;
+        font-size: 0.85rem;
+        margin-bottom: 6px;
       }
 
-      .sidebar-footer .footer-title {
-        font-weight: 600;
-        color: #000;
-        margin-bottom: 4px;
+      .sidebar-footer .agency-desc {
+        color: rgba(255, 255, 255, 0.75);
+        line-height: 1.5;
+        margin: 0 0 8px;
+        font-size: 0.7rem;
       }
 
-      .sidebar-footer .space-y-1 > * + * {
-        margin-top: 4px;
-      }
-
-      .sidebar-footer .opacity-70 {
-        opacity: 0.7;
+      .sidebar-footer .agency-link {
+        color: #fff;
+        text-decoration: none;
+        font-size: 0.75rem;
       }
 
       .sidebar-footer a {
-        color: var(--primary-color);
+        color: #fff;
         text-decoration: none;
       }
 
@@ -182,8 +181,6 @@
           width: 100%;
           height: auto;
           position: relative;
-          border-right: none;
-          border-bottom: 1px solid #ddd;
         }
         main {
           margin-left: 0;
@@ -197,7 +194,7 @@
       <div class="nav-content">
         <div style="text-align: center; padding: 20px 0">
           <h1 style="margin: 0; font-size: 24px">[PROJECT_NAME]</h1>
-          <p style="margin: 4px 0 0; font-size: 0.8rem; color: #888">Documentation</p>
+          <p style="margin: 4px 0 0; font-size: 0.8rem; color: rgba(255,255,255,0.7)">Documentation</p>
         </div>
 
         <ul>
@@ -208,10 +205,12 @@
       </div>
 
       <div class="sidebar-footer">
-        <div class="space-y-1">
-          <p class="opacity-70" style="margin-top: 8px">Need help or custom features?</p>
-          <a href="#" target="_blank">Get Support</a>
-        </div>
+        <span class="agency-name">Blue Touch</span>
+        <p class="agency-desc">
+          A software development agency building custom mobile and web applications. Trusted by 70+ clients with a 99%
+          success rate, we build scalable apps using Flutter, React, and NodeJS. Full source code ownership included.
+        </p>
+        <a href="https://bluetouch.dev/" target="_blank" class="agency-link">Visit bluetouch.dev &rarr;</a>
       </div>
     </nav>
 
@@ -220,7 +219,7 @@
         <h1>Documentation</h1>
         <p>
           <strong>[PROJECT_NAME]</strong> is a production-ready web application built with <strong>React / Vite</strong>.
-          [ONE_LINE_DESCRIPTION]
+          [PROJECT_DESCRIPTION — Add a detailed description of your project here. Include what the app does, who it's for, and what makes it stand out.]
         </p>
       </header>
 

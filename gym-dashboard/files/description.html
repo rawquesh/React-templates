@@ -1,57 +1,302 @@
-<p>
-  <strong>FitCore Admin</strong> is a production-ready, premium React + Vite dashboard UI template for gym owners and fitness businesses. It features 13 fully designed pages, a complete reusable component system, glassmorphism design, Framer Motion animations, Recharts analytics, and realistic mock data — ready to drop into a real project or use as a polished marketplace product.
-</p>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FitCore Admin — Documentation</title>
+    <style>
+      :root {
+        --primary-color: #2563eb;
+        --text-color: #333;
+        --bg-color: #f9f9f9;
+        --sidebar-width: 280px;
+      }
 
-<h3>Features</h3>
-<ul>
-  <li><strong>13 Complete Pages</strong> – Dashboard, Members, Attendance, Membership Plans, Trainers, Classes &amp; Schedule, Payments, Reports, Branches, Announcements, Settings, Help, and Login. Every page is fully designed and functional.</li>
-  <li><strong>Premium Glassmorphism Design</strong> – Translucent cards, backdrop-blur effects, soft borders, layered depth, and a refined blue-led color system inspired by Apple, Linear, and Stripe.</li>
-  <li><strong>Three Theme Modes</strong> – Light sidebar, dark sidebar, and full dark mode — all switchable via an inline popover in the header. CSS custom properties power the entire design token system.</li>
-  <li><strong>Rich Analytics &amp; Charts</strong> – Built with Recharts: area charts, bar charts, pie/donut charts, line charts, and dual-axis overlays for attendance trends, revenue, membership growth, class occupancy, and more.</li>
-  <li><strong>Framer Motion Animations</strong> – Staggered KPI card entrances, page transitions, sidebar collapse/expand, animated nav indicator, modal/drawer slide-ins, hover lifts, skeleton shimmers, and toast notifications.</li>
-  <li><strong>15 Reusable UI Components</strong> – Button, Card, Badge, Avatar, Input, Select, Modal, Dialog, DropdownMenu, Tabs, Progress, Skeleton, Tooltip, Toast, EmptyState — all built on Radix UI primitives with consistent glassmorphism styling.</li>
-  <li><strong>Realistic Mock Data</strong> – 30+ members, 5 plans, 10+ trainers, 12+ classes, 60+ transactions, 4 branches, 90-day attendance records, and 8 chart datasets — everything populated and premium-looking.</li>
-  <li><strong>Collapsible Sidebar</strong> – 256px expanded / 72px icon-only mode with animated labels, grouped navigation, and mobile drawer overlay.</li>
-  <li><strong>Sticky Header</strong> – Page title, expandable search, date range filter, Add New dropdown, notification bell with unread count, theme switcher, and profile menu.</li>
-  <li><strong>Responsive Design</strong> – Desktop with full sidebar, tablet with icon sidebar, mobile with hamburger drawer. Tables adapt, layouts stack, and quality is maintained across all breakpoints.</li>
-  <li><strong>TypeScript Throughout</strong> – Full type safety with interfaces for all entities (members, plans, trainers, classes, payments, branches, attendance).</li>
-  <li><strong>Clean Architecture</strong> – Organized into components/ui, contexts, data, layouts, lib, and pages — scalable folder structure suitable for production use.</li>
-  <li><strong>Settings Page</strong> – 7-tab settings panel covering General, Business, Notifications, Billing, Team, Appearance, and Integrations — all fully designed with toggles, inputs, and preview elements.</li>
-  <li><strong>Trainer &amp; Class Management</strong> – Trainer cards with ratings, specializations, and performance metrics. Weekly calendar grid with class cards, occupancy, and trainer assignment.</li>
-  <li><strong>Payments &amp; Transactions</strong> – Revenue summary cards, transaction table with invoice details, payment method split chart, overdue payments block, and subscription renewals.</li>
-</ul>
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        background-color: var(--bg-color);
+        color: var(--text-color);
+        line-height: 1.6;
+      }
 
-<h3>Demo Links</h3>
-<table>
-  <tr>
-    <td>Live Demo</td>
-    <td><a href="#" target="_blank">Live Demo</a></td>
-  </tr>
-  <tr>
-    <td>Support</td>
-    <td><a href="#">Get Support</a></td>
-  </tr>
-  <tr>
-    <td>Hire Us</td>
-    <td><a href="#">Hire Us</a></td>
-  </tr>
-</table>
+      nav {
+        width: var(--sidebar-width);
+        background: var(--primary-color);
+        height: 100vh;
+        position: fixed;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        box-sizing: border-box;
+      }
 
-<h3>Requirements</h3>
-<ul>
-  <li><a href="https://nodejs.org/" target="_blank">Node.js</a> (v18 or higher)</li>
-</ul>
+      .nav-content {
+        padding: 20px;
+        flex: 1;
+        overflow-y: auto;
+      }
 
-<h3>Installation</h3>
-<p>Install dependencies using pnpm or npm:</p>
-<pre>pnpm i</pre>
-<p>or</p>
-<pre>npm i</pre>
+      nav h1 {
+        color: #fff;
+        margin-top: 0;
+        font-size: 1.5rem;
+        text-align: center;
+      }
 
-<h3>Run the App</h3>
-<p>Start the development server:</p>
-<pre>pnpm run dev</pre>
-<p>or</p>
-<pre>npm run dev</pre>
+      nav ul {
+        list-style: none;
+        padding: 0;
+      }
 
-<p>Open the URL shown in the terminal (e.g., <code>http://localhost:5173</code>) in your browser to view the app.</p>
+      nav ul li {
+        margin-bottom: 10px;
+      }
+
+      nav ul li a {
+        text-decoration: none;
+        color: #fff;
+        display: block;
+        padding: 8px 12px;
+        border-radius: 6px;
+        transition: all 0.3s ease;
+      }
+
+      nav ul li a:hover,
+      nav ul li a.active {
+        background-color: rgba(255, 255, 255, 0.2);
+        font-weight: bold;
+      }
+
+      .sidebar-footer {
+        padding: 16px;
+        font-size: 0.75rem;
+        color: rgba(255, 255, 255, 0.8);
+        border-top: 1px solid rgba(255, 255, 255, 0.2);
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .sidebar-footer .agency-name {
+        font-weight: 700;
+        color: #fff;
+        font-size: 0.85rem;
+        margin-bottom: 6px;
+      }
+
+      .sidebar-footer .agency-desc {
+        color: rgba(255, 255, 255, 0.75);
+        line-height: 1.5;
+        margin: 0 0 8px;
+        font-size: 0.7rem;
+      }
+
+      .sidebar-footer .agency-link {
+        color: #fff;
+        text-decoration: none;
+        font-size: 0.75rem;
+      }
+
+      .sidebar-footer a {
+        color: #fff;
+        text-decoration: none;
+      }
+
+      .sidebar-footer a:hover {
+        text-decoration: underline;
+      }
+
+      main {
+        margin-left: var(--sidebar-width);
+        padding: 40px;
+        flex: 1;
+        max-width: 1000px;
+      }
+
+      header {
+        margin-bottom: 40px;
+        padding-bottom: 20px;
+        border-bottom: 2px solid var(--primary-color);
+      }
+
+      h1,
+      h2,
+      h3 {
+        color: #222;
+      }
+
+      h2 {
+        margin-top: 40px;
+        color: var(--primary-color);
+        border-bottom: 1px solid #eee;
+        padding-bottom: 10px;
+      }
+
+      p,
+      li {
+        font-size: 1rem;
+      }
+
+      code {
+        background: #eee;
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-family: Consolas, monospace;
+        color: #d63384;
+      }
+
+      pre {
+        background: #2d2d2d;
+        color: #f8f8f2;
+        padding: 15px;
+        border-radius: 8px;
+        overflow-x: auto;
+        font-family: Consolas, monospace;
+      }
+
+      .note {
+        background-color: #e7f3fe;
+        border-left: 6px solid var(--primary-color);
+        padding: 15px;
+        margin: 20px 0;
+      }
+
+      footer {
+        margin-top: 60px;
+        padding-top: 20px;
+        border-top: 1px solid #ddd;
+        text-align: center;
+        color: #777;
+        font-size: 0.9rem;
+      }
+
+      @media (max-width: 768px) {
+        body {
+          flex-direction: column;
+        }
+        nav {
+          width: 100%;
+          height: auto;
+          position: relative;
+        }
+        main {
+          margin-left: 0;
+          padding: 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <div class="nav-content">
+        <div style="text-align: center; padding: 20px 0">
+          <h1 style="margin: 0; font-size: 24px">FitCore Admin</h1>
+          <p style="margin: 4px 0 0; font-size: 0.8rem; color: rgba(255,255,255,0.7)">Documentation</p>
+        </div>
+
+        <ul>
+          <li><a href="#overview">Overview</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#pages">Pages</a></li>
+          <li><a href="#requirements">Requirements</a></li>
+          <li><a href="#install">Installation</a></li>
+          <li><a href="#run">Run the App</a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-footer">
+        <span class="agency-name">Blue Touch</span>
+        <p class="agency-desc">
+          A software development agency building custom mobile and web applications. Trusted by 70+ clients with a 99%
+          success rate, we build scalable apps using Flutter, React, and NodeJS. Full source code ownership included.
+        </p>
+        <a href="https://bluetouch.dev/" target="_blank" class="agency-link">Visit bluetouch.dev &rarr;</a>
+      </div>
+    </nav>
+
+    <main>
+      <header id="overview">
+        <h1>FitCore Admin</h1>
+        <p>
+          <strong>FitCore Admin</strong> is a premium, production-ready React admin panel UI template built with
+          <strong>React / Vite</strong>. A complete gym membership and attendance management dashboard featuring
+          13 fully-designed pages, 15 reusable components, glassmorphism design, Framer Motion animations, Recharts
+          analytics, and rich mock data — no backend required.
+        </p>
+      </header>
+
+      <section id="features">
+        <h2>Features</h2>
+        <ul>
+          <li><strong>13 Complete Pages</strong> — Dashboard, Members, Attendance, Membership Plans, Trainers, Classes &amp; Schedule, Payments, Reports, Branches, Announcements, Settings, Help, and Login.</li>
+          <li><strong>Premium Glassmorphism Design</strong> — Translucent cards with backdrop-blur, soft borders, layered depth, and a refined blue-led color system inspired by Apple, Linear, and Stripe.</li>
+          <li><strong>Three Theme Modes</strong> — Light sidebar, dark sidebar, and full dark mode — all switchable via an inline popover in the header. CSS custom properties power the entire design token system.</li>
+          <li><strong>Framer Motion Animations</strong> — Staggered KPI card entrances, page transitions, sidebar collapse/expand, animated nav indicator, modal/drawer slide-ins, hover lifts, skeleton shimmers, and toast notifications.</li>
+          <li><strong>Rich Analytics &amp; Charts</strong> — Built with Recharts: area charts, bar charts, pie/donut charts, line charts, and dual-axis overlays for attendance trends, revenue, membership growth, class occupancy, and more.</li>
+          <li><strong>15 Reusable UI Components</strong> — Button, Card, Badge, Avatar, Input, Select, Modal, Dialog, DropdownMenu, Tabs, Progress, Skeleton, Tooltip, Toast, EmptyState — all built on Radix UI primitives with consistent glassmorphism styling.</li>
+          <li><strong>Realistic Mock Data</strong> — 30+ members, 5 plans, 10+ trainers, 12+ classes, 60+ transactions, 4 branches, 90-day attendance records, and 8 chart datasets — everything populated and premium-looking.</li>
+          <li><strong>Collapsible Sidebar</strong> — 256px expanded / 72px icon-only mode with animated labels, grouped navigation, animated active indicator via Framer Motion layoutId, and mobile drawer overlay.</li>
+          <li><strong>Sticky Header</strong> — Page title, expandable search, date range filter, Add New dropdown, notification bell with unread count, theme switcher popover, and profile menu.</li>
+          <li><strong>Responsive Design</strong> — Desktop with full sidebar, tablet with icon sidebar, mobile with hamburger drawer. Tables adapt, layouts stack, and quality is maintained across all breakpoints.</li>
+          <li><strong>TypeScript Throughout</strong> — Full type safety with interfaces for all entities (members, plans, trainers, classes, payments, branches, attendance, announcements).</li>
+          <li><strong>Clean Architecture</strong> — Organized into components/ui, contexts, data, layouts, lib, and pages — scalable folder structure suitable for production use.</li>
+          <li><strong>Settings Page</strong> — 7-tab settings panel covering General, Business, Notifications, Billing, Team, Appearance, and Integrations — all fully designed with toggles, inputs, and preview elements.</li>
+          <li><strong>Trainer &amp; Class Management</strong> — Trainer cards with ratings, specializations, and performance metrics. Weekly calendar grid with class cards, occupancy indicators, and trainer assignment.</li>
+          <li><strong>Payments &amp; Transactions</strong> — Revenue summary cards, transaction table with invoice details, payment method split chart, overdue payments block, and subscription renewals.</li>
+        </ul>
+      </section>
+
+      <section id="pages">
+        <h2>Pages Included</h2>
+        <ul>
+          <li><strong>Dashboard</strong> — Welcome banner, 6 KPI cards with trend badges, area/pie/bar/line charts, recent check-ins, expiring memberships, inactive members, top trainers, upcoming classes, activity feed</li>
+          <li><strong>Members</strong> — Stats strip, table/grid toggle, search, filters, member cards, add/edit modal, detail modal with attendance, payments, goals, trainer assignment</li>
+          <li><strong>Attendance</strong> — Summary cards, trend chart, daily list, branch-wise breakdown, late/missed members, filters by branch/date/plan/trainer/class</li>
+          <li><strong>Membership Plans</strong> — 5 plan cards (Basic to Elite Personal + Corporate), feature comparison table, add/edit plan modal, popularity markers</li>
+          <li><strong>Trainers</strong> — Trainer cards with avatar, specializations, rating, hourly rate, status, detail modal with bio, certifications, classes, performance metrics</li>
+          <li><strong>Classes &amp; Schedule</strong> — Weekly 7-column calendar grid, class cards with trainer/room/capacity, detail modal, filters by category/trainer/day, 12+ class types</li>
+          <li><strong>Payments</strong> — Revenue cards, transaction table, method split chart, overdue block, subscription renewals, invoice preview modal, filters, pagination</li>
+          <li><strong>Reports</strong> — Revenue trend, attendance vs revenue, membership growth, class occupancy, plan distribution, peak hours, branch/trainer performance, retention widgets, export buttons</li>
+          <li><strong>Branches</strong> — 4 branch cards (Downtown, Marina, SoMa, Palo Alto), mini charts, occupancy bars, amenity pills, compare panel</li>
+          <li><strong>Announcements</strong> — Announcement cards, pinned highlights, category badges, published/draft/scheduled filters, compose modal with audience targeting</li>
+          <li><strong>Settings</strong> — 7 tabs: General, Business, Notifications, Billing, Team, Appearance (theme/color pickers), Integrations</li>
+          <li><strong>Login</strong> — Split-panel with gradient branding and login/register form toggle</li>
+          <li><strong>Help &amp; Support</strong> — Guides, tutorials, contact support options</li>
+        </ul>
+      </section>
+
+      <section id="requirements">
+        <h2>Requirements</h2>
+        <ul>
+          <li><a href="https://nodejs.org/" target="_blank">Node.js</a> (v18 or higher)</li>
+        </ul>
+      </section>
+
+      <section id="install">
+        <h2>Installation</h2>
+        <p>Install dependencies using pnpm or npm:</p>
+        <pre>pnpm i</pre>
+        <p>or</p>
+        <pre>npm i</pre>
+      </section>
+
+      <section id="run">
+        <h2>Run the App</h2>
+        <p>Start the development server:</p>
+        <pre>pnpm run dev</pre>
+        <p>or</p>
+        <pre>npm run dev</pre>
+        <div class="note">
+          Open the URL shown in the terminal (e.g., <code>http://localhost:5173</code>) in your browser to view the app.
+        </div>
+      </section>
+
+      <footer>
+        <p>&copy; 2026 FitCore Admin. All rights reserved.</p>
+      </footer>
+    </main>
+  </body>
+</html>

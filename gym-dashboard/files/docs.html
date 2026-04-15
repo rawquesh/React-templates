@@ -1,20 +1,488 @@
-<p><strong>FitCore Admin</strong> is a production-ready, premium React + Vite dashboard UI template for gym owners and fitness businesses. It features 13 fully designed pages with realistic mock data, glassmorphism design, Framer Motion animations, Recharts analytics, and a complete reusable component system.</p>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FitCore Admin — Documentation</title>
+    <style>
+      :root {
+        --primary-color: #2563eb;
+        --text-color: #333;
+        --bg-color: #f9f9f9;
+        --sidebar-width: 280px;
+      }
 
-<h3>Requirements</h3>
-<ul>
-  <li><a href="https://nodejs.org/" target="_blank">Node.js</a> (v18 or higher)</li>
-</ul>
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        background-color: var(--bg-color);
+        color: var(--text-color);
+        line-height: 1.6;
+      }
 
-<h3>Installation</h3>
-<p>Install dependencies using pnpm or npm:</p>
-<pre>pnpm i</pre>
-<p>or</p>
-<pre>npm i</pre>
+      nav {
+        width: var(--sidebar-width);
+        background: var(--primary-color);
+        height: 100vh;
+        position: fixed;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        box-sizing: border-box;
+      }
 
-<h3>Run the App</h3>
-<p>Start the development server:</p>
-<pre>pnpm run dev</pre>
-<p>or</p>
-<pre>npm run dev</pre>
+      .nav-content {
+        padding: 20px;
+        flex: 1;
+        overflow-y: auto;
+      }
 
-<p>Open the URL shown in the terminal (e.g., <code>http://localhost:5173</code>) in your browser to view the app.</p>
+      nav h1 {
+        color: #fff;
+        margin-top: 0;
+        font-size: 1.5rem;
+        text-align: center;
+      }
+
+      nav ul {
+        list-style: none;
+        padding: 0;
+      }
+
+      nav ul li {
+        margin-bottom: 10px;
+      }
+
+      nav ul li a {
+        text-decoration: none;
+        color: #fff;
+        display: block;
+        padding: 8px 12px;
+        border-radius: 6px;
+        transition: all 0.3s ease;
+      }
+
+      nav ul li a:hover,
+      nav ul li a.active {
+        background-color: rgba(255, 255, 255, 0.2);
+        font-weight: bold;
+      }
+
+      .sidebar-footer {
+        padding: 16px;
+        font-size: 0.75rem;
+        color: rgba(255, 255, 255, 0.8);
+        border-top: 1px solid rgba(255, 255, 255, 0.2);
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .sidebar-footer .agency-name {
+        font-weight: 700;
+        color: #fff;
+        font-size: 0.85rem;
+        margin-bottom: 6px;
+      }
+
+      .sidebar-footer .agency-desc {
+        color: rgba(255, 255, 255, 0.75);
+        line-height: 1.5;
+        margin: 0 0 8px;
+        font-size: 0.7rem;
+      }
+
+      .sidebar-footer .agency-link {
+        color: #fff;
+        text-decoration: none;
+        font-size: 0.75rem;
+      }
+
+      .sidebar-footer a {
+        color: #fff;
+        text-decoration: none;
+      }
+
+      .sidebar-footer a:hover {
+        text-decoration: underline;
+      }
+
+      main {
+        margin-left: var(--sidebar-width);
+        padding: 40px;
+        flex: 1;
+        max-width: 1000px;
+      }
+
+      header {
+        margin-bottom: 40px;
+        padding-bottom: 20px;
+        border-bottom: 2px solid var(--primary-color);
+      }
+
+      h1,
+      h2,
+      h3 {
+        color: #222;
+      }
+
+      h2 {
+        margin-top: 40px;
+        color: var(--primary-color);
+        border-bottom: 1px solid #eee;
+        padding-bottom: 10px;
+      }
+
+      p,
+      li {
+        font-size: 1rem;
+      }
+
+      code {
+        background: #eee;
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-family: Consolas, monospace;
+        color: #d63384;
+      }
+
+      pre {
+        background: #2d2d2d;
+        color: #f8f8f2;
+        padding: 15px;
+        border-radius: 8px;
+        overflow-x: auto;
+        font-family: Consolas, monospace;
+      }
+
+      .note {
+        background-color: #e7f3fe;
+        border-left: 6px solid var(--primary-color);
+        padding: 15px;
+        margin: 20px 0;
+      }
+
+      footer {
+        margin-top: 60px;
+        padding-top: 20px;
+        border-top: 1px solid #ddd;
+        text-align: center;
+        color: #777;
+        font-size: 0.9rem;
+      }
+
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        margin: 16px 0;
+      }
+
+      table th,
+      table td {
+        border: 1px solid #ddd;
+        padding: 10px 14px;
+        text-align: left;
+        font-size: 0.9rem;
+      }
+
+      table th {
+        background-color: #f0f4ff;
+        font-weight: 600;
+        color: var(--primary-color);
+      }
+
+      table tr:nth-child(even) {
+        background-color: #fafafa;
+      }
+
+      @media (max-width: 768px) {
+        body {
+          flex-direction: column;
+        }
+        nav {
+          width: 100%;
+          height: auto;
+          position: relative;
+        }
+        main {
+          margin-left: 0;
+          padding: 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <div class="nav-content">
+        <div style="text-align: center; padding: 20px 0">
+          <h1 style="margin: 0; font-size: 24px">FitCore Admin</h1>
+          <p style="margin: 4px 0 0; font-size: 0.8rem; color: rgba(255,255,255,0.7)">Documentation</p>
+        </div>
+
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#pages">Pages</a></li>
+          <li><a href="#components">Components</a></li>
+          <li><a href="#data">Mock Data</a></li>
+          <li><a href="#theme">Theme & Branding</a></li>
+          <li><a href="#folder-structure">Folder Structure</a></li>
+          <li><a href="#customization">Customization</a></li>
+          <li><a href="#requirements">Requirements</a></li>
+          <li><a href="#install">Installation</a></li>
+          <li><a href="#run">Run the App</a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-footer">
+        <span class="agency-name">Blue Touch</span>
+        <p class="agency-desc">
+          A software development agency building custom mobile and web applications. Trusted by 70+ clients with a 99%
+          success rate, we build scalable apps using Flutter, React, and NodeJS. Full source code ownership included.
+        </p>
+        <a href="https://bluetouch.dev/" target="_blank" class="agency-link">Visit bluetouch.dev &rarr;</a>
+      </div>
+    </nav>
+
+    <main>
+      <header id="about">
+        <h1>Documentation</h1>
+        <p>
+          <strong>FitCore Admin</strong> is a premium, production-ready React admin panel UI template built with
+          <strong>React / Vite</strong>. It provides a complete interface for gym owners and fitness businesses to manage
+          memberships, members, attendance, plans, trainers, classes, payments, reports, branches, announcements, and settings.
+          Everything is UI-only: no backend, no database, no API calls. All interactions use local React state with rich mock data.
+        </p>
+        <p>
+          The design is glassmorphism-first with a refined blue-led color system inspired by Apple, Linear, and Stripe.
+          It features three theme modes (light sidebar, dark sidebar, full dark), Framer Motion animations throughout,
+          Recharts for analytics, and a complete reusable component system built on Radix UI primitives.
+        </p>
+      </header>
+
+      <section id="pages">
+        <h2>Pages</h2>
+
+        <h3>Dashboard <code>/</code></h3>
+        <p>Central hub with a welcome banner, 6 KPI stat cards (Total Members, Active Memberships, Today's Attendance, Monthly Revenue, Expiring Soon, Trainer Utilization) with trend delta badges and fade-up animations. Analytics section with area chart (attendance trend with 7d/30d/90d toggle), pie chart (plan distribution), bar chart (revenue by branch), and line chart (membership growth). Operational panels for Recent Check-ins, Expiring Memberships, Inactive Members, Top Trainers, and Upcoming Classes. Activity feed timeline with color-coded icons and relative timestamps.</p>
+
+        <h3>Members <code>/members</code></h3>
+        <p>Full member management with stats strip (Total, Active, New This Month, Expired), filters by status/plan/branch/search, and a table view (Name, Plan, Branch, Join Date, Renewal Date, Attendance Rate, Payment Status, Status, Actions). Toggle between table and grid/card layout. Add Member modal with personal info, plan selection, branch assignment, trainer assignment, and health metrics. Member detail modal with avatar, contact info, membership info, attendance summary, recent payments, goals, assigned trainer, emergency contact, and action buttons. Pagination support.</p>
+
+        <h3>Attendance <code>/attendance</code></h3>
+        <p>Modern check-in/out tracking with summary cards (Today's Check-ins, Present Rate, Late Arrivals, Avg Session Duration), attendance trend area chart with date range toggle, daily attendance list (member, time, class, trainer, status), branch-wise breakdown bar chart, and Late/Missed Members section with engagement indicators. Filters by branch, date, plan, trainer, and class.</p>
+
+        <h3>Membership Plans <code>/plans</code></h3>
+        <p>Plan management with 5 tiers: Basic ($29), Standard ($59, popular), Premium ($99), Elite Personal ($199), and Corporate ($45). Plan cards show price, billing cycle, feature list, member count, color-coded badge, and popularity marker. Feature comparison table matrix across all plans. Add/Edit Plan modal for creating or modifying plans.</p>
+
+        <h3>Trainers <code>/trainers</code></h3>
+        <p>Trainer management with cards featuring avatar, name, color-coded specialization badges, star rating, hourly rate, and status indicator. Trainer detail modal with bio, certifications, specializations, classes handled, assigned members count, schedule preview, and performance metrics (classes this week, members assigned, rating, hourly rate). Status filters for Active and On Leave.</p>
+
+        <h3>Classes &amp; Schedule <code>/classes</code></h3>
+        <p>Class management with a weekly calendar grid (7-column layout) showing class schedule across time slots. Class cards display name, trainer, time, duration, room, capacity, current enrollment, and category badge. 12+ class types: Yoga, HIIT, Cardio Blast, Strength Training, Spinning, Pilates, CrossFit, Zumba, Bootcamp, Boxing, Meditation, Aqua Fitness. Class detail modal with full schedule, enrolled members, trainer info, and room details. Filters by category, trainer, and day.</p>
+
+        <h3>Payments <code>/payments</code></h3>
+        <p>Payment management with revenue summary cards (Monthly Revenue, Pending Payments, Overdue, Average Transaction), recent transactions table (Invoice ID, Member, Plan, Amount, Method, Status, Date), payment method split pie chart (Cash, Card, UPI, Net Banking), overdue payments block with alert styling, subscription renewals list, and transaction detail modal with invoice preview. Filters by date, branch, plan, and status. Pagination.</p>
+
+        <h3>Reports <code>/reports</code></h3>
+        <p>Analytics dashboard with revenue trend area chart (12 months), attendance vs revenue dual-axis overlay, membership growth line chart, class occupancy bar chart, plan distribution pie/donut chart, peak hours bar chart, branch performance grouped bar chart, trainer performance horizontal bar chart, and retention widgets (churn rate, renewal rate, new member acquisition). Export card UI with PNG and CSV download buttons.</p>
+
+        <h3>Branches <code>/branches</code></h3>
+        <p>Multi-location management with 4 branch cards (Downtown, Marina, SoMa, Palo Alto). Per-branch details include address, manager, operating hours, member count, trainer count, and revenue. Mini charts per branch for attendance and revenue. Occupancy progress bars as visual capacity indicators. Feature pills for amenities (Pool, Sauna, Parking, etc.). Compare branches panel with side-by-side comparison table.</p>
+
+        <h3>Announcements <code>/announcements</code></h3>
+        <p>Internal communication system with announcement cards showing category badge, title, content, author, date, and pinned status. Categories: General, Promo, Event, Maintenance, Trainer, Health Tip. Status filters for Published, Draft, and Scheduled. Pinned announcements highlighted at top. Compose modal with title, content, category, audience targeting (All Members, Premium, Trainers, Branch-specific), scheduling, and pin toggle.</p>
+
+        <h3>Settings <code>/settings</code></h3>
+        <p>7-tab settings panel: General (business name, timezone, currency, date format), Business (address, contact, tax ID, logo upload UI), Notifications (email, SMS, push toggles), Billing (subscription plan display, invoice settings), Team (invite member UI, role management table), Appearance (theme switcher with light/dark/sidebar variants, accent color picker), and Integrations (connected services list with status indicators).</p>
+
+        <h3>Login <code>/login</code></h3>
+        <p>Split-panel authentication with gradient background and decorative concentric circles on the left, and Login/Register form toggle on the right with animated transitions. Works with any credentials in demo mode.</p>
+
+        <h3>Help &amp; Support <code>/help</code></h3>
+        <p>Guides and tutorials list with contact support options — matching the design language of the rest of the panel.</p>
+      </section>
+
+      <section id="components">
+        <h2>Reusable Components</h2>
+        <p>All components are in <code>src/components/ui/</code>:</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Component</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>Avatar</code></td><td>User avatar with color derived from name hash, status dot, and sizes xs–xl</td></tr>
+            <tr><td><code>Badge</code></td><td>Status indicator pills with 7+ variant styles (default, success, warning, danger, info, purple, muted)</td></tr>
+            <tr><td><code>Button</code></td><td>Primary, secondary, outline, ghost, danger, success variants; sm/md/lg/icon sizes; hover/active state via JS style injection</td></tr>
+            <tr><td><code>Card</code></td><td>default, glass, bordered variants with hover effects and padding options</td></tr>
+            <tr><td><code>Dialog</code></td><td>Animated open/close transitions, accessible via Radix UI</td></tr>
+            <tr><td><code>DropdownMenu</code></td><td>Nested menus with icons, dividers, and danger state</td></tr>
+            <tr><td><code>EmptyState</code></td><td>Friendly empty data placeholder with icon, message, and action</td></tr>
+            <tr><td><code>Input</code></td><td>Text, search (expandable with animation), with icon support</td></tr>
+            <tr><td><code>Modal</code></td><td>Dialog overlay with title, body, footer</td></tr>
+            <tr><td><code>Progress</code></td><td>Linear progress bars</td></tr>
+            <tr><td><code>Select</code></td><td>Radix-based with custom glassmorphism styling</td></tr>
+            <tr><td><code>Skeleton</code></td><td>Shimmer loading placeholders</td></tr>
+            <tr><td><code>Tabs</code></td><td>Animated indicator slide via Framer Motion</td></tr>
+            <tr><td><code>ThemeToggleDialog</code></td><td>Inline popover with 3 theme preview thumbnails</td></tr>
+            <tr><td><code>Toast</code></td><td>Success/error/info notifications via Radix UI Toast</td></tr>
+            <tr><td><code>Tooltip</code></td><td>Hover tooltips via Radix UI</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="data">
+        <h2>Mock Data</h2>
+        <p>All mock data is in <code>src/data/mockData.ts</code> with TypeScript types exported from <code>src/data/types.ts</code>:</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Entity</th>
+              <th>Records</th>
+              <th>Content</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>members</code></td><td>30+ members</td><td>Full profiles with name, email, phone, status, plan, branch, trainer, attendance rate, goals, health metrics</td></tr>
+            <tr><td><code>plans</code></td><td>5 plans</td><td>Basic through Elite Personal + Corporate, with features, pricing, member counts</td></tr>
+            <tr><td><code>trainers</code></td><td>10+ trainers</td><td>Specializations, certifications, bio, rating, hourly rate, status</td></tr>
+            <tr><td><code>classes</code></td><td>12+ classes</td><td>Yoga, HIIT, Cardio, Strength, Spinning, Pilates, CrossFit, Zumba, etc. with schedule, trainer, room, capacity</td></tr>
+            <tr><td><code>payments</code></td><td>60+ transactions</td><td>Invoice IDs, member, plan, amount, method, status, date</td></tr>
+            <tr><td><code>branches</code></td><td>4 branches</td><td>Downtown, Marina, SoMa, Palo Alto with full details, managers, amenities</td></tr>
+            <tr><td><code>attendance</code></td><td>90-day rolling</td><td>Daily attendance records across all branches</td></tr>
+            <tr><td><code>announcements</code></td><td>6+ items</td><td>Categories, pinned status, draft/scheduled/published states</td></tr>
+            <tr><td><code>activityFeed</code></td><td>12+ events</td><td>Recent check-ins, payments, renewals, class changes</td></tr>
+            <tr><td><code>dashboardStats</code></td><td>9 KPIs</td><td>With growth percentages and trend indicators</td></tr>
+            <tr><td><code>reportData</code></td><td>8 datasets</td><td>Attendance trend, revenue, membership growth, class occupancy, plan distribution, peak hours, branch performance, trainer performance</td></tr>
+          </tbody>
+        </table>
+        <p>Helper functions: <code>getMemberById</code>, <code>getPlanById</code>, <code>getTrainerById</code>, <code>getBranchById</code>, <code>getClassById</code>, <code>getMembersByBranch</code>, <code>getTrainersByBranch</code>, <code>getClassesByBranch</code>, <code>getPaymentsByMember</code>, <code>getAttendanceByMember</code>, <code>getAttendanceByDate</code>, <code>getRecentMembers</code>, <code>getExpiringMembers</code>, <code>getInactiveMembers</code>, <code>getTodaysAttendance</code>, <code>getTodayRevenue</code>, <code>getRecentPayments</code>, <code>getRecentCheckins</code></p>
+      </section>
+
+      <section id="theme">
+        <h2>Theme &amp; Branding</h2>
+        <p>The theme system uses CSS custom properties mapped to Tailwind utility classes. The active theme is set via <code>data-theme</code> on the <code>&lt;html&gt;</code> element from <code>src/main.tsx</code>. Three modes are available:</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Theme</th>
+              <th>Sidebar</th>
+              <th>Pages</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>sidebar-light</code></td><td>White / near-white</td><td>Light</td></tr>
+            <tr><td><code>sidebar-dark</code> (default)</td><td>Slate-900 (#0f172a)</td><td>Light</td></tr>
+            <tr><td><code>dark</code></td><td>Slate-900 (#0f172a)</td><td>Dark slate (#0c1222)</td></tr>
+          </tbody>
+        </table>
+        <p>CSS custom properties drive all tokens: <code>--sidebar-bg</code>, <code>--card-bg</code>, <code>--text-primary</code>, <code>--btn-secondary-*</code>, etc. The dark theme also overrides hardcoded Tailwind utility classes via attribute selectors like <code>[data-theme="dark"] .bg-white</code>.</p>
+        <p>Primary color is refined blue (#3b82f6). The glassmorphism class <code>.glass</code> uses <code>backdrop-filter: blur(12px) saturate(180%)</code> with semi-transparent backgrounds. All tokens are defined in <code>src/global.css</code>.</p>
+      </section>
+
+      <section id="folder-structure">
+        <h2>Folder Structure</h2>
+        <pre>src/
+  main.tsx             — Entry point, sets data-theme before paint
+  App.tsx              — React Router v7 setup + providers
+  global.css           — Tailwind directives + CSS design tokens + custom scrollbar
+  components/
+    ui/                — 15 reusable UI components (Avatar, Badge, Button, Card, etc.)
+  contexts/
+    AuthContext.tsx    — Login/logout state, demo accepts any credentials
+    ThemeContext.tsx   — 3-theme system with toggle
+  data/
+    types.ts           — TypeScript interfaces for all entities
+    mockData.ts        — Full mock dataset + helper functions
+  layouts/
+    AppLayout.tsx      — Shell layout wrapping Outlet + Sidebar + Header
+    Sidebar.tsx        — Collapsible nav (256px / 72px), grouped nav, animated active indicator
+    Header.tsx         — Sticky top bar, search, date filter, Add New, notifications, theme, profile
+  lib/
+    utils.ts           — cn(), formatCurrency(), formatNumber(), getInitials(), etc.
+  pages/
+    Dashboard.tsx
+    Members.tsx
+    Attendance.tsx
+    MembershipPlans.tsx
+    Trainers.tsx
+    ClassesSchedule.tsx
+    Payments.tsx
+    Reports.tsx
+    Branches.tsx
+    Announcements.tsx
+    Settings.tsx
+    HelpSupport.tsx
+    LoginPage.tsx</pre>
+      </section>
+
+      <section id="customization">
+        <h2>Customization</h2>
+
+        <h3>Adding a New Page</h3>
+        <p>Create the page component in <code>src/pages/</code>, then add the route in <code>src/App.tsx</code>. If the page should appear in the sidebar, add a nav item object to the sidebar config.</p>
+        <pre>// src/App.tsx
+import NewPage from './pages/NewPage';
+
+&lt;Route path="/new-page" element={&lt;NewPage />} /&gt;</pre>
+
+        <h3>Switching Themes Programmatically</h3>
+        <p>The <code>ThemeContext</code> exposes a <code>setTheme</code> function. Call it with <code>'sidebar-light'</code>, <code>'sidebar-dark'</code>, or <code>'dark'</code>.</p>
+        <pre>import { useTheme } from './contexts/ThemeContext';
+
+const { setTheme } = useTheme();
+setTheme('dark');</pre>
+
+        <h3>Adding Recharts Charts</h3>
+        <p>Import chart components directly into any page. Available chart types from Recharts: AreaChart, BarChart, LineChart, PieChart, ComposedChart.</p>
+        <pre>import { AreaChart, BarChart, PieChart } from 'recharts';
+import { Card } from './components/ui/Card';</pre>
+
+        <h3>Using Framer Motion Animations</h3>
+        <p>Use the <code>motion</code> component for page transitions, staggered lists, and micro-interactions. The <code>layoutId</code> prop enables the animated sidebar nav indicator.</p>
+        <pre>import { motion } from 'framer-motion';
+
+&lt;motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}&gt;
+  Content
+&lt;/motion.div&gt;</pre>
+
+        <h3>Branding / Color Customization</h3>
+        <p>Update the primary blue scale in <code>tailwind.config.js</code> to change the brand color. CSS custom properties in <code>src/global.css</code> handle the glassmorphism tokens and theme-specific overrides.</p>
+      </section>
+
+      <section id="requirements">
+        <h2>Requirements</h2>
+        <ul>
+          <li><a href="https://nodejs.org/" target="_blank">Node.js</a> (v18 or higher)</li>
+        </ul>
+      </section>
+
+      <section id="install">
+        <h2>Installation</h2>
+        <p>Install dependencies using pnpm or npm:</p>
+        <pre>pnpm i</pre>
+        <p>or</p>
+        <pre>npm i</pre>
+      </section>
+
+      <section id="run">
+        <h2>Run the App</h2>
+        <p>Start the development server:</p>
+        <pre>pnpm run dev</pre>
+        <p>or</p>
+        <pre>npm run dev</pre>
+        <div class="note">
+          Open the URL shown in the terminal (e.g., <code>http://localhost:5173</code>) in your browser to view the app.
+        </div>
+      </section>
+
+      <footer>
+        <p>&copy; 2026 FitCore Admin. All rights reserved.</p>
+      </footer>
+    </main>
+  </body>
+</html>
