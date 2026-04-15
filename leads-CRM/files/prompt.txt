@@ -1,7 +1,548 @@
-I want you to go through react project at store-management folder and write a overview about the project at store-management\files\overview.md, make sure to write key features and points of the ui templete. (the project is not an functional app but a UI template), once you have a good picture of the project write store-management\files\docs.html, store-management\files\description.html similar to example-app\files\description.html, example-app\files\docs.html, those are for Cadecanyon item listing 
+You are a senior frontend product engineer, UI architect, and premium dashboard designer.
 
+I already have an EMPTY ReactJS + Vite project ready. Your task is to build a COMPLETE, polished, production-quality UI-only CRM product inside that existing project.
 
-Original prompt to create the app:
-"
-[PROMPT]
-"
+Project name:
+Leads CRM for Agencies
+
+Main goal:
+Build a premium, marketplace-ready ReactJS + Tailwind CSS CRM dashboard for agencies to manage leads, pipelines, contacts, follow-ups, meetings, team activity, and sales performance.
+
+This must be UI ONLY.
+Do not build a backend.
+Do not connect real APIs.
+Do not use any database.
+Use mock data, frontend state, and realistic demo workflows.
+The finished result should feel like a real SaaS CRM product that could be sold as a CodeCanyon template.
+
+Core product positioning:
+This CRM is specifically for agencies, service businesses, and client-focused teams.
+It should help users manage:
+- Leads
+- Contacts
+- Companies
+- Pipeline stages
+- Meetings and follow-ups
+- Tasks and reminders
+- Team activity
+- Sales performance
+- Notes and communication logs
+- Proposals/deals overview
+- Settings and team preferences
+
+Critical output expectation:
+Do not ask me follow-up questions.
+Do not give me theory first.
+Do not give partial snippets unless unavoidable.
+Do not stop halfway.
+Do not leave TODO items.
+Make strong product decisions and build the full UI package directly.
+
+Tech stack:
+- ReactJS
+- Vite
+- Tailwind CSS
+- React Router
+- Lucide React for icons
+- Recharts for analytics
+- Framer Motion for modern animations and transitions
+- Use only frontend-friendly libraries that fit naturally in a Vite + React project
+- You may install any suitable packages if they genuinely improve UI quality
+- Avoid unnecessary heavy dependencies
+
+Main build requirements:
+1. Build the full project directly inside the existing Vite app.
+2. Create a scalable folder structure.
+3. Create reusable components.
+4. Use realistic mock data.
+5. Use frontend state only.
+6. All navigation should work with React Router.
+7. All pages must feel complete and polished.
+8. All key filters, tabs, drawers, and UI interactions should behave believably.
+9. The result must run locally after install with normal Vite commands.
+10. Treat this as a premium sellable UI template, not a demo assignment.
+
+VERY IMPORTANT visual direction:
+- Glassy modern look
+- Premium SaaS CRM feel
+- Clean, high-end, refined, stylish UI
+- Smooth animations
+- Nice hover states
+- Subtle motion
+- Layered glass cards where appropriate
+- Soft blur panels where appropriate
+- Crisp typography
+- Strong layout hierarchy
+- Modern shadows and borders
+- High screenshot value for marketplace listing
+- Avoid cheesy neon
+- Avoid ugly gradient overload
+- Avoid generic AI-looking admin dashboard patterns
+- Avoid over-decoration
+- Keep it elegant, smooth, and business-focused
+
+Theme system requirement:
+Create 3 DIFFERENT THEMES with a theme switcher toggle/menu in the TOP RIGHT of the app header.
+
+Theme 1:
+- Light sidebar + light pages
+- Clean soft light CRM look
+
+Theme 2:
+- Dark sidebar + white/light pages
+- Premium mixed admin layout
+- Sidebar should feel bold and classy
+- Content area should remain bright and readable
+
+Theme 3:
+- Complete dark theme
+- Full dark sidebar + dark content area
+- Good contrast and premium modern feel
+- Charts, cards, tables, and forms must all look correct in dark mode
+
+Theme system implementation rules:
+- Build a centralized theme configuration system
+- Switching themes should update the whole app
+- Keep all colors/tokens centralized
+- Make it easy for future buyers to modify themes
+- Ensure all components work correctly in all 3 themes
+- Theme switcher must be visible in the top-right header area
+- Use tasteful transitions when theme changes
+- Do not use localStorage if you want to avoid environment issues; in-memory state is acceptable, but if you use persistence, make sure it is safe and non-breaking in a normal browser setup
+
+Branding requirement:
+Create one central branding/theme config file so marketplace buyers can easily customize:
+- App name
+- Logo text
+- Primary brand color
+- Accent colors
+- Theme tokens
+- Sidebar styling
+- Border radius choices if needed
+- Demo agency/company name
+- Demo user profile data
+- Basic labels used in top-level UI
+
+Login flow requirement:
+Create a fake login page.
+Initial route must be:
+/login
+
+Behavior:
+- User first lands on /login
+- Login page should be visually premium and modern
+- It should match the product branding and glassy style
+- No real auth needed
+- A “Sign In” button should route the user into the main dashboard
+- After clicking Sign In, go to the main app/dashboard
+- Use a believable login form UI with email, password, remember me, forgot password link, and agency/product branding
+- Add subtle motion/entrance animation on the login page
+- The login page should feel premium enough for product screenshots too
+
+Animation requirements:
+Use Framer Motion or an equally suitable animation library.
+Animations should feel premium, not excessive.
+
+Include:
+- Page transition animations
+- Card reveal/entrance animations
+- Hover lift/subtle scale where appropriate
+- Modal/drawer transitions
+- Sidebar open/close transition on smaller screens
+- Tab and panel switching animations where useful
+- Smooth dropdown behavior
+- Nice theme-switch transition feel if possible
+- Respect performance and keep animations tasteful
+
+UI architecture requirement:
+Create a real app shell with:
+- Sidebar navigation
+- Top header
+- Global search
+- Theme switcher in top right
+- Notifications button
+- User profile dropdown
+- Breadcrumbs or page context
+- Responsive content area
+- Mobile sidebar handling
+- Reusable page header pattern
+
+Design system guidance:
+- Make the app feel premium and modern
+- Use a blue-led visual system by default, but build a complete supporting palette
+- Supporting palette should include:
+  - primary
+  - primary soft
+  - success
+  - warning
+  - danger
+  - info
+  - neutral surfaces
+  - muted text
+  - border tones
+- Glass effect should be intentional, not everywhere
+- Some cards/panels can be glassy
+- Keep tables readable
+- Keep forms practical
+- Avoid making business screens overly transparent
+- Use glass mainly in hero/summary/filter/header/panel moments where it looks premium
+
+Pages to build:
+1. Login
+2. Dashboard
+3. Leads
+4. Lead Details
+5. Pipeline / Deals Board
+6. Contacts
+7. Companies
+8. Activities / Timeline
+9. Tasks & Follow-ups
+10. Meetings / Calendar
+11. Reports / Performance
+12. Team
+13. Settings
+
+Detailed page scope:
+
+1) Login page
+Include:
+- Branded CRM login screen
+- App/product logo area
+- Welcome message
+- Email field
+- Password field
+- Remember me
+- Forgot password
+- Sign in button
+- Nice side panel, illustration area, abstract stats panel, or agency-style preview section
+- Smooth glassy layout
+- Premium background styling
+- Subtle animation
+- On click Sign In -> navigate to dashboard
+No real auth logic needed, just believable UI and routing.
+
+2) Dashboard page
+Include:
+- KPI cards: total leads, qualified leads, won deals, conversion rate, pipeline value
+- Revenue/pipeline trend chart
+- Lead source chart
+- Pipeline stage summary
+- Upcoming meetings
+- Today’s tasks
+- Recent activities
+- Team performance mini cards
+- Quick actions
+- Recent leads list
+- Deal health / funnel widget
+This page should feel strong and screenshot-worthy.
+
+3) Leads page
+Include:
+- Search
+- Filter bar
+- Lead status filters
+- Lead source filter
+- Assigned team member filter
+- Priority filter
+- Date range UI
+- Lead table or hybrid list/table layout
+- Columns such as:
+  - name
+  - company
+  - source
+  - status
+  - assigned to
+  - budget range
+  - last activity
+  - next follow-up
+- Bulk actions UI
+- Status badges
+- Row action menu
+- Good pagination or load-more pattern
+
+4) Lead Details page
+This should feel like a real CRM workflow.
+Include:
+- Lead profile summary
+- Contact details
+- Company details
+- Tags
+- Deal value estimate
+- Lead score
+- Status and stage
+- Assigned agent
+- Last activity
+- Communication log
+- Notes panel
+- Follow-up timeline
+- Meeting history
+- Task checklist
+- Attachments UI
+- Next action card
+- Convert to deal button UI
+- Edit info drawer/modal UI
+Use a multi-panel layout that feels premium and organized.
+
+5) Pipeline / Deals Board
+This should be a key selling screen.
+Include:
+- Kanban board with stages such as:
+  - New
+  - Contacted
+  - Qualified
+  - Proposal Sent
+  - Negotiation
+  - Won
+  - Lost
+- Deal cards with company, contact, amount, next step, due date, assigned owner
+- Filters for owner, stage, value, source
+- Summary stats above board
+- Nice column headers
+- Smooth drag-like visual feel if practical, or at minimum polished board UI
+- Activity cues and value badges
+Make this page especially strong.
+
+6) Contacts page
+Include:
+- Search
+- Segmentation filters
+- Contact list/table
+- Avatar
+- Name
+- Role
+- Company
+- Email
+- Phone
+- Tag list
+- Last contact date
+- Lead relationship
+- Quick detail side drawer or profile preview
+- Nice compact CRM list feel
+
+7) Companies page
+Include:
+- Company cards or table
+- Company logo/avatar placeholder
+- Industry
+- Team size
+- Estimated value
+- Open deals
+- Last interaction
+- Company owner
+- Linked contacts
+- Company profile preview panel
+- Health/status indicator
+Make it feel useful for agency account management.
+
+8) Activities / Timeline page
+Include:
+- Team activity feed
+- Call logs
+- Email logs
+- Meeting logs
+- Notes added
+- Status changes
+- Filters by type/team member/date
+- Elegant timeline UI
+- Small activity icons and status markers
+This screen should feel alive and informative.
+
+9) Tasks & Follow-ups page
+Include:
+- Task list
+- Priority markers
+- Due date indicators
+- Assigned user
+- Task type
+- Follow-up reminders
+- Completed/pending tabs
+- Task creation modal UI
+- Calendar/list toggle if useful
+- Overdue grouping
+This should feel practical and productivity-focused.
+
+10) Meetings / Calendar page
+Include:
+- Calendar-inspired schedule UI or schedule dashboard
+- Upcoming meetings list
+- Meeting cards
+- Time blocks
+- Agenda preview
+- Client/lead association
+- Meeting status
+- Join/call buttons as UI only
+- Right-side upcoming summary panel if useful
+It does not need full real calendar logic, but it should look convincing and premium.
+
+11) Reports / Performance page
+Include:
+- Date range control
+- Conversion chart
+- Lead source performance chart
+- Pipeline value trend
+- Sales rep performance
+- Win/loss ratio widget
+- Avg response time card
+- Top performing channels
+- Export/download buttons UI only
+This page should look data-rich but clean.
+
+12) Team page
+Include:
+- Team member cards/table
+- Role
+- Leads assigned
+- Meetings scheduled
+- Closed deals
+- Activity score
+- Availability status
+- Team performance mini analytics
+- Member profile drawer/modal
+- Invite member button UI
+Make this page feel like part of a real agency CRM.
+
+13) Settings page
+Include:
+- Agency profile
+- Branding/theme section
+- Notification preferences
+- Pipeline settings
+- Team permissions UI
+- Integrations section UI
+- Meeting defaults
+- Lead source config UI
+- Account and security blocks
+- Theme preference preview section
+This should feel complete and coherent.
+
+Reusable components to build:
+- App shell
+- Sidebar
+- Header
+- Theme switcher
+- Search bar
+- Breadcrumbs
+- Page header
+- Stat cards
+- Glass cards
+- Table
+- Badge
+- Buttons
+- Inputs
+- Selects
+- Tabs
+- Dropdown menus
+- Modal
+- Drawer
+- Activity timeline item
+- Kanban column
+- Lead card
+- Contact card
+- Company card
+- Empty state
+- Pagination
+- Calendar/meeting card
+- Chart containers
+- Profile dropdown
+- Notification panel
+- Filter bar
+
+Mock data requirements:
+Create believable demo data for:
+- leads
+- deals
+- contacts
+- companies
+- tasks
+- meetings
+- activities
+- users/team members
+- reports summaries
+- notifications
+
+Mock content should feel realistic for agencies.
+Use believable names, companies, deal sizes, follow-up schedules, lead sources, and notes.
+Do not fill the UI with random meaningless placeholder content.
+
+Responsive requirements:
+- Desktop-first premium dashboard
+- Tablet-friendly
+- Mobile-friendly
+- Sidebar collapses properly
+- Header remains usable
+- Tables should degrade gracefully
+- Kanban board should remain usable
+- No broken spacing
+- No overflow issues
+- No unreadable tiny text
+
+Accessibility requirements:
+- Semantic layout
+- Good focus states
+- Keyboard-friendly main interactions
+- Clear labels
+- Sufficient contrast in all 3 themes
+- Accessible button/icon handling
+
+Code quality requirements:
+- No giant monolithic App.jsx
+- Proper folder organization
+- Reusable components
+- Maintainable architecture
+- Consistent naming
+- Minimal duplication
+- Scalable structure suitable for a marketplace template
+
+Suggested folder structure:
+src/
+  components/
+  pages/
+  layouts/
+  routes/
+  data/
+  config/
+  hooks/
+  utils/
+  assets/
+  styles/
+
+You may improve this structure if needed.
+
+Critical marketplace-friendly requirements:
+- Keep branding centralized
+- Keep theme tokens centralized
+- Make rebranding easy
+- Make screenshots look premium
+- Ensure the product feels complete
+- Make the login page, dashboard, leads page, and pipeline board especially strong
+- Include polished empty states, filled states, and form states
+- Make the app feel coherent across all pages
+- Prioritize product quality over unnecessary technical complexity
+
+Implementation expectation:
+Build the project file-by-file directly.
+Create/install dependencies as needed.
+Wire routes.
+Create data files.
+Build reusable components.
+Build all pages.
+Ensure the initial route is /login.
+Sign In should go to the dashboard.
+Theme switcher must exist in the top-right header.
+All 3 themes must work cleanly.
+
+At the end, provide:
+1. Final folder structure
+2. Dependencies added
+3. Short run instructions
+4. List of pages/components created
+
+Output style:
+- Start implementing immediately
+- Return complete code file-by-file
+- Be decisive
+- Build a polished commercial UI package
+- No long theory before implementation
+
+Final reminder:
+This is a UI-only, premium, glassy, animated Leads CRM for Agencies product for a sellable React + Vite + Tailwind marketplace template.

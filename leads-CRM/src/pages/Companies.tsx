@@ -1,4 +1,5 @@
 import { useState, useMemo } from "react";
+import { motion } from "framer-motion";
 import { Plus, Search, Users, MoreHorizontal } from "lucide-react";
 import { AppShell } from "@/components/layout/AppShell";
 import { PageHeader } from "@/components/layout/PageHeader";
@@ -6,12 +7,16 @@ import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { Avatar } from "@/components/ui/Avatar";
 import { Pagination } from "@/components/ui/Table";
-import { companies } from "@/data/mockData";
+import { Modal } from "@/components/ui/Modal";
+import { Input, Select } from "@/components/ui/Input";
+import { companies, teamMembers } from "@/data/mockData";
 import { formatCurrency, formatRelativeDate } from "@/utils/formatters";
+import { industries } from "@/config/theme";
 
 export function CompaniesPage() {
 	const [query, setQuery] = useState("");
 	const [page, setPage] = useState(1);
+	const [showAddModal, setShowAddModal] = useState(false);
 	const perPage = 6;
 
 	const filtered = useMemo(() => {
@@ -34,7 +39,7 @@ export function CompaniesPage() {
 					title="Companies"
 					subtitle={`${filtered.length} companies tracked`}
 					breadcrumbs={[{ label: "Companies" }]}
-					actions={<Button icon={<Plus size={16} />}>Add Company</Button>}
+					actions={<Button icon={<Plus size={16} />} onClick={() => setShowAddModal(true)}>Add Company</Button>}
 				/>
 
 				<div className="p-6 lg:p-8 space-y-6">
@@ -125,6 +130,37 @@ export function CompaniesPage() {
 					)}
 				</div>
 			</div>
+
+			{/* Add Company Modal */}
+			<Modal
+				isOpen={showAddModal}
+				onClose={() => setShowAddModal(false)}
+				title="Add New Company"
+				size="lg"
+				footer={
+					<>
+						<Button variant="outline" onClick={() => setShowAddModal(false)}>Cancel</Button>
+						<Button onClick={() => setShowAddModal(false)}>Add Company</Button>
+					</>
+				}
+			>
+				<div className="space-y-4">
+					<div className="grid grid-cols-2 gap-4">
+						<Input label="Company Name" placeholder="Acme Corp" />
+						<Select label="Industry" options={[{ value: "", label: "Select industry" }, ...industries.map((i) => ({ value: i, label: i }))]} />
+					</div>
+					<div className="grid grid-cols-2 gap-4">
+						<Input label="Website" placeholder="acmecorp.com" />
+						<Select label="Company Size" options={[{ value: "", label: "Select size" }, { value: "1-10", label: "1-10 employees" }, { value: "11-50", label: "11-50 employees" }, { value: "51-200", label: "51-200 employees" }, { value: "201-500", label: "201-500 employees" }, { value: "501-1000", label: "501-1000 employees" }, { value: "1000+", label: "1000+ employees" }]} />
+					</div>
+					<div className="grid grid-cols-2 gap-4">
+						<Select label="Owner" options={[{ value: "", label: "Select owner" }, ...teamMembers.map((m) => ({ value: m.id, label: m.name }))]} />
+						<Input label="Address" placeholder="123 Main St, City, State" />
+					</div>
+					<Input label="LinkedIn URL" placeholder="linkedin.com/company/acme-corp" />
+					<Input label="Notes" placeholder="Add any relevant notes about this company..." />
+				</div>
+			</Modal>
 		</AppShell>
 	);
 }

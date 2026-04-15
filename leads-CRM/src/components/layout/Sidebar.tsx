@@ -64,7 +64,7 @@ export function Sidebar() {
 							transition={{ duration: 0.2 }}
 							className="overflow-hidden"
 						>
-							<span className="font-bold text-base whitespace-nowrap" style={{ color: "var(--color-sidebar-text-active)" }}>
+							<span className="font-bold text-base whitespace-nowrap" style={{ color: "var(--color-text-primary)" }}>
 								{branding.logoText}
 							</span>
 						</motion.div>
@@ -118,31 +118,19 @@ export function Sidebar() {
 												}
 										}
 									>
-										{isActive && (
-											<motion.div
-												layoutId="activeIndicator"
-												className="absolute inset-0 rounded-xl opacity-10"
-												style={{ backgroundColor: "var(--color-sidebar-text-active)" }}
-												transition={{ type: "spring", damping: 25, stiffness: 300 }}
-											/>
-										)}
-										<Icon
+												<Icon
 											size={18}
 											className="shrink-0"
+											style={{ color: "inherit" }}
 										/>
-										<AnimatePresence>
-											{isOpen && (
-												<motion.span
-													initial={{ opacity: 0, width: 0 }}
-													animate={{ opacity: 1, width: "auto" }}
-													exit={{ opacity: 0, width: 0 }}
-													transition={{ duration: 0.15 }}
-													className="text-sm font-medium whitespace-nowrap overflow-hidden"
-												>
-													{item.label}
-												</motion.span>
-											)}
-										</AnimatePresence>
+										{isOpen && (
+											<span
+												className="text-sm font-medium whitespace-nowrap overflow-hidden"
+												style={{ color: "inherit" }}
+											>
+												{item.label}
+											</span>
+										)}
 									</NavLink>
 								);
 							})}

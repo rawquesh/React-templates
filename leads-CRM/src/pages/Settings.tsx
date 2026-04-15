@@ -48,9 +48,14 @@ export function SettingsPage() {
 												className={[
 													"w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-200 text-left",
 													activeSection === section.id
-														? "bg-(--color-primary-soft) text-(--color-primary)"
-														: "text-(--color-text-secondary) hover:bg-(--color-bg-tertiary) hover:text-(--color-text-primary)",
+														? ""
+														: "hover:bg-(--color-sidebar-bg-hover) hover:text-(--color-sidebar-text-hover)",
 												].join(" ")}
+												style={
+													activeSection === section.id
+														? { backgroundColor: "var(--color-sidebar-bg-active)", color: "var(--color-sidebar-text-active)" }
+														: { color: "var(--color-sidebar-text)" }
+												}
 											>
 												<Icon size={16} />
 												{section.label}

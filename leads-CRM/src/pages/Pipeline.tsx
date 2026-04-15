@@ -18,7 +18,10 @@ import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
 import { Avatar } from "@/components/ui/Avatar";
-import { deals } from "@/data/mockData";
+import { Modal } from "@/components/ui/Modal";
+import { Input, Select, Textarea } from "@/components/ui/Input";
+import { deals, teamMembers } from "@/data/mockData";
+import { dealStages } from "@/config/theme";
 import { formatCurrency, formatDate, formatRelativeDate } from "@/utils/formatters";
 
 const stages = [
@@ -34,6 +37,7 @@ const stages = [
 export function PipelinePage() {
 	const [ownerFilter, setOwnerFilter] = useState("");
 	const [minValue, setMinValue] = useState("");
+	const [showAddModal, setShowAddModal] = useState(false);
 
 	const filteredDeals = useMemo(() => {
 		return deals.filter((deal) => {
@@ -69,7 +73,7 @@ export function PipelinePage() {
 					subtitle="Manage your deals across every stage"
 					breadcrumbs={[{ label: "Pipeline" }]}
 					actions={
-						<Button icon={<Plus size={16} />}>
+						<Button icon={<Plus size={16} />} onClick={() => setShowAddModal(true)}>
 							Add Deal
 						</Button>
 					}
@@ -172,6 +176,37 @@ export function PipelinePage() {
 					</div>
 				</div>
 			</div>
+
+			{/* Add Deal Modal */}
+			<Modal
+				isOpen={showAddModal}
+				onClose={() => setShowAddModal(false)}
+				title="Add New Deal"
+				size="lg"
+				footer={
+					<>
+						<Button variant="outline" onClick={() => setShowAddModal(false)}>Cancel</Button>
+						<Button onClick={() => setShowAddModal(false)}>Add Deal</Button>
+					</>
+				}
+			>
+				<div className="space-y-4">
+					<div className="grid grid-cols-2 gap-4">
+						<Input label="Deal Title" placeholder="Enterprise SaaS License" />
+						<Input label="Company" placeholder="Acme Corp" />
+					</div>
+					<div className="grid grid-cols-2 gap-4">
+						<Input label="Amount" placeholder="$50,000" type="number" />
+						<Select label="Stage" options={[{ value: "", label: "Select stage" }, ...dealStages.map((s) => ({ value: s.value, label: s.label }))]} />
+					</div>
+					<div className="grid grid-cols-2 gap-4">
+						<Select label="Owner" options={[{ value: "", label: "Select owner" }, ...teamMembers.map((m) => ({ value: m.id, label: m.name }))]} />
+						<Input label="Expected Close Date" type="date" />
+					</div>
+					<Input label="Next Step" placeholder="Schedule demo call with CTO" />
+					<Textarea label="Notes" placeholder="Add any relevant notes about this deal..." rows={3} />
+				</div>
+			</Modal>
 		</AppShell>
 	);
 }

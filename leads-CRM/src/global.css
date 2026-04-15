@@ -26,10 +26,10 @@
 	--color-sidebar-bg: #ffffff;
 	--color-sidebar-border: #e2e8f0;
 	--color-sidebar-text: #475569;
-	--color-sidebar-text-active: #0f172a;
+	--color-sidebar-text-active: #ffffff;
 	--color-sidebar-text-hover: #0f172a;
 	--color-sidebar-bg-hover: #f1f5f9;
-	--color-sidebar-bg-active: #eff6ff;
+	--color-sidebar-bg-active: #3b82f6;
 	--color-sidebar-text-active-bg: #3b82f6;
 	--color-sidebar-text-active: #ffffff;
 
@@ -78,8 +78,8 @@
 	--color-sidebar-text-active: #f8fafc;
 	--color-sidebar-text-hover: #e2e8f0;
 	--color-sidebar-bg-hover: #1e293b;
-	--color-sidebar-bg-active: #1e3a5f;
-	--color-sidebar-text-active-bg: #3b82f6;
+	--color-sidebar-bg-active: #1d4ed8;
+	--color-sidebar-text-active-bg: #1d4ed8;
 	--color-sidebar-text-active: #ffffff;
 }
 
@@ -104,8 +104,8 @@
 	--color-sidebar-text-active: #f1f5f9;
 	--color-sidebar-text-hover: #cbd5e1;
 	--color-sidebar-bg-hover: #111827;
-	--color-sidebar-bg-active: #1a2d4a;
-	--color-sidebar-text-active-bg: #3b82f6;
+	--color-sidebar-bg-active: #1d4ed8;
+	--color-sidebar-text-active-bg: #1d4ed8;
 	--color-sidebar-text-active: #ffffff;
 
 	--shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.3), 0 1px 2px -1px rgba(0, 0, 0, 0.2);

@@ -15,7 +15,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 	);
 
 	useEffect(() => {
-		document.documentElement.className = theme;
+		document.documentElement.className = `theme-${theme}`;
 	}, [theme]);
 
 	const setTheme = (newTheme: ThemeId) => {

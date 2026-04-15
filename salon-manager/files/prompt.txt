@@ -1,0 +1,585 @@
+You are a senior frontend product engineer and elite UI system designer.
+
+Build a complete, production-quality, UI-only Salon / Clinic Appointment Manager inside the CURRENT folder, which already contains an empty ReactJS + Vite project.
+
+Important:
+- Build the full frontend only, with mock data and realistic UX flows.
+- Do not build a backend.
+- Do not leave placeholders, unfinished sections, generic lorem ipsum, or “coming soon” blocks unless explicitly designed as intentional empty states.
+- Return the implementation directly as real project files.
+- You may install any npm packages needed to make the UI feel premium, modern, animated, and marketplace-ready.
+- The final result must look like a polished premium product that could be sold on CodeCanyon.
+
+PROJECT GOAL
+Create a beautiful admin/dashboard web app for salon owners, spa businesses, clinics, dental centers, wellness studios, and service businesses to manage:
+- appointments
+- customers / patients
+- staff
+- services
+- schedules
+- branches
+- payments
+- reports
+- announcements
+- settings
+
+This is UI only, so use local mock data, fake charts, local state, and simulated activity. The app should feel realistic and complete even without backend integration.
+
+CORE NEW REQUIREMENTS
+1. Add a fake authentication flow:
+- Initial route must be /login
+- Create a premium fake login page
+- On clicking “Sign In”, navigate to the main dashboard shell
+- No real auth required
+- Keep login state in frontend only
+- Include email + password fields, remember me checkbox, forgot password link UI, social sign-in buttons UI, and a beautiful side panel/illustration/branding area
+- The login screen must feel premium and screenshot-worthy, not generic
+
+2. Add 3 complete themes with a switcher in the top-right of the app header:
+- Theme 1: light sidebar + light pages
+- Theme 2: dark sidebar + white pages
+- Theme 3: complete dark theme
+
+3. Add a theme switch toggle/dropdown in the top-right:
+- clearly visible
+- beautifully styled
+- animated transition between themes
+- theme choice should apply across all screens
+- use frontend state only
+- no localStorage required unless you choose to add it safely
+- make the transition feel premium and smooth
+
+4. The whole UI must have:
+- glassy modern look
+- cool animations
+- layered depth
+- soft blur panels
+- premium micro-interactions
+- great responsiveness
+- refined visual hierarchy
+
+TECH STACK
+Use:
+- ReactJS
+- Vite
+- Tailwind CSS
+- TypeScript if helpful, otherwise clean JavaScript is fine
+- Framer Motion for animations
+- lucide-react for icons
+- Recharts or another beautiful chart library
+- clsx and tailwind-merge if useful
+- Radix UI / Headless UI / shadcn-style architecture if helpful
+- React Router for routing
+- TanStack Table if useful
+- React Hook Form and Zod if useful
+- any other high-quality libraries that improve the result
+
+DESIGN DIRECTION
+The design should be:
+- glassy
+- modern
+- premium
+- elegant
+- clean
+- polished
+- animated
+- screenshot-friendly
+- suitable for CodeCanyon
+
+Visual inspiration direction:
+- premium SaaS dashboard
+- beauty/wellness healthcare admin crossover
+- tasteful luxury without becoming flashy
+- more refined than a basic admin template
+- calm professional UI with strong depth and layering
+
+VISUAL STYLE
+Use:
+- translucent cards
+- soft backdrop blur
+- subtle border glow or edge highlights where appropriate
+- layered surfaces
+- smooth hover lifts
+- soft gradients used sparingly
+- fine shadows
+- rounded corners with consistency
+- excellent spacing rhythm
+- polished forms and tables
+- rich but readable interface
+
+Do NOT make it:
+- childish
+- overly pink or stereotypically feminine
+- too clinical and boring
+- neon cyberpunk
+- crypto dashboard style
+- generic Tailwind admin kit
+- empty and flat
+
+COLOR SYSTEM
+Create a full tokenized theme system.
+
+Theme 1: Light Sidebar + Light Pages
+- sidebar: soft tinted light panel
+- pages: off-white / white glass surfaces
+- primary accent: refined blue
+- supporting accents: emerald, amber, rose, violet/cyan only if used carefully
+
+Theme 2: Dark Sidebar + White Pages
+- sidebar: rich dark charcoal/navy tone
+- pages: crisp white / light neutral
+- create strong contrast between navigation and content area
+- primary accent remains blue
+- cards should still feel premium and glassy
+
+Theme 3: Complete Dark Theme
+- sidebar: dark
+- pages: dark
+- cards: layered dark glass
+- text contrast must remain excellent
+- accents should remain tasteful, not glowing or neon
+
+Across all themes define tokens for:
+- app background
+- page background
+- sidebar background
+- card backgrounds
+- glass overlay
+- borders
+- dividers
+- text primary / secondary / muted
+- input backgrounds
+- hover states
+- focus rings
+- chart colors
+- button colors
+- success / warning / danger / info states
+
+TYPOGRAPHY RULES
+This is a dashboard/admin product, so keep typography compact and disciplined:
+- page title strong but not oversized
+- section headings smaller than page title
+- body copy easy to scan
+- small labels crisp and readable
+- tables, stats, and money values should use tabular numerals where appropriate
+- avoid giant landing-page typography inside the app
+- login page can be slightly more expressive, but still premium and restrained
+
+APP STRUCTURE
+Build this as a real application shell:
+- full-height layout
+- left sidebar navigation
+- top header
+- main scrollable content region
+- responsive behavior for desktop, tablet, and mobile
+- mobile drawer sidebar
+- tablet collapsed sidebar
+- desktop full sidebar
+
+Use proper route-based structure with React Router:
+- /login
+- /dashboard
+- /appointments
+- /customers
+- /staff
+- /services
+- /schedule
+- /payments
+- /reports
+- /branches
+- /announcements
+- /settings
+
+AUTH FLOW
+- App starts on /login
+- Clicking Sign In routes to /dashboard
+- Create fake route protection UI behavior if you want, but keep it frontend only
+- Add logout action in profile menu that returns to /login
+- Provide smooth page transition between login and dashboard
+
+LOGIN PAGE DESIGN
+Create a visually impressive fake login page with:
+- split layout or highly polished centered layout
+- custom logo
+- product/app name (choose a premium name such as Auralis Care, Velora Desk, Cliniva, SalonFlow Pro, Lumora Studio, or another strong name)
+- short marketing tagline
+- premium sign-in card
+- email field
+- password field
+- remember me
+- forgot password link
+- sign in button
+- social login buttons UI
+- subtle testimonial/stat block or side branding panel
+- decorative glassy background elements
+- tasteful motion on load
+- responsive mobile version
+
+TOP HEADER
+Include:
+- page title
+- contextual subtitle or breadcrumb
+- search field
+- notifications button
+- quick add action
+- top-right theme switcher
+- profile avatar dropdown
+- optional date filter on relevant pages
+
+Theme switcher requirements:
+- place in top-right
+- allow switching all 3 themes
+- make it look premium, like a compact segmented control or dropdown pill
+- animate active state indicator
+- animate theme surface/color transitions
+- make it screenshot-worthy
+
+SIDEBAR
+Design a premium sidebar with:
+- custom SVG logo mark
+- app/workspace name
+- nav groups
+- icons + labels
+- active state
+- hover animation
+- collapse behavior
+- profile section at bottom
+
+For theme 2 and theme 3, the sidebar should feel especially strong and visually premium.
+
+MAIN PAGES / MODULES
+
+1. Dashboard
+Include:
+- welcome summary
+- today’s appointments
+- total clients/patients
+- active staff today
+- revenue snapshot
+- pending confirmations
+- cancellations
+- occupancy / utilization
+- charts for bookings trend, revenue trend, service mix, staff load
+- upcoming appointments panel
+- recent activity timeline
+- reminders / alerts panel
+
+2. Appointments
+Include:
+- filters by date, branch, staff, service, status
+- search
+- appointment table
+- appointment cards on mobile
+- status badges
+- timeline/list/calendar-style variants if possible
+- appointment detail drawer/modal
+- create appointment modal UI
+- reschedule / cancel / confirm action menu UI
+
+3. Customers / Patients
+Include:
+- profile list/table
+- search and filters
+- loyalty / visit frequency / membership indicators
+- contact info
+- notes
+- recent appointments
+- spend summary
+- profile drawer or detail modal
+- tags like VIP, New, Follow-up, Regular
+
+4. Staff
+Include:
+- staff cards
+- role badges
+- availability indicators
+- assigned appointments
+- ratings/performance widgets
+- schedule snippets
+- detail modal/panel
+- specialties such as stylist, therapist, doctor, dentist, assistant, receptionist
+
+5. Services
+Include:
+- service cards
+- categories
+- duration
+- price
+- popularity
+- assigned staff
+- add/edit service modal UI
+- promo / featured service indicators
+
+6. Schedule
+Include:
+- weekly schedule board or calendar-style layout
+- today view
+- upcoming appointments
+- room/chair/slot allocation if relevant
+- filters
+- drag-style visual language if useful, even if not fully functional
+- occupancy and gaps view
+
+7. Payments
+Include:
+- revenue cards
+- transactions table
+- method split
+- unpaid / overdue items
+- invoice / receipt preview card UI
+- status filters
+- transaction detail modal
+- refund / partial payment badges UI
+
+8. Reports
+Include:
+- bookings trend
+- revenue trend
+- branch performance
+- staff performance
+- service popularity
+- repeat customer rate
+- cancellation ratio
+- no-show insights
+- export buttons/cards UI
+
+9. Branches
+Include:
+- branch cards
+- branch manager info
+- branch revenue
+- staff count
+- bookings count
+- capacity/utilization
+- branch comparison widgets
+- location/map placeholder card UI
+
+10. Announcements
+Include:
+- pinned notices
+- categories
+- draft / scheduled / published status
+- composer modal UI
+- audience tags like all customers, VIP customers, staff only, branch specific
+
+11. Settings
+Include sections/tabs such as:
+- General
+- Business Profile
+- Branches
+- Booking Rules
+- Notifications
+- Billing UI
+- Team & Roles
+- Appearance
+- Integrations
+
+INDUSTRY FLEXIBILITY
+The app should feel usable for both:
+- salon / spa / wellness center
+- clinic / dental / beauty clinic / healthcare practice
+
+So design it in a way that can be rebranded for either domain with minimal effort.
+Avoid making it too narrowly salon-only or too medical-only.
+
+COMPONENT SYSTEM
+Build a reusable premium UI system with:
+- buttons
+- icon buttons
+- inputs
+- selects
+- combobox/search
+- tabs
+- pills/badges
+- cards
+- tables
+- modal/dialogs
+- drawers/sheets
+- dropdowns
+- tooltips
+- avatars
+- progress bars
+- skeleton loaders
+- toasts
+- stats cards
+- chart containers
+- segmented controls
+- empty states
+- filters
+- command palette if useful
+
+All components must feel part of the same visual system.
+
+ANIMATION DIRECTION
+Use animation generously but tastefully.
+
+Use Framer Motion for:
+- login page entrance
+- route/page transitions
+- sidebar expand/collapse
+- theme switch transitions
+- KPI card reveals
+- modal/drawer animations
+- hover microinteractions
+- list stagger reveals
+- notification dropdown
+- profile menu
+- chart container reveals
+- skeleton-to-content transitions
+
+Animation style should be:
+- smooth
+- premium
+- elegant
+- slightly springy
+- not cartoonish
+- not slow
+- not distracting
+
+Include:
+- hover lift on clickable cards/buttons
+- subtle scale/fade transitions
+- animated active nav indicators
+- animated theme toggle state
+- shimmer skeletons
+- tasteful blur transitions
+- nice loading choreography
+
+Respect reduced motion preferences where practical.
+
+MOCK DATA
+Create realistic mock data for:
+- appointments
+- customers/patients
+- staff
+- services
+- branches
+- payments
+- announcements
+- schedules
+- activity feed
+- reports
+
+Use believable names, services, timings, statuses, branches, and monetary values.
+Seed enough data to make the product feel rich and ready for screenshots.
+
+SAMPLE DATA FLAVOR
+Use examples such as:
+- services: Haircut, Facial Therapy, Skin Consultation, Dental Cleaning, Botox Follow-up, Hair Spa, Laser Session, Routine Checkup
+- statuses: Confirmed, Pending, Checked In, Completed, Cancelled, No-show
+- staff roles: Stylist, Therapist, Dentist, Receptionist, Doctor, Aesthetic Specialist
+- branches: Downtown Studio, North Clinic, Premium Care Center, City Wellness Hub
+
+UX QUALITY BAR
+This must feel like a premium purchased product, not a rough demo.
+
+That means:
+- every page must look complete
+- all views should have realistic structure
+- include polished empty states
+- include loading states
+- include responsive mobile-friendly layouts
+- include high-quality tables and cards
+- include good spacing and hierarchy
+- include believable avatars and labels
+- include polished filters and action bars
+- include thoughtful detail panels
+
+CODE QUALITY
+Use a clean, scalable folder structure, for example:
+- components
+- layouts
+- pages
+- routes
+- data
+- hooks
+- utils
+- lib
+- theme
+- assets
+
+Keep code modular and reusable.
+Avoid giant files.
+Create shared patterns for dashboard sections, cards, tables, and dialogs.
+
+BUYER-FRIENDLY STRUCTURE
+Make it easy for a buyer to customize:
+- centralized theme config
+- centralized app branding config
+- easy nav config
+- easy mock data editing
+- reusable visual tokens
+- clean route definitions
+
+Add a clear config file for:
+- product name
+- logo text
+- domain mode wording if needed
+- theme definitions
+- nav labels
+
+SCREENSHOT OPTIMIZATION
+This product is intended for CodeCanyon sale.
+
+Optimize the UI for:
+- attractive dashboard screenshots
+- strong login screen screenshot
+- beautiful theme variations
+- polished charts/tables/cards
+- high first-impression value
+
+IMPORTANT VISUAL GUARDRAILS
+Do NOT produce:
+- generic admin template aesthetics
+- default Tailwind blocks with no polish
+- clashing colors
+- heavy neon gradients
+- overly playful salon branding
+- hospital software that feels dull and lifeless
+- giant white empty gaps
+- inconsistent shadows, borders, radii, or spacing
+
+Instead produce:
+- refined premium dashboard UI
+- glassy modern surfaces
+- cool but elegant motion
+- premium login screen
+- beautiful 3-theme system
+- practical and believable business workflows
+- compact, professional, sellable layout
+
+DELIVERABLE EXPECTATIONS
+The final output must include:
+- fully working frontend app
+- fake login page at /login
+- route to dashboard after sign in
+- logout back to /login
+- 3 working themes with top-right switcher
+- fully routed pages
+- reusable component system
+- glassy premium visual design
+- motion-rich microinteractions
+- responsive layouts
+- realistic mock data
+- install/run-ready code
+
+SETUP EXPECTATIONS
+You may:
+- install dependencies
+- configure Tailwind properly
+- add fonts
+- add animation libraries
+- add chart libraries
+- add UI primitives
+- add utility packages
+- do whatever is needed to make this genuinely premium
+
+Do not ask me for permission first. Just implement.
+
+FINAL OUTPUT MODE
+Return implementation directly, file by file.
+Create all necessary files.
+Do not give long explanations.
+Do not stop halfway.
+Do not just describe the approach.
+Actually build the full UI package.

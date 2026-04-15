@@ -9,8 +9,10 @@ import { Badge } from "@/components/ui/Badge";
 import { Avatar } from "@/components/ui/Avatar";
 import { Drawer } from "@/components/ui/Drawer";
 import { Pagination } from "@/components/ui/Table";
+import { Modal } from "@/components/ui/Modal";
+import { Input, Select } from "@/components/ui/Input";
 import { contacts } from "@/data/mockData";
-import { leadStatuses } from "@/config/theme";
+import { leadStatuses, leadSources } from "@/config/theme";
 import { formatRelativeDate } from "@/utils/formatters";
 
 export function ContactsPage() {
@@ -18,6 +20,7 @@ export function ContactsPage() {
 	const [statusFilter, setStatusFilter] = useState("");
 	const [page, setPage] = useState(1);
 	const [selectedContact, setSelectedContact] = useState<string | null>(null);
+	const [showAddModal, setShowAddModal] = useState(false);
 	const perPage = 10;
 
 	const filtered = useMemo(() => {
@@ -44,7 +47,7 @@ export function ContactsPage() {
 					title="Contacts"
 					subtitle={`${filtered.length} contacts in your CRM`}
 					breadcrumbs={[{ label: "Contacts" }]}
-					actions={<Button icon={<Plus size={16} />}>Add Contact</Button>}
+					actions={<Button icon={<Plus size={16} />} onClick={() => setShowAddModal(true)}>Add Contact</Button>}
 				/>
 
 				<div className="p-6 lg:p-8 space-y-6">
@@ -187,6 +190,39 @@ export function ContactsPage() {
 					</div>
 				</div>
 			</div>
+
+			{/* Add Contact Modal */}
+			<Modal
+				isOpen={showAddModal}
+				onClose={() => setShowAddModal(false)}
+				title="Add New Contact"
+				size="lg"
+				footer={
+					<>
+						<Button variant="outline" onClick={() => setShowAddModal(false)}>Cancel</Button>
+						<Button onClick={() => setShowAddModal(false)}>Add Contact</Button>
+					</>
+				}
+			>
+				<div className="space-y-4">
+					<div className="grid grid-cols-2 gap-4">
+						<Input label="Full Name" placeholder="Jane Smith" />
+						<Input label="Email" type="email" placeholder="jane@company.com" />
+					</div>
+					<div className="grid grid-cols-2 gap-4">
+						<Input label="Phone" placeholder="+1 555 0100" />
+						<Input label="Role / Title" placeholder="VP of Marketing" />
+					</div>
+					<div className="grid grid-cols-2 gap-4">
+						<Input label="Company" placeholder="Acme Corp" />
+						<Select label="Status" options={[{ value: "", label: "Select status" }, ...leadStatuses.map((s) => ({ value: s.value, label: s.label }))]} />
+					</div>
+					<div className="grid grid-cols-2 gap-4">
+						<Select label="Source" options={[{ value: "", label: "Select source" }, ...leadSources.map((s) => ({ value: s, label: s }))]} />
+					</div>
+					<Input label="Notes" placeholder="Add any relevant notes about this contact..." />
+				</div>
+			</Modal>
 		</AppShell>
 	);
 }
