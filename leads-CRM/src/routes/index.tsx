@@ -19,8 +19,8 @@ function PageLoader() {
 	return (
 		<div className="flex items-center justify-center h-64">
 			<div className="flex flex-col items-center gap-3">
-				<div className="w-8 h-8 rounded-full border-2 border-[var(--color-border)] border-t-[var(--color-primary)] animate-spin" />
-				<span className="text-sm text-[var(--color-text-muted)]">Loading...</span>
+				<div className="w-8 h-8 rounded-full border-2 border-(--color-border) border-t-(--color-primary) animate-spin" />
+				<span className="text-sm text-(--color-text-muted)">Loading...</span>
 			</div>
 		</div>
 	);

@@ -65,8 +65,8 @@ export function LeadsPage() {
 				<div className="flex items-center gap-3">
 					<Avatar name={lead.name} size="sm" color="#3b82f6" />
 					<div>
-						<p className="text-sm font-medium text-[var(--color-text-primary)]">{lead.name}</p>
-						<p className="text-xs text-[var(--color-text-muted)]">{lead.email}</p>
+						<p className="text-sm font-medium text-(--color-text-primary)">{lead.name}</p>
+						<p className="text-xs text-(--color-text-muted)">{lead.email}</p>
 					</div>
 				</div>
 			),
@@ -75,7 +75,7 @@ export function LeadsPage() {
 			key: "company",
 			label: "Company",
 			render: (lead: (typeof leads)[0]) => (
-				<span className="text-sm text-[var(--color-text-secondary)]">{lead.company || "—"}</span>
+				<span className="text-sm text-(--color-text-secondary)">{lead.company || "—"}</span>
 			),
 		},
 		{
@@ -113,7 +113,7 @@ export function LeadsPage() {
 			key: "estimatedValue",
 			label: "Value",
 			render: (lead: (typeof leads)[0]) => (
-				<span className="text-sm font-medium text-[var(--color-text-primary)]">
+				<span className="text-sm font-medium text-(--color-text-primary)">
 					{formatCurrency(lead.estimatedValue, true)}
 				</span>
 			),
@@ -122,7 +122,7 @@ export function LeadsPage() {
 			key: "lastActivity",
 			label: "Last Activity",
 			render: (lead: (typeof leads)[0]) => (
-				<span className="text-xs text-[var(--color-text-muted)]">
+				<span className="text-xs text-(--color-text-muted)">
 					{formatRelativeDate(lead.lastActivity)}
 				</span>
 			),
@@ -135,7 +135,7 @@ export function LeadsPage() {
 				return (
 					<div className="flex items-center gap-2">
 						<div className="w-2 h-2 rounded-full" style={{ backgroundColor: colors[lead.priority] }} />
-						<span className="text-xs text-[var(--color-text-secondary)] capitalize">{lead.priority}</span>
+						<span className="text-xs text-(--color-text-secondary) capitalize">{lead.priority}</span>
 					</div>
 				);
 			},
@@ -145,10 +145,10 @@ export function LeadsPage() {
 			label: "",
 			render: (lead: (typeof leads)[0]) => (
 				<button
-					className="p-1.5 rounded-lg hover:bg-[var(--color-bg-tertiary)] transition-colors opacity-0 group-hover:opacity-100"
+					className="p-1.5 rounded-lg hover:bg-(--color-bg-tertiary) transition-colors opacity-0 group-hover:opacity-100"
 					onClick={(e) => e.stopPropagation()}
 				>
-					<MoreHorizontal size={14} className="text-[var(--color-text-muted)]" />
+					<MoreHorizontal size={14} className="text-(--color-text-muted)" />
 				</button>
 			),
 		},
@@ -174,13 +174,13 @@ export function LeadsPage() {
 						<div className="flex flex-wrap items-center gap-3">
 							<div className="flex-1 min-w-[200px]">
 								<div className="relative">
-									<Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--color-text-muted)]" />
+									<Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-(--color-text-muted)" />
 									<input
 										type="text"
 										placeholder="Search leads by name, company, email..."
 										value={query}
 										onChange={(e) => { setQuery(e.target.value); setPage(1); }}
-										className="w-full h-9 pl-9 pr-4 text-sm rounded-lg border border-[var(--color-border)] bg-[var(--color-bg)] text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)] focus:border-transparent transition-all"
+										className="w-full h-9 pl-9 pr-4 text-sm rounded-lg border border-(--color-border) bg-(--color-bg) text-(--color-text-primary) placeholder:text-(--color-text-muted) focus:outline-none focus:ring-2 focus:ring-(--color-primary) focus:border-transparent transition-all"
 									/>
 								</div>
 							</div>
@@ -189,7 +189,7 @@ export function LeadsPage() {
 								<select
 									value={statusFilter}
 									onChange={(e) => { setStatusFilter(e.target.value); setPage(1); }}
-									className="h-9 px-3 text-sm rounded-lg border border-[var(--color-border)] bg-[var(--color-bg)] text-[var(--color-text-secondary)] focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)] cursor-pointer"
+									className="h-9 px-3 text-sm rounded-lg border border-(--color-border) bg-(--color-bg) text-(--color-text-secondary) focus:outline-none focus:ring-2 focus:ring-(--color-primary) cursor-pointer"
 								>
 									<option value="">All Status</option>
 									{leadStatuses.map((s) => (
@@ -200,7 +200,7 @@ export function LeadsPage() {
 								<select
 									value={sourceFilter}
 									onChange={(e) => { setSourceFilter(e.target.value); setPage(1); }}
-									className="h-9 px-3 text-sm rounded-lg border border-[var(--color-border)] bg-[var(--color-bg)] text-[var(--color-text-secondary)] focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)] cursor-pointer"
+									className="h-9 px-3 text-sm rounded-lg border border-(--color-border) bg-(--color-bg) text-(--color-text-secondary) focus:outline-none focus:ring-2 focus:ring-(--color-primary) cursor-pointer"
 								>
 									<option value="">All Sources</option>
 									{leadSources.map((s) => (
@@ -211,7 +211,7 @@ export function LeadsPage() {
 								<select
 									value={assignedFilter}
 									onChange={(e) => { setAssignedFilter(e.target.value); setPage(1); }}
-									className="h-9 px-3 text-sm rounded-lg border border-[var(--color-border)] bg-[var(--color-bg)] text-[var(--color-text-secondary)] focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)] cursor-pointer"
+									className="h-9 px-3 text-sm rounded-lg border border-(--color-border) bg-(--color-bg) text-(--color-text-secondary) focus:outline-none focus:ring-2 focus:ring-(--color-primary) cursor-pointer"
 								>
 									<option value="">All Assignees</option>
 									{teamMembers.map((m) => (
@@ -222,7 +222,7 @@ export function LeadsPage() {
 								<select
 									value={priorityFilter}
 									onChange={(e) => { setPriorityFilter(e.target.value); setPage(1); }}
-									className="h-9 px-3 text-sm rounded-lg border border-[var(--color-border)] bg-[var(--color-bg)] text-[var(--color-text-secondary)] focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)] cursor-pointer"
+									className="h-9 px-3 text-sm rounded-lg border border-(--color-border) bg-(--color-bg) text-(--color-text-secondary) focus:outline-none focus:ring-2 focus:ring-(--color-primary) cursor-pointer"
 								>
 									<option value="">All Priority</option>
 									<option value="high">High</option>
@@ -236,7 +236,7 @@ export function LeadsPage() {
 											setStatusFilter(""); setSourceFilter(""); setAssignedFilter(""); setPriorityFilter("");
 											setPage(1);
 										}}
-										className="h-9 px-3 text-sm rounded-lg border border-[var(--color-border)] text-[var(--color-danger)] hover:bg-[var(--color-danger-soft)] transition-colors flex items-center gap-1.5"
+										className="h-9 px-3 text-sm rounded-lg border border-(--color-border) text-(--color-danger) hover:bg-(--color-danger-soft) transition-colors flex items-center gap-1.5"
 									>
 										<X size={12} /> Clear ({activeFiltersCount})
 									</button>
@@ -254,11 +254,11 @@ export function LeadsPage() {
 						<div className="overflow-x-auto group">
 							<table className="w-full">
 								<thead>
-									<tr className="border-b border-[var(--color-border)]">
+									<tr className="border-b border-(--color-border)">
 										{columns.map((col) => (
 											<th
 												key={col.key}
-												className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-[var(--color-text-muted)]"
+												className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-(--color-text-muted)"
 											>
 												{col.label}
 											</th>
@@ -283,8 +283,8 @@ export function LeadsPage() {
 											<tr
 												key={lead.id}
 												className={[
-													"border-b border-[var(--color-border-subtle)] transition-colors cursor-pointer hover:bg-[var(--color-bg-tertiary)]/50",
-													index % 2 === 0 ? "bg-[var(--color-surface)]" : "bg-[var(--color-bg)]",
+													"border-b border-(--color-border-subtle) transition-colors cursor-pointer hover:bg-(--color-bg-tertiary)/50",
+													index % 2 === 0 ? "bg-(--color-surface)" : "bg-(--color-bg)",
 												].join(" ")}
 												onClick={() => navigate(`/leads/${lead.id}`)}
 											>
@@ -292,12 +292,12 @@ export function LeadsPage() {
 													<div className="flex items-center gap-3">
 														<Avatar name={lead.name} size="sm" color="#3b82f6" />
 														<div>
-															<p className="text-sm font-medium text-[var(--color-text-primary)]">{lead.name}</p>
-															<p className="text-xs text-[var(--color-text-muted)]">{lead.email}</p>
+															<p className="text-sm font-medium text-(--color-text-primary)">{lead.name}</p>
+															<p className="text-xs text-(--color-text-muted)">{lead.email}</p>
 														</div>
 													</div>
 												</td>
-												<td className="px-4 py-3.5 text-sm text-[var(--color-text-secondary)]">{lead.company || "—"}</td>
+												<td className="px-4 py-3.5 text-sm text-(--color-text-secondary)">{lead.company || "—"}</td>
 												<td className="px-4 py-3.5"><Badge variant="muted" size="sm">{lead.source}</Badge></td>
 												<td className="px-4 py-3.5">
 													<Badge variant={variantMap[lead.status] ?? "default"} size="sm">{status?.label ?? lead.status}</Badge>
@@ -305,20 +305,20 @@ export function LeadsPage() {
 												<td className="px-4 py-3.5">
 													<Avatar name={lead.assignedTo.name} size="xs" color={lead.assignedTo.color} />
 												</td>
-												<td className="px-4 py-3.5 text-sm font-medium text-[var(--color-text-primary)]">{formatCurrency(lead.estimatedValue, true)}</td>
-												<td className="px-4 py-3.5 text-xs text-[var(--color-text-muted)]">{formatRelativeDate(lead.lastActivity)}</td>
+												<td className="px-4 py-3.5 text-sm font-medium text-(--color-text-primary)">{formatCurrency(lead.estimatedValue, true)}</td>
+												<td className="px-4 py-3.5 text-xs text-(--color-text-muted)">{formatRelativeDate(lead.lastActivity)}</td>
 												<td className="px-4 py-3.5">
 													<div className="flex items-center gap-2">
 														<div className="w-2 h-2 rounded-full" style={{ backgroundColor: priorityColors[lead.priority] }} />
-														<span className="text-xs text-[var(--color-text-secondary)] capitalize">{lead.priority}</span>
+														<span className="text-xs text-(--color-text-secondary) capitalize">{lead.priority}</span>
 													</div>
 												</td>
 												<td className="px-4 py-3.5">
 													<button
-														className="p-1.5 rounded-lg hover:bg-[var(--color-bg-tertiary)] transition-colors"
+														className="p-1.5 rounded-lg hover:bg-(--color-bg-tertiary) transition-colors"
 														onClick={(e) => e.stopPropagation()}
 													>
-														<MoreHorizontal size={14} className="text-[var(--color-text-muted)]" />
+														<MoreHorizontal size={14} className="text-(--color-text-muted)" />
 													</button>
 												</td>
 											</tr>
@@ -329,7 +329,7 @@ export function LeadsPage() {
 						</div>
 
 						{totalPages > 1 && (
-							<div className="border-t border-[var(--color-border)]">
+							<div className="border-t border-(--color-border)">
 								<Pagination current={page} total={totalPages} onPageChange={setPage} />
 							</div>
 						)}

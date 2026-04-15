@@ -82,7 +82,7 @@ export function ActivitiesPage() {
 								<select
 									value={typeFilter}
 									onChange={(e) => setTypeFilter(e.target.value)}
-									className="h-9 px-3 text-sm rounded-lg border border-[var(--color-border)] bg-[var(--color-bg)] text-[var(--color-text-secondary)] focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)] cursor-pointer"
+									className="h-9 px-3 text-sm rounded-lg border border-(--color-border) bg-(--color-bg) text-(--color-text-secondary) focus:outline-none focus:ring-2 focus:ring-(--color-primary) cursor-pointer"
 								>
 									<option value="">All Types</option>
 									{Object.entries(activityConfig).map(([key, cfg]) => (
@@ -92,7 +92,7 @@ export function ActivitiesPage() {
 								<select
 									value={userFilter}
 									onChange={(e) => setUserFilter(e.target.value)}
-									className="h-9 px-3 text-sm rounded-lg border border-[var(--color-border)] bg-[var(--color-bg)] text-[var(--color-text-secondary)] focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)] cursor-pointer"
+									className="h-9 px-3 text-sm rounded-lg border border-(--color-border) bg-(--color-bg) text-(--color-text-secondary) focus:outline-none focus:ring-2 focus:ring-(--color-primary) cursor-pointer"
 								>
 									<option value="">All Team Members</option>
 									{teamMembers.map((m) => (
@@ -109,11 +109,11 @@ export function ActivitiesPage() {
 								return (
 									<div key={date}>
 										<div className="flex items-center gap-4 mb-4">
-											<div className="flex-1 h-px bg-[var(--color-border)]" />
-											<span className="text-sm font-semibold text-[var(--color-text-muted)] px-3 py-1 rounded-full bg-[var(--color-bg-tertiary)]">
+											<div className="flex-1 h-px bg-(--color-border)" />
+											<span className="text-sm font-semibold text-(--color-text-muted) px-3 py-1 rounded-full bg-(--color-bg-tertiary)">
 												{date}
 											</span>
-											<div className="flex-1 h-px bg-[var(--color-border)]" />
+											<div className="flex-1 h-px bg-(--color-border)" />
 										</div>
 
 										<div className="space-y-3">
@@ -130,7 +130,7 @@ export function ActivitiesPage() {
 														<Card padding="sm">
 															<div className="flex items-start gap-4">
 																<div
-																	className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0"
+																	className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
 																	style={{ backgroundColor: `${cfg.color}15` }}
 																>
 																	<Icon size={18} style={{ color: cfg.color }} />
@@ -147,16 +147,16 @@ export function ActivitiesPage() {
 																		>
 																			{cfg.label}
 																		</Badge>
-																		<span className="text-xs text-[var(--color-text-muted)]">
+																		<span className="text-xs text-(--color-text-muted)">
 																			{new Date(activity.timestamp).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })}
 																		</span>
 																	</div>
-																	<p className="text-sm text-[var(--color-text-secondary)]">
-																		<strong className="font-semibold text-[var(--color-text-primary)]">{activity.user.name}</strong>{" "}
+																	<p className="text-sm text-(--color-text-secondary)">
+																		<strong className="font-semibold text-(--color-text-primary)">{activity.user.name}</strong>{" "}
 																		{activity.title.replace(`${activity.user.name} `, "")}
 																	</p>
 																	{activity.description && (
-																		<p className="text-xs text-[var(--color-text-muted)] mt-1.5 leading-relaxed">
+																		<p className="text-xs text-(--color-text-muted) mt-1.5 leading-relaxed">
 																			{activity.description}
 																		</p>
 																	)}

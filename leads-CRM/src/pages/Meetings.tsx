@@ -37,14 +37,14 @@ export function MeetingsPage() {
 
 				<div className="p-6 lg:p-8 space-y-6">
 					{/* Tabs */}
-					<div className="flex items-center gap-1 p-1 bg-[var(--color-bg-tertiary)] rounded-xl w-fit">
+					<div className="flex items-center gap-1 p-1 bg-(--color-bg-tertiary) rounded-xl w-fit">
 						<button
 							onClick={() => setTab("upcoming")}
 							className={[
 								"flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-lg transition-all duration-200",
 								tab === "upcoming"
-									? "bg-[var(--color-surface)] text-[var(--color-text-primary)] shadow-sm"
-									: "text-[var(--color-text-muted)] hover:text-[var(--color-text-secondary)]",
+									? "bg-(--color-surface) text-(--color-text-primary) shadow-sm"
+									: "text-(--color-text-muted) hover:text-(--color-text-secondary)",
 							].join(" ")}
 						>
 							Upcoming ({upcoming.length})
@@ -54,8 +54,8 @@ export function MeetingsPage() {
 							className={[
 								"flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-lg transition-all duration-200",
 								tab === "past"
-									? "bg-[var(--color-surface)] text-[var(--color-text-primary)] shadow-sm"
-									: "text-[var(--color-text-muted)] hover:text-[var(--color-text-secondary)]",
+									? "bg-(--color-surface) text-(--color-text-primary) shadow-sm"
+									: "text-(--color-text-muted) hover:text-(--color-text-secondary)",
 							].join(" ")}
 						>
 							Past ({past.length})
@@ -77,7 +77,7 @@ export function MeetingsPage() {
 										{/* Date header */}
 										<div className="flex items-center gap-3 mb-4">
 											<div
-												className="w-14 h-14 rounded-xl flex flex-col items-center justify-center flex-shrink-0"
+												className="w-14 h-14 rounded-xl flex flex-col items-center justify-center shrink-0"
 												style={{ backgroundColor: isPast ? "var(--color-bg-tertiary)" : "var(--color-primary-soft)" }}
 											>
 												<span
@@ -94,37 +94,37 @@ export function MeetingsPage() {
 												</span>
 											</div>
 											<div>
-												<p className="text-sm font-semibold text-[var(--color-text-primary)]">{meeting.title}</p>
+												<p className="text-sm font-semibold text-(--color-text-primary)">{meeting.title}</p>
 												<div className="flex items-center gap-2 mt-1">
 													{typeIcons[meeting.type]}
-													<span className="text-xs text-[var(--color-text-muted)] capitalize">{meeting.type}</span>
-													<span className="text-xs text-[var(--color-text-muted)]">·</span>
-													<Clock size={11} className="text-[var(--color-text-muted)]" />
-													<span className="text-xs text-[var(--color-text-muted)]">{meeting.time}</span>
+													<span className="text-xs text-(--color-text-muted) capitalize">{meeting.type}</span>
+													<span className="text-xs text-(--color-text-muted)">·</span>
+													<Clock size={11} className="text-(--color-text-muted)" />
+													<span className="text-xs text-(--color-text-muted)">{meeting.time}</span>
 												</div>
 											</div>
 										</div>
 
 										{/* Description */}
-										<p className="text-xs text-[var(--color-text-secondary)] mb-4 line-clamp-2">{meeting.description}</p>
+										<p className="text-xs text-(--color-text-secondary) mb-4 line-clamp-2">{meeting.description}</p>
 
 										{/* Agenda */}
-										<div className="mb-4 p-3 rounded-xl bg-[var(--color-bg)]">
-											<p className="text-[10px] font-semibold text-[var(--color-text-muted)] uppercase mb-1.5">Agenda</p>
-											<p className="text-xs text-[var(--color-text-secondary)] whitespace-pre-line leading-relaxed">{meeting.agenda}</p>
+										<div className="mb-4 p-3 rounded-xl bg-(--color-bg)">
+											<p className="text-[10px] font-semibold text-(--color-text-muted) uppercase mb-1.5">Agenda</p>
+											<p className="text-xs text-(--color-text-secondary) whitespace-pre-line leading-relaxed">{meeting.agenda}</p>
 										</div>
 
 										{/* Attendees */}
 										<div className="mb-4">
 											<div className="flex items-center gap-2 mb-2">
-												<UsersIcon size={12} className="text-[var(--color-text-muted)]" />
-												<span className="text-[10px] font-semibold text-[var(--color-text-muted)] uppercase">
+												<UsersIcon size={12} className="text-(--color-text-muted)" />
+												<span className="text-[10px] font-semibold text-(--color-text-muted) uppercase">
 													{meeting.attendees.length} Attendees
 												</span>
 											</div>
 											<div className="flex flex-wrap gap-1.5">
 												{meeting.attendees.map((a) => (
-													<span key={a} className="text-xs px-2 py-0.5 rounded-full bg-[var(--color-bg-tertiary)] text-[var(--color-text-secondary)]">
+													<span key={a} className="text-xs px-2 py-0.5 rounded-full bg-(--color-bg-tertiary) text-(--color-text-secondary)">
 														{a}
 													</span>
 												))}
@@ -132,10 +132,10 @@ export function MeetingsPage() {
 										</div>
 
 										{/* Footer */}
-										<div className="flex items-center justify-between pt-3 border-t border-[var(--color-border-subtle)]">
+										<div className="flex items-center justify-between pt-3 border-t border-(--color-border-subtle)">
 											<div className="flex items-center gap-2">
 												<Avatar name={meeting.assignedTo.name} size="xs" color={meeting.assignedTo.color} />
-												<span className="text-xs text-[var(--color-text-muted)]">{meeting.assignedTo.name.split(" ")[0]}</span>
+												<span className="text-xs text-(--color-text-muted)">{meeting.assignedTo.name.split(" ")[0]}</span>
 											</div>
 											{meeting.joinUrl && !isPast && (
 												<Button size="xs" icon={<Video size={12} />}>

@@ -29,12 +29,12 @@ export function Table<T extends { id: string }>({
 	if (data.length === 0) {
 		return (
 			<div className="flex flex-col items-center justify-center py-16 text-center">
-				<div className="w-12 h-12 rounded-2xl bg-[var(--color-bg-tertiary)] flex items-center justify-center mb-3">
+				<div className="w-12 h-12 rounded-2xl bg-(--color-bg-tertiary) flex items-center justify-center mb-3">
 					<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-text-muted)" strokeWidth="1.5">
 						<path d="M3 6h18M3 12h18M3 18h18" strokeLinecap="round" />
 					</svg>
 				</div>
-				<p className="text-sm text-[var(--color-text-muted)]">{emptyMessage}</p>
+				<p className="text-sm text-(--color-text-muted)">{emptyMessage}</p>
 			</div>
 		);
 	}
@@ -43,13 +43,13 @@ export function Table<T extends { id: string }>({
 		<div className="overflow-x-auto">
 			<table className="w-full">
 				<thead>
-					<tr className="border-b border-[var(--color-border)]">
+					<tr className="border-b border-(--color-border)">
 						{onSelect && (
 							<th className="w-10 px-4 py-3">
 								<div className="flex items-center justify-center">
 									<input
 										type="checkbox"
-										className="w-4 h-4 rounded border-[var(--color-border)] text-[var(--color-primary)] focus:ring-[var(--color-primary)]"
+										className="w-4 h-4 rounded border-(--color-border) text-(--color-primary) focus:ring-(--color-primary)"
 										checked={selectedIds?.size === data.length}
 										onChange={(e) => {
 											if (e.target.checked) {
@@ -65,7 +65,7 @@ export function Table<T extends { id: string }>({
 						{columns.map((col) => (
 							<th
 								key={col.key}
-								className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-[var(--color-text-muted)]"
+								className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-(--color-text-muted)"
 								style={{ width: col.width }}
 							>
 								{col.label}
@@ -79,13 +79,13 @@ export function Table<T extends { id: string }>({
 							key={item.id}
 							onClick={() => onRowClick?.(item)}
 							className={[
-								"border-b border-[var(--color-border-subtle)] transition-colors duration-100",
+								"border-b border-(--color-border-subtle) transition-colors duration-100",
 								onRowClick ? "cursor-pointer" : "",
-								"hover:bg-[var(--color-bg-tertiary)]/50",
+								"hover:bg-(--color-bg-tertiary)/50",
 								selectedIds?.has(item.id)
-									? "bg-[var(--color-primary-soft)]/30"
+									? "bg-(--color-primary-soft)/30"
 									: "",
-								index % 2 === 0 ? "bg-[var(--color-surface)]" : "bg-[var(--color-bg)]",
+								index % 2 === 0 ? "bg-(--color-surface)" : "bg-(--color-bg)",
 							]
 								.filter(Boolean)
 								.join(" ")}
@@ -95,7 +95,7 @@ export function Table<T extends { id: string }>({
 									<div className="flex items-center justify-center">
 										<input
 											type="checkbox"
-											className="w-4 h-4 rounded border-[var(--color-border)] text-[var(--color-primary)] focus:ring-[var(--color-primary)]"
+											className="w-4 h-4 rounded border-(--color-border) text-(--color-primary) focus:ring-(--color-primary)"
 											checked={selectedIds?.has(item.id) ?? false}
 											onChange={(e) => {
 												e.stopPropagation();
@@ -106,7 +106,7 @@ export function Table<T extends { id: string }>({
 								</td>
 							)}
 							{columns.map((col) => (
-								<td key={col.key} className="px-4 py-3.5 text-sm text-[var(--color-text-secondary)]">
+								<td key={col.key} className="px-4 py-3.5 text-sm text-(--color-text-secondary)">
 									{col.render
 										? col.render(item)
 										: String((item as Record<string, unknown>)[col.key] ?? "")}
@@ -137,7 +137,7 @@ export function Pagination({ current, total, onPageChange }: PaginationProps) {
 			<button
 				onClick={() => onPageChange(current - 1)}
 				disabled={current === 1}
-				className="w-8 h-8 rounded-lg flex items-center justify-center text-sm text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-tertiary)] disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+				className="w-8 h-8 rounded-lg flex items-center justify-center text-sm text-(--color-text-secondary) hover:bg-(--color-bg-tertiary) disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
 			>
 				<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5">
 					<path d="M10 12L6 8l4-4" strokeLinecap="round" strokeLinejoin="round" />
@@ -149,7 +149,7 @@ export function Pagination({ current, total, onPageChange }: PaginationProps) {
 				return (
 					<>
 						{showEllipsis && (
-							<span key={`ellipsis-${p}`} className="w-8 text-center text-sm text-[var(--color-text-muted)]">
+							<span key={`ellipsis-${p}`} className="w-8 text-center text-sm text-(--color-text-muted)">
 								...
 							</span>
 						)}
@@ -159,8 +159,8 @@ export function Pagination({ current, total, onPageChange }: PaginationProps) {
 							className={[
 								"w-8 h-8 rounded-lg text-sm font-medium transition-all duration-150",
 								p === current
-									? "bg-[var(--color-primary)] text-white shadow-sm"
-									: "text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-tertiary)]",
+									? "bg-(--color-primary) text-white shadow-sm"
+									: "text-(--color-text-secondary) hover:bg-(--color-bg-tertiary)",
 							].join(" ")}
 						>
 							{p}
@@ -171,7 +171,7 @@ export function Pagination({ current, total, onPageChange }: PaginationProps) {
 			<button
 				onClick={() => onPageChange(current + 1)}
 				disabled={current === total}
-				className="w-8 h-8 rounded-lg flex items-center justify-center text-sm text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-tertiary)] disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+				className="w-8 h-8 rounded-lg flex items-center justify-center text-sm text-(--color-text-secondary) hover:bg-(--color-bg-tertiary) disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
 			>
 				<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5">
 					<path d="M6 12l4-4-4-4" strokeLinecap="round" strokeLinejoin="round" />

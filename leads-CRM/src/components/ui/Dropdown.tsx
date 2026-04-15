@@ -49,7 +49,7 @@ export function Dropdown({
 							width,
 						].join(" ")}
 					>
-						<div className="bg-[var(--color-surface)] border border-[var(--color-border)] rounded-xl shadow-lg shadow-black/5 overflow-hidden">
+						<div className="bg-(--color-surface) border border-(--color-border) rounded-xl shadow-lg shadow-black/5 overflow-hidden">
 							{children}
 						</div>
 					</motion.div>
@@ -77,7 +77,7 @@ export function MenuItem({
 	divider = false,
 }: MenuItemProps) {
 	if (divider) {
-		return <div className="border-t border-[var(--color-border)] my-1" />;
+		return <div className="border-t border-(--color-border) my-1" />;
 	}
 	return (
 		<button
@@ -85,20 +85,20 @@ export function MenuItem({
 			className={[
 				"w-full flex items-center gap-3 px-4 py-2.5 text-sm transition-colors duration-150",
 				danger
-					? "text-[var(--color-danger)] hover:bg-[var(--color-danger-soft)]"
-					: "text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-tertiary)] hover:text-[var(--color-text-primary)]",
-				"focus:outline-none focus-visible:bg-[var(--color-bg-tertiary)]",
+					? "text-(--color-danger) hover:bg-(--color-danger-soft)"
+					: "text-(--color-text-secondary) hover:bg-(--color-bg-tertiary) hover:text-(--color-text-primary)",
+				"focus:outline-none focus-visible:bg-(--color-bg-tertiary)",
 			].join(" ")}
 		>
 			{icon && (
-				<span className={danger ? "text-[var(--color-danger)]" : "text-[var(--color-text-muted)]"}>
+				<span className={danger ? "text-(--color-danger)" : "text-(--color-text-muted)"}>
 					{icon}
 				</span>
 			)}
 			<div className="flex flex-col items-start">
 				<span>{label}</span>
 				{description && (
-					<span className="text-xs text-[var(--color-text-muted)]">{description}</span>
+					<span className="text-xs text-(--color-text-muted)">{description}</span>
 				)}
 			</div>
 		</button>

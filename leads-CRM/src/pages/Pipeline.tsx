@@ -88,8 +88,8 @@ export function PipelinePage() {
 					].map((stat) => (
 						<div key={stat.label} className="flex items-center gap-2">
 							<div className="w-2 h-2 rounded-full" style={{ backgroundColor: stat.color }} />
-							<span className="text-xs text-[var(--color-text-muted)]">{stat.label}:</span>
-							<span className="text-sm font-semibold text-[var(--color-text-primary)]">{stat.value}</span>
+							<span className="text-xs text-(--color-text-muted)">{stat.label}:</span>
+							<span className="text-sm font-semibold text-(--color-text-primary)">{stat.value}</span>
 						</div>
 					))}
 
@@ -97,7 +97,7 @@ export function PipelinePage() {
 						<select
 							value={ownerFilter}
 							onChange={(e) => setOwnerFilter(e.target.value)}
-							className="h-8 px-3 text-sm rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-text-secondary)] focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)] cursor-pointer"
+							className="h-8 px-3 text-sm rounded-lg border border-(--color-border) bg-(--color-surface) text-(--color-text-secondary) focus:outline-none focus:ring-2 focus:ring-(--color-primary) cursor-pointer"
 						>
 							<option value="">All Owners</option>
 							{uniqueOwners.map((o) => (
@@ -117,7 +117,7 @@ export function PipelinePage() {
 							return (
 								<div
 									key={stage.id}
-									className="flex flex-col w-72 flex-shrink-0"
+									className="flex flex-col w-72 shrink-0"
 								>
 									{/* Column Header */}
 									<div className="flex items-center justify-between mb-3 px-1">
@@ -126,7 +126,7 @@ export function PipelinePage() {
 												className="w-2.5 h-2.5 rounded-full"
 												style={{ backgroundColor: stage.color }}
 											/>
-											<h3 className="text-sm font-semibold text-[var(--color-text-primary)]">
+											<h3 className="text-sm font-semibold text-(--color-text-primary)">
 												{stage.label}
 											</h3>
 											<span
@@ -139,7 +139,7 @@ export function PipelinePage() {
 												{stageDeals.length}
 											</span>
 										</div>
-										<span className="text-xs text-[var(--color-text-muted)]">
+										<span className="text-xs text-(--color-text-muted)">
 											{formatCurrency(stageTotal, true)}
 										</span>
 									</div>
@@ -161,8 +161,8 @@ export function PipelinePage() {
 										</AnimatePresence>
 
 										{stageDeals.length === 0 && (
-											<div className="flex flex-col items-center justify-center h-32 rounded-xl border-2 border-dashed border-[var(--color-border)] opacity-50">
-												<p className="text-xs text-[var(--color-text-muted)]">No deals</p>
+											<div className="flex flex-col items-center justify-center h-32 rounded-xl border-2 border-dashed border-(--color-border) opacity-50">
+												<p className="text-xs text-(--color-text-muted)">No deals</p>
 											</div>
 										)}
 									</div>
@@ -189,9 +189,9 @@ function DealCard({
 	return (
 		<div
 			className={[
-				"bg-[var(--color-surface)] border rounded-2xl p-4 cursor-pointer transition-all duration-200",
+				"bg-(--color-surface) border rounded-2xl p-4 cursor-pointer transition-all duration-200",
 				"hover:shadow-md hover:-translate-y-0.5",
-				"border-[var(--color-border)]",
+				"border-(--color-border)",
 				isWon ? "opacity-90" : "",
 				isLost ? "opacity-60" : "",
 			].join(" ")}
@@ -199,10 +199,10 @@ function DealCard({
 			{/* Company & Amount */}
 			<div className="flex items-start justify-between gap-2 mb-3">
 				<div className="min-w-0">
-					<p className="text-sm font-semibold text-[var(--color-text-primary)] leading-tight">
+					<p className="text-sm font-semibold text-(--color-text-primary) leading-tight">
 						{deal.title}
 					</p>
-					<p className="text-xs text-[var(--color-text-muted)] mt-1">{deal.company}</p>
+					<p className="text-xs text-(--color-text-muted) mt-1">{deal.company}</p>
 				</div>
 				<span
 					className="text-sm font-bold whitespace-nowrap px-2 py-0.5 rounded-lg"
@@ -232,15 +232,15 @@ function DealCard({
 			</div>
 
 			{/* Footer */}
-			<div className="flex items-center justify-between pt-3 border-t border-[var(--color-border-subtle)]">
+			<div className="flex items-center justify-between pt-3 border-t border-(--color-border-subtle)">
 				<div className="flex items-center gap-2">
 					<Avatar name={deal.owner.name} size="xs" color={deal.owner.color} />
-					<span className="text-xs text-[var(--color-text-muted)]">
+					<span className="text-xs text-(--color-text-muted)">
 						{deal.owner.name.split(" ")[0]}
 					</span>
 				</div>
 
-				<div className="flex items-center gap-2 text-[10px] text-[var(--color-text-muted)]">
+				<div className="flex items-center gap-2 text-[10px] text-(--color-text-muted)">
 					<Calendar size={10} />
 					<span>{formatDate(deal.expectedClose)}</span>
 				</div>
@@ -248,9 +248,9 @@ function DealCard({
 
 			{/* Next Step */}
 			{deal.nextStep && (
-				<div className="mt-2.5 px-2.5 py-2 rounded-lg bg-[var(--color-bg)]">
-					<p className="text-[10px] text-[var(--color-text-muted)] font-medium mb-0.5">Next Step</p>
-					<p className="text-xs text-[var(--color-text-secondary)] leading-tight">{deal.nextStep}</p>
+				<div className="mt-2.5 px-2.5 py-2 rounded-lg bg-(--color-bg)">
+					<p className="text-[10px] text-(--color-text-muted) font-medium mb-0.5">Next Step</p>
+					<p className="text-xs text-(--color-text-secondary) leading-tight">{deal.nextStep}</p>
 				</div>
 			)}
 		</div>

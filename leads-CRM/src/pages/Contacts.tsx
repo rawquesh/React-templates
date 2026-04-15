@@ -53,20 +53,20 @@ export function ContactsPage() {
 						<div className="flex flex-wrap items-center gap-3">
 							<div className="flex-1 min-w-[200px]">
 								<div className="relative">
-									<Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--color-text-muted)]" />
+									<Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-(--color-text-muted)" />
 									<input
 										type="text"
 										placeholder="Search contacts..."
 										value={query}
 										onChange={(e) => { setQuery(e.target.value); setPage(1); }}
-										className="w-full h-9 pl-9 pr-4 text-sm rounded-lg border border-[var(--color-border)] bg-[var(--color-bg)] text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)] transition-all"
+										className="w-full h-9 pl-9 pr-4 text-sm rounded-lg border border-(--color-border) bg-(--color-bg) text-(--color-text-primary) placeholder:text-(--color-text-muted) focus:outline-none focus:ring-2 focus:ring-(--color-primary) transition-all"
 									/>
 								</div>
 							</div>
 							<select
 								value={statusFilter}
 								onChange={(e) => { setStatusFilter(e.target.value); setPage(1); }}
-								className="h-9 px-3 text-sm rounded-lg border border-[var(--color-border)] bg-[var(--color-bg)] text-[var(--color-text-secondary)] focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)] cursor-pointer"
+								className="h-9 px-3 text-sm rounded-lg border border-(--color-border) bg-(--color-bg) text-(--color-text-secondary) focus:outline-none focus:ring-2 focus:ring-(--color-primary) cursor-pointer"
 							>
 								<option value="">All Status</option>
 								{leadStatuses.map((s) => <option key={s.value} value={s.value}>{s.label}</option>)}
@@ -78,46 +78,46 @@ export function ContactsPage() {
 					<div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
 						<div className="xl:col-span-2">
 							<Card padding="none">
-								<div className="divide-y divide-[var(--color-border-subtle)]">
+								<div className="divide-y divide-(--color-border-subtle)">
 									{paged.map((contact, i) => (
 										<div
 											key={contact.id}
 											className={[
-												"flex items-center gap-4 p-4 cursor-pointer transition-colors hover:bg-[var(--color-bg-tertiary)]/50",
-												selectedContact === contact.id ? "bg-[var(--color-primary-soft)]/30" : "",
+												"flex items-center gap-4 p-4 cursor-pointer transition-colors hover:bg-(--color-bg-tertiary)/50",
+												selectedContact === contact.id ? "bg-(--color-primary-soft)/30" : "",
 											].join(" ")}
 											onClick={() => setSelectedContact(contact.id === selectedContact ? null : contact.id)}
 										>
 											<Avatar name={contact.name} size="md" color={contact.color} />
 											<div className="flex-1 min-w-0">
 												<div className="flex items-center gap-2">
-													<p className="text-sm font-semibold text-[var(--color-text-primary)]">{contact.name}</p>
+													<p className="text-sm font-semibold text-(--color-text-primary)">{contact.name}</p>
 													<Badge variant={statusVariantMap[contact.leadStatus] ?? "default"} size="xs">
 														{leadStatuses.find((s) => s.value === contact.leadStatus)?.label}
 													</Badge>
 												</div>
-												<p className="text-xs text-[var(--color-text-muted)]">{contact.role} · {contact.company?.name}</p>
+												<p className="text-xs text-(--color-text-muted)">{contact.role} · {contact.company?.name}</p>
 												<div className="flex items-center gap-3 mt-1.5">
-													<span className="text-xs text-[var(--color-text-muted)]">{contact.email}</span>
-													<span className="text-xs text-[var(--color-text-muted)]">·</span>
-													<span className="text-xs text-[var(--color-text-muted)]">{contact.phone}</span>
+													<span className="text-xs text-(--color-text-muted)">{contact.email}</span>
+													<span className="text-xs text-(--color-text-muted)">·</span>
+													<span className="text-xs text-(--color-text-muted)">{contact.phone}</span>
 												</div>
 											</div>
 											<div className="hidden sm:flex flex-col items-end gap-1">
-												<span className="text-xs text-[var(--color-text-muted)]">Last contact</span>
-												<span className="text-xs text-[var(--color-text-secondary)]">{formatRelativeDate(contact.lastContact)}</span>
+												<span className="text-xs text-(--color-text-muted)">Last contact</span>
+												<span className="text-xs text-(--color-text-secondary)">{formatRelativeDate(contact.lastContact)}</span>
 											</div>
 											<button
-												className="p-1.5 rounded-lg hover:bg-[var(--color-bg-tertiary)] transition-colors"
+												className="p-1.5 rounded-lg hover:bg-(--color-bg-tertiary) transition-colors"
 												onClick={(e) => e.stopPropagation()}
 											>
-												<MoreHorizontal size={14} className="text-[var(--color-text-muted)]" />
+												<MoreHorizontal size={14} className="text-(--color-text-muted)" />
 											</button>
 										</div>
 									))}
 								</div>
 								{totalPages > 1 && (
-									<div className="border-t border-[var(--color-border)]">
+									<div className="border-t border-(--color-border)">
 										<Pagination current={page} total={totalPages} onPageChange={setPage} />
 									</div>
 								)}
@@ -130,33 +130,33 @@ export function ContactsPage() {
 								<Card>
 									<div className="text-center mb-6">
 										<Avatar name={selected.name} size="xl" color={selected.color} />
-										<h3 className="text-base font-bold text-[var(--color-text-primary)] mt-3">{selected.name}</h3>
-										<p className="text-sm text-[var(--color-text-muted)]">{selected.role}</p>
-										<p className="text-sm font-medium text-[var(--color-text-secondary)] mt-1">{selected.company?.name}</p>
+										<h3 className="text-base font-bold text-(--color-text-primary) mt-3">{selected.name}</h3>
+										<p className="text-sm text-(--color-text-muted)">{selected.role}</p>
+										<p className="text-sm font-medium text-(--color-text-secondary) mt-1">{selected.company?.name}</p>
 										<div className="flex items-center gap-1 justify-center mt-2">
 											<Badge variant="muted" size="xs">{selected.source}</Badge>
 										</div>
 									</div>
 
 									<div className="space-y-3 mb-6">
-										<div className="flex items-center gap-3 p-3 rounded-xl bg-[var(--color-bg)]">
-											<Mail size={14} className="text-[var(--color-text-muted)]" />
+										<div className="flex items-center gap-3 p-3 rounded-xl bg-(--color-bg)">
+											<Mail size={14} className="text-(--color-text-muted)" />
 											<div>
-												<p className="text-xs text-[var(--color-text-muted)]">Email</p>
-												<p className="text-sm text-[var(--color-text-primary)]">{selected.email}</p>
+												<p className="text-xs text-(--color-text-muted)">Email</p>
+												<p className="text-sm text-(--color-text-primary)">{selected.email}</p>
 											</div>
 										</div>
-										<div className="flex items-center gap-3 p-3 rounded-xl bg-[var(--color-bg)]">
-											<Phone size={14} className="text-[var(--color-text-muted)]" />
+										<div className="flex items-center gap-3 p-3 rounded-xl bg-(--color-bg)">
+											<Phone size={14} className="text-(--color-text-muted)" />
 											<div>
-												<p className="text-xs text-[var(--color-text-muted)]">Phone</p>
-												<p className="text-sm text-[var(--color-text-primary)]">{selected.phone}</p>
+												<p className="text-xs text-(--color-text-muted)">Phone</p>
+												<p className="text-sm text-(--color-text-primary)">{selected.phone}</p>
 											</div>
 										</div>
 									</div>
 
 									<div className="mb-4">
-										<p className="text-xs font-semibold text-[var(--color-text-muted)] uppercase tracking-wider mb-2">Tags</p>
+										<p className="text-xs font-semibold text-(--color-text-muted) uppercase tracking-wider mb-2">Tags</p>
 										<div className="flex flex-wrap gap-1.5">
 											{selected.tags.map((tag) => (
 												<Badge key={tag} variant="muted" size="xs">{tag}</Badge>
@@ -165,8 +165,8 @@ export function ContactsPage() {
 									</div>
 
 									<div className="mb-4">
-										<p className="text-xs font-semibold text-[var(--color-text-muted)] uppercase tracking-wider mb-2">Notes</p>
-										<p className="text-sm text-[var(--color-text-secondary)]">{selected.notes}</p>
+										<p className="text-xs font-semibold text-(--color-text-muted) uppercase tracking-wider mb-2">Notes</p>
+										<p className="text-sm text-(--color-text-secondary)">{selected.notes}</p>
 									</div>
 
 									<div className="flex gap-2">
@@ -176,11 +176,11 @@ export function ContactsPage() {
 								</Card>
 							) : (
 								<Card className="flex flex-col items-center justify-center py-16 text-center">
-									<div className="w-14 h-14 rounded-2xl bg-[var(--color-bg-tertiary)] flex items-center justify-center mb-4">
-										<Building2 size={20} className="text-[var(--color-text-muted)]" />
+									<div className="w-14 h-14 rounded-2xl bg-(--color-bg-tertiary) flex items-center justify-center mb-4">
+										<Building2 size={20} className="text-(--color-text-muted)" />
 									</div>
-									<p className="text-sm font-medium text-[var(--color-text-secondary)]">Select a contact</p>
-									<p className="text-xs text-[var(--color-text-muted)] mt-1">Click a contact to view their profile</p>
+									<p className="text-sm font-medium text-(--color-text-secondary)">Select a contact</p>
+									<p className="text-xs text-(--color-text-muted) mt-1">Click a contact to view their profile</p>
 								</Card>
 							)}
 						</div>

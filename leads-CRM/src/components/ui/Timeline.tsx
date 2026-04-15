@@ -58,7 +58,7 @@ interface TimelineProps {
 export function Timeline({ items }: TimelineProps) {
 	return (
 		<div className="relative">
-			<div className="absolute left-5 top-0 bottom-0 w-px bg-[var(--color-border)]" />
+			<div className="absolute left-5 top-0 bottom-0 w-px bg-(--color-border)" />
 			<div className="space-y-4">
 				{items.map((item, index) => {
 					const Icon = item.icon ?? activityIcons[item.type] ?? FileText;
@@ -73,7 +73,7 @@ export function Timeline({ items }: TimelineProps) {
 							className="relative flex gap-4 pl-0"
 						>
 							<div
-								className="relative z-10 w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 border-2 border-[var(--color-surface)]"
+								className="relative z-10 w-10 h-10 rounded-xl flex items-center justify-center shrink-0 border-2 border-(--color-surface)"
 								style={{ backgroundColor: `${color}15` }}
 							>
 								<Icon size={16} style={{ color }} />
@@ -81,12 +81,12 @@ export function Timeline({ items }: TimelineProps) {
 							<div className="flex-1 min-w-0 pb-1">
 								<div className="flex items-start justify-between gap-2">
 									<div>
-										<p className="text-sm font-medium text-[var(--color-text-primary)]">{item.title}</p>
+										<p className="text-sm font-medium text-(--color-text-primary)">{item.title}</p>
 										{item.description && (
-											<p className="text-xs text-[var(--color-text-muted)] mt-0.5">{item.description}</p>
+											<p className="text-xs text-(--color-text-muted) mt-0.5">{item.description}</p>
 										)}
 									</div>
-									<span className="text-xs text-[var(--color-text-muted)] whitespace-nowrap">
+									<span className="text-xs text-(--color-text-muted) whitespace-nowrap">
 										{formatTime(item.timestamp)}
 									</span>
 								</div>
@@ -98,7 +98,7 @@ export function Timeline({ items }: TimelineProps) {
 										>
 											{item.user.initials}
 										</div>
-										<span className="text-xs text-[var(--color-text-muted)]">{item.user.name}</span>
+										<span className="text-xs text-(--color-text-muted)">{item.user.name}</span>
 									</div>
 								)}
 							</div>
@@ -135,13 +135,13 @@ export function EmptyState({ icon, title, description, action }: EmptyStateProps
 	return (
 		<div className="flex flex-col items-center justify-center py-16 px-4 text-center">
 			{icon && (
-				<div className="w-14 h-14 rounded-2xl bg-[var(--color-bg-tertiary)] flex items-center justify-center mb-4 text-[var(--color-text-muted)]">
+				<div className="w-14 h-14 rounded-2xl bg-(--color-bg-tertiary) flex items-center justify-center mb-4 text-(--color-text-muted)">
 					{icon}
 				</div>
 			)}
-			<h3 className="text-base font-semibold text-[var(--color-text-primary)] mb-1">{title}</h3>
+			<h3 className="text-base font-semibold text-(--color-text-primary) mb-1">{title}</h3>
 			{description && (
-				<p className="text-sm text-[var(--color-text-muted)] max-w-sm">{description}</p>
+				<p className="text-sm text-(--color-text-muted) max-w-sm">{description}</p>
 			)}
 			{action && <div className="mt-4">{action}</div>}
 		</div>

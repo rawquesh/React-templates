@@ -38,8 +38,8 @@ const COLORS = ["#3b82f6", "#10b981", "#f59e0b", "#ef4444", "#8b5cf6", "#06b6d4"
 function CustomTooltip({ active, payload, label }: { active?: boolean; payload?: Array<{ value: number; color: string; name: string }>; label?: string }) {
 	if (!active || !payload?.length) return null;
 	return (
-		<div className="bg-[var(--color-surface)] border border-[var(--color-border)] rounded-xl px-3 py-2 shadow-lg">
-			<p className="text-xs font-semibold text-[var(--color-text-primary)] mb-1">{label}</p>
+		<div className="bg-(--color-surface) border border-(--color-border) rounded-xl px-3 py-2 shadow-lg">
+			<p className="text-xs font-semibold text-(--color-text-primary) mb-1">{label}</p>
 			{payload.map((entry, i) => (
 				<p key={i} className="text-xs" style={{ color: entry.color }}>{entry.name}: {typeof entry.value === "number" ? (entry.name.includes("Revenue") || entry.name.includes("Value") ? formatCurrency(entry.value, true) : entry.value) : entry.value}</p>
 			))}
@@ -62,7 +62,7 @@ export function ReportsPage() {
 							<select
 								value={dateRange}
 								onChange={(e) => setDateRange(e.target.value)}
-								className="h-9 px-3 text-sm rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-text-secondary)] focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]"
+								className="h-9 px-3 text-sm rounded-lg border border-(--color-border) bg-(--color-surface) text-(--color-text-secondary) focus:outline-none focus:ring-2 focus:ring-(--color-primary)"
 							>
 								<option value="1m">Last 30 days</option>
 								<option value="3m">Last 3 months</option>
@@ -89,8 +89,8 @@ export function ReportsPage() {
 					<div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
 						{/* Revenue Trend */}
 						<Card>
-							<h3 className="text-sm font-semibold text-[var(--color-text-primary)] mb-1">Revenue Trend</h3>
-							<p className="text-xs text-[var(--color-text-muted)] mb-4">Monthly revenue over time</p>
+							<h3 className="text-sm font-semibold text-(--color-text-primary) mb-1">Revenue Trend</h3>
+							<p className="text-xs text-(--color-text-muted) mb-4">Monthly revenue over time</p>
 							<ResponsiveContainer width="100%" height={260}>
 								<AreaChart data={reportData.monthlyTrends} margin={{ top: 5, right: 16, left: -10, bottom: 0 }}>
 									<defs>
@@ -110,8 +110,8 @@ export function ReportsPage() {
 
 						{/* Win/Loss Ratio */}
 						<Card>
-							<h3 className="text-sm font-semibold text-[var(--color-text-primary)] mb-1">Win/Loss Ratio</h3>
-							<p className="text-xs text-[var(--color-text-muted)] mb-4">Deal outcome breakdown</p>
+							<h3 className="text-sm font-semibold text-(--color-text-primary) mb-1">Win/Loss Ratio</h3>
+							<p className="text-xs text-(--color-text-muted) mb-4">Deal outcome breakdown</p>
 							<ResponsiveContainer width="100%" height={260}>
 								<PieChart>
 									<Pie
@@ -146,7 +146,7 @@ export function ReportsPage() {
 								].map((item) => (
 									<div key={item.name} className="flex items-center gap-2">
 										<div className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: item.color }} />
-										<span className="text-xs text-[var(--color-text-secondary)]">{item.name}: {item.value}</span>
+										<span className="text-xs text-(--color-text-secondary)">{item.name}: {item.value}</span>
 									</div>
 								))}
 							</div>
@@ -155,8 +155,8 @@ export function ReportsPage() {
 
 					{/* Lead Source Performance */}
 					<Card>
-						<h3 className="text-sm font-semibold text-[var(--color-text-primary)] mb-1">Lead Source Performance</h3>
-						<p className="text-xs text-[var(--color-text-muted)] mb-4">Conversion rate and revenue by channel</p>
+						<h3 className="text-sm font-semibold text-(--color-text-primary) mb-1">Lead Source Performance</h3>
+						<p className="text-xs text-(--color-text-muted) mb-4">Conversion rate and revenue by channel</p>
 						<ResponsiveContainer width="100%" height={280}>
 							<BarChart data={reportData.leadSources} layout="vertical" margin={{ top: 0, right: 40, left: 100, bottom: 0 }}>
 								<CartesianGrid strokeDasharray="3 3" stroke="var(--color-border)" horizontal={false} />
@@ -173,27 +173,27 @@ export function ReportsPage() {
 					{/* Team Performance Table */}
 					<Card padding="none">
 						<div className="px-5 pt-5 pb-3">
-							<h3 className="text-sm font-semibold text-[var(--color-text-primary)]">Team Performance</h3>
-							<p className="text-xs text-[var(--color-text-muted)] mt-0.5">Individual contribution metrics</p>
+							<h3 className="text-sm font-semibold text-(--color-text-primary)">Team Performance</h3>
+							<p className="text-xs text-(--color-text-muted) mt-0.5">Individual contribution metrics</p>
 						</div>
 						<div className="overflow-x-auto">
 							<table className="w-full">
 								<thead>
-									<tr className="border-t border-[var(--color-border)]">
-										<th className="px-5 py-3 text-left text-xs font-semibold uppercase tracking-wider text-[var(--color-text-muted)]">Team Member</th>
-										<th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-[var(--color-text-muted)]">Role</th>
-										<th className="px-4 py-3 text-right text-xs font-semibold uppercase tracking-wider text-[var(--color-text-muted)]">Leads</th>
-										<th className="px-4 py-3 text-right text-xs font-semibold uppercase tracking-wider text-[var(--color-text-muted)]">Deals</th>
-										<th className="px-4 py-3 text-right text-xs font-semibold uppercase tracking-wider text-[var(--color-text-muted)]">Revenue</th>
-										<th className="px-4 py-3 text-right text-xs font-semibold uppercase tracking-wider text-[var(--color-text-muted)]">Conv. Rate</th>
-										<th className="px-4 py-3 text-right text-xs font-semibold uppercase tracking-wider text-[var(--color-text-muted)]">Score</th>
+									<tr className="border-t border-(--color-border)">
+										<th className="px-5 py-3 text-left text-xs font-semibold uppercase tracking-wider text-(--color-text-muted)">Team Member</th>
+										<th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-(--color-text-muted)">Role</th>
+										<th className="px-4 py-3 text-right text-xs font-semibold uppercase tracking-wider text-(--color-text-muted)">Leads</th>
+										<th className="px-4 py-3 text-right text-xs font-semibold uppercase tracking-wider text-(--color-text-muted)">Deals</th>
+										<th className="px-4 py-3 text-right text-xs font-semibold uppercase tracking-wider text-(--color-text-muted)">Revenue</th>
+										<th className="px-4 py-3 text-right text-xs font-semibold uppercase tracking-wider text-(--color-text-muted)">Conv. Rate</th>
+										<th className="px-4 py-3 text-right text-xs font-semibold uppercase tracking-wider text-(--color-text-muted)">Score</th>
 									</tr>
 								</thead>
 								<tbody>
 									{reportData.teamPerformance.map((member) => (
 										<tr
 											key={member.id}
-											className="border-t border-[var(--color-border-subtle)] hover:bg-[var(--color-bg-tertiary)]/50 transition-colors"
+											className="border-t border-(--color-border-subtle) hover:bg-(--color-bg-tertiary)/50 transition-colors"
 										>
 											<td className="px-5 py-3.5">
 												<div className="flex items-center gap-3">
@@ -203,20 +203,20 @@ export function ReportsPage() {
 													>
 														{member.initials}
 													</div>
-													<span className="text-sm font-medium text-[var(--color-text-primary)]">{member.name}</span>
+													<span className="text-sm font-medium text-(--color-text-primary)">{member.name}</span>
 												</div>
 											</td>
-											<td className="px-4 py-3.5 text-sm text-[var(--color-text-secondary)]">{member.role}</td>
-											<td className="px-4 py-3.5 text-sm text-right text-[var(--color-text-primary)] font-medium">{member.leads}</td>
-											<td className="px-4 py-3.5 text-sm text-right text-[var(--color-text-primary)] font-medium">{member.deals}</td>
-											<td className="px-4 py-3.5 text-sm text-right text-[var(--color-text-primary)] font-medium">{formatCurrency(member.revenue, true)}</td>
+											<td className="px-4 py-3.5 text-sm text-(--color-text-secondary)">{member.role}</td>
+											<td className="px-4 py-3.5 text-sm text-right text-(--color-text-primary) font-medium">{member.leads}</td>
+											<td className="px-4 py-3.5 text-sm text-right text-(--color-text-primary) font-medium">{member.deals}</td>
+											<td className="px-4 py-3.5 text-sm text-right text-(--color-text-primary) font-medium">{formatCurrency(member.revenue, true)}</td>
 											<td className="px-4 py-3.5 text-right">
-												<span className="text-sm font-medium text-[var(--color-success)]">{member.conversionRate}%</span>
+												<span className="text-sm font-medium text-(--color-success)">{member.conversionRate}%</span>
 											</td>
 											<td className="px-4 py-3.5 text-right">
 												<div className="inline-flex items-center gap-1">
 													<div
-														className="w-16 h-1.5 bg-[var(--color-border)] rounded-full overflow-hidden"
+														className="w-16 h-1.5 bg-(--color-border) rounded-full overflow-hidden"
 													>
 														<div
 															className="h-full rounded-full"
@@ -226,7 +226,7 @@ export function ReportsPage() {
 															}}
 														/>
 													</div>
-													<span className="text-xs text-[var(--color-text-muted)]">{member.activityScore}</span>
+													<span className="text-xs text-(--color-text-muted)">{member.activityScore}</span>
 												</div>
 											</td>
 										</tr>

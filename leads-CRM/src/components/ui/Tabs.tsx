@@ -16,7 +16,7 @@ interface TabsProps {
 
 export function Tabs({ tabs, active, onChange }: TabsProps) {
 	return (
-		<div className="flex items-center gap-1 p-1 bg-[var(--color-bg-tertiary)] rounded-xl w-fit">
+		<div className="flex items-center gap-1 p-1 bg-(--color-bg-tertiary) rounded-xl w-fit">
 			{tabs.map((tab) => (
 				<button
 					key={tab.id}
@@ -24,8 +24,8 @@ export function Tabs({ tabs, active, onChange }: TabsProps) {
 					className={[
 						"relative flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-lg transition-all duration-200",
 						active === tab.id
-							? "text-[var(--color-text-primary)]"
-							: "text-[var(--color-text-muted)] hover:text-[var(--color-text-secondary)]",
+							? "text-(--color-text-primary)"
+							: "text-(--color-text-muted) hover:text-(--color-text-secondary)",
 					].join(" ")}
 				>
 					{tab.icon}
@@ -36,7 +36,7 @@ export function Tabs({ tabs, active, onChange }: TabsProps) {
 								"text-xs px-1.5 py-0.5 rounded-full font-medium",
 								active === tab.id
 									? "bg-white/20 text-white"
-									: "bg-[var(--color-surface)] text-[var(--color-text-muted)]",
+									: "bg-(--color-surface) text-(--color-text-muted)",
 							].join(" ")}
 						>
 							{tab.count}
@@ -45,7 +45,7 @@ export function Tabs({ tabs, active, onChange }: TabsProps) {
 					{active === tab.id && (
 						<motion.div
 							layoutId="activeTab"
-							className="absolute inset-0 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-lg shadow-sm -z-10"
+							className="absolute inset-0 bg-(--color-surface) border border-(--color-border) rounded-lg shadow-sm -z-10"
 							transition={{ type: "spring", damping: 25, stiffness: 300 }}
 						/>
 					)}

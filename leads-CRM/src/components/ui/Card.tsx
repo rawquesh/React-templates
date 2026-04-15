@@ -26,7 +26,7 @@ export function Card({
 		<div
 			onClick={onClick}
 			className={[
-				"bg-[var(--color-surface)] border border-[var(--color-border)] rounded-2xl",
+				"bg-(--color-surface) border border-(--color-border) rounded-2xl",
 				"shadow-sm",
 				hoverable
 					? "cursor-pointer transition-all duration-200 hover:shadow-md hover:-translate-y-0.5"
@@ -52,7 +52,7 @@ export function GlassCard({ children, className = "", padding = "md" }: GlassCar
 	return (
 		<div
 			className={[
-				"bg-[var(--color-bg-glass)] backdrop-blur-xl border border-white/20 rounded-2xl",
+				"bg-(--color-bg-glass) backdrop-blur-xl border border-white/20 rounded-2xl",
 				paddingStyles[padding],
 				className,
 			]
@@ -77,15 +77,15 @@ export function StatCard({ label, value, change, trend, icon, iconColor }: StatC
 	const isUp = trend === "up";
 	const isDown = trend === "down";
 	const trendColor = isUp
-		? "text-[var(--color-success)]"
+		? "text-(--color-success)"
 		: isDown
-		? "text-[var(--color-danger)]"
-		: "text-[var(--color-text-muted)]";
+		? "text-(--color-danger)"
+		: "text-(--color-text-muted)";
 
 	return (
 		<Card className="group">
 			<div className="flex items-start justify-between mb-3">
-				<span className="text-sm font-medium text-[var(--color-text-secondary)]">{label}</span>
+				<span className="text-sm font-medium text-(--color-text-secondary)">{label}</span>
 				{icon && (
 					<div
 						className="w-9 h-9 rounded-xl flex items-center justify-center"
@@ -96,7 +96,7 @@ export function StatCard({ label, value, change, trend, icon, iconColor }: StatC
 				)}
 			</div>
 			<div className="flex items-end justify-between">
-				<span className="text-2xl font-bold text-[var(--color-text-primary)] tracking-tight">
+				<span className="text-2xl font-bold text-(--color-text-primary) tracking-tight">
 					{value}
 				</span>
 				{change && (

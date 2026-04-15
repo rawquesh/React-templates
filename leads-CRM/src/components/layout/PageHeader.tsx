@@ -34,8 +34,8 @@ export function PageHeader({ title, subtitle, breadcrumbs, actions, tabs }: Page
 								className={[
 									"text-xs font-medium",
 									i === breadcrumbs.length - 1
-										? "text-[var(--color-text-primary)]"
-										: "text-[var(--color-text-muted)]",
+										? "text-(--color-text-primary)"
+										: "text-(--color-text-muted)",
 								].join(" ")}
 							>
 								{crumb.label}
@@ -47,16 +47,16 @@ export function PageHeader({ title, subtitle, breadcrumbs, actions, tabs }: Page
 
 			<div className="flex items-start justify-between gap-4">
 				<div className="min-w-0">
-					<h1 className="text-2xl font-bold text-[var(--color-text-primary)] tracking-tight">
+					<h1 className="text-2xl font-bold text-(--color-text-primary) tracking-tight">
 						{title}
 					</h1>
 					{subtitle && (
-						<p className="text-sm text-[var(--color-text-secondary)] mt-1">
+						<p className="text-sm text-(--color-text-secondary) mt-1">
 							{subtitle}
 						</p>
 					)}
 				</div>
-				{actions && <div className="flex items-center gap-3 flex-shrink-0">{actions}</div>}
+				{actions && <div className="flex items-center gap-3 shrink-0">{actions}</div>}
 			</div>
 
 			{tabs && <div className="mt-4">{tabs}</div>}

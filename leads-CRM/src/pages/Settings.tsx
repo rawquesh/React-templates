@@ -36,7 +36,7 @@ export function SettingsPage() {
 				<div className="p-6 lg:p-8">
 					<div className="flex flex-col xl:flex-row gap-8">
 						{/* Sidebar */}
-						<div className="xl:w-56 flex-shrink-0">
+						<div className="xl:w-56 shrink-0">
 							<Card padding="sm">
 								<nav className="space-y-0.5">
 									{sections.map((section) => {
@@ -48,8 +48,8 @@ export function SettingsPage() {
 												className={[
 													"w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-200 text-left",
 													activeSection === section.id
-														? "bg-[var(--color-primary-soft)] text-[var(--color-primary)]"
-														: "text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-tertiary)] hover:text-[var(--color-text-primary)]",
+														? "bg-(--color-primary-soft) text-(--color-primary)"
+														: "text-(--color-text-secondary) hover:bg-(--color-bg-tertiary) hover:text-(--color-text-primary)",
 												].join(" ")}
 											>
 												<Icon size={16} />
@@ -85,7 +85,7 @@ export function SettingsPage() {
 									<div className="space-y-6">
 										{/* Theme Selection */}
 										<div>
-											<p className="text-sm font-medium text-[var(--color-text-primary)] mb-3">Theme</p>
+											<p className="text-sm font-medium text-(--color-text-primary) mb-3">Theme</p>
 											<div className="grid grid-cols-3 gap-4">
 												{Object.values(themes).map((t) => (
 													<button
@@ -93,26 +93,26 @@ export function SettingsPage() {
 														onClick={() => setTheme(t.id as "theme1" | "theme2" | "theme3")}
 														className={[
 															"p-4 rounded-xl border-2 transition-all text-left",
-															"hover:border-[var(--color-primary)]",
+															"hover:border-(--color-primary)",
 														].join(" ")}
 														style={{
 															borderColor: "var(--color-border)",
 														}}
 													>
 														<div className="flex items-center gap-3 mb-2">
-															{t.id === "theme1" && <Sun size={16} className="text-[var(--color-text-secondary)]" />}
-															{t.id === "theme2" && <Monitor size={16} className="text-[var(--color-text-secondary)]" />}
-															{t.id === "theme3" && <Moon size={16} className="text-[var(--color-text-secondary)]" />}
-															<span className="text-sm font-medium text-[var(--color-text-primary)]">{t.name}</span>
+															{t.id === "theme1" && <Sun size={16} className="text-(--color-text-secondary)" />}
+															{t.id === "theme2" && <Monitor size={16} className="text-(--color-text-secondary)" />}
+															{t.id === "theme3" && <Moon size={16} className="text-(--color-text-secondary)" />}
+															<span className="text-sm font-medium text-(--color-text-primary)">{t.name}</span>
 														</div>
-														<p className="text-xs text-[var(--color-text-muted)]">{t.description}</p>
+														<p className="text-xs text-(--color-text-muted)">{t.description}</p>
 													</button>
 												))}
 											</div>
 										</div>
 
-										<div className="border-t border-[var(--color-border)] pt-6">
-											<p className="text-sm font-medium text-[var(--color-text-primary)] mb-3">Brand Colors</p>
+										<div className="border-t border-(--color-border) pt-6">
+											<p className="text-sm font-medium text-(--color-text-primary) mb-3">Brand Colors</p>
 											<div className="grid grid-cols-2 gap-4">
 												<Input label="Primary Color" defaultValue={branding.primaryColor} type="color" />
 												<Input label="Logo Text" defaultValue={branding.logoText} />
@@ -139,15 +139,15 @@ export function SettingsPage() {
 										].map((item) => (
 											<div
 												key={item.label}
-												className="flex items-center justify-between p-4 rounded-xl bg-[var(--color-bg)]"
+												className="flex items-center justify-between p-4 rounded-xl bg-(--color-bg)"
 											>
 												<div>
-													<p className="text-sm font-medium text-[var(--color-text-primary)]">{item.label}</p>
-													<p className="text-xs text-[var(--color-text-muted)] mt-0.5">{item.desc}</p>
+													<p className="text-sm font-medium text-(--color-text-primary)">{item.label}</p>
+													<p className="text-xs text-(--color-text-muted) mt-0.5">{item.desc}</p>
 												</div>
 												<label className="relative inline-flex items-center cursor-pointer">
 													<input type="checkbox" className="sr-only peer" defaultChecked={item.defaultChecked} />
-													<div className="w-10 h-6 bg-[var(--color-border)] peer-focus:ring-2 peer-focus:ring-[var(--color-primary)] rounded-full peer peer-checked:after:translate-x-4 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[var(--color-primary)]" />
+													<div className="w-10 h-6 bg-(--color-border) peer-focus:ring-2 peer-focus:ring-(--color-primary) rounded-full peer peer-checked:after:translate-x-4 after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-(--color-primary)" />
 												</label>
 											</div>
 										))}
@@ -159,14 +159,14 @@ export function SettingsPage() {
 								<SettingsSection title="Pipeline Settings" description="Configure your deal pipeline stages">
 									<div className="space-y-4">
 										<div>
-											<p className="text-sm font-medium text-[var(--color-text-primary)] mb-3">Deal Stages</p>
+											<p className="text-sm font-medium text-(--color-text-primary) mb-3">Deal Stages</p>
 											<div className="space-y-2">
 												{["New", "Contacted", "Qualified", "Proposal Sent", "Negotiation", "Won", "Lost"].map((stage, i) => (
-													<div key={stage} className="flex items-center gap-3 p-3 rounded-xl bg-[var(--color-bg)]">
+													<div key={stage} className="flex items-center gap-3 p-3 rounded-xl bg-(--color-bg)">
 														<div className="w-6 h-6 rounded-full flex items-center justify-center text-xs font-semibold" style={{ backgroundColor: `${["#3b82f6","#6366f1","#f59e0b","#8b5cf6","#f97316","#22c55e","#ef4444"][i]}20`, color: ["#3b82f6","#6366f1","#f59e0b","#8b5cf6","#f97316","#22c55e","#ef4444"][i] }}>
 															{i + 1}
 														</div>
-														<span className="text-sm text-[var(--color-text-primary)]">{stage}</span>
+														<span className="text-sm text-(--color-text-primary)">{stage}</span>
 													</div>
 												))}
 											</div>
@@ -186,10 +186,10 @@ export function SettingsPage() {
 											{ role: "Manager", desc: "Can manage leads and team members", level: 2 },
 											{ role: "Sales Rep", desc: "Can manage own leads and deals", level: 1 },
 										].map((role) => (
-											<div key={role.role} className="flex items-center justify-between p-4 rounded-xl bg-[var(--color-bg)]">
+											<div key={role.role} className="flex items-center justify-between p-4 rounded-xl bg-(--color-bg)">
 												<div>
-													<p className="text-sm font-medium text-[var(--color-text-primary)]">{role.role}</p>
-													<p className="text-xs text-[var(--color-text-muted)] mt-0.5">{role.desc}</p>
+													<p className="text-sm font-medium text-(--color-text-primary)">{role.role}</p>
+													<p className="text-xs text-(--color-text-muted) mt-0.5">{role.desc}</p>
 												</div>
 												<Badge variant={role.level === 3 ? "primary" : role.level === 2 ? "info" : "muted"}>
 													Level {role.level}
@@ -210,10 +210,10 @@ export function SettingsPage() {
 											{ name: "Zapier", desc: "Automate workflows with Zapier", connected: false },
 											{ name: "Stripe", desc: "Track payments and invoices", connected: false },
 										].map((integration) => (
-											<div key={integration.name} className="flex items-center justify-between p-4 rounded-xl bg-[var(--color-bg)]">
+											<div key={integration.name} className="flex items-center justify-between p-4 rounded-xl bg-(--color-bg)">
 												<div>
-													<p className="text-sm font-medium text-[var(--color-text-primary)]">{integration.name}</p>
-													<p className="text-xs text-[var(--color-text-muted)] mt-0.5">{integration.desc}</p>
+													<p className="text-sm font-medium text-(--color-text-primary)">{integration.name}</p>
+													<p className="text-xs text-(--color-text-muted) mt-0.5">{integration.desc}</p>
 												</div>
 												{integration.connected ? (
 													<Badge variant="success">Connected</Badge>
@@ -232,10 +232,10 @@ export function SettingsPage() {
 										<Input label="Current Password" type="password" placeholder="Enter current password" />
 										<Input label="New Password" type="password" placeholder="Enter new password" />
 										<Input label="Confirm Password" type="password" placeholder="Confirm new password" />
-										<div className="flex items-center justify-between p-4 rounded-xl bg-[var(--color-bg)]">
+										<div className="flex items-center justify-between p-4 rounded-xl bg-(--color-bg)">
 											<div>
-												<p className="text-sm font-medium text-[var(--color-text-primary)]">Two-Factor Authentication</p>
-												<p className="text-xs text-[var(--color-text-muted)] mt-0.5">Add an extra layer of security</p>
+												<p className="text-sm font-medium text-(--color-text-primary)">Two-Factor Authentication</p>
+												<p className="text-xs text-(--color-text-muted) mt-0.5">Add an extra layer of security</p>
 											</div>
 											<Button variant="outline" size="sm">Enable 2FA</Button>
 										</div>
@@ -270,8 +270,8 @@ function SettingsSection({
 		>
 			<Card>
 				<div className="mb-6">
-					<h2 className="text-lg font-semibold text-[var(--color-text-primary)]">{title}</h2>
-					<p className="text-sm text-[var(--color-text-muted)] mt-1">{description}</p>
+					<h2 className="text-lg font-semibold text-(--color-text-primary)">{title}</h2>
+					<p className="text-sm text-(--color-text-muted) mt-1">{description}</p>
 				</div>
 				{children}
 			</Card>

@@ -49,18 +49,18 @@ export function Drawer({
 						animate={{ x: 0 }}
 						exit={{ x: "100%" }}
 						transition={{ type: "spring", damping: 30, stiffness: 300 }}
-						className="relative ml-auto bg-[var(--color-surface)] border-l border-[var(--color-border)] shadow-xl flex flex-col"
+						className="relative ml-auto bg-(--color-surface) border-l border-(--color-border) shadow-xl flex flex-col"
 						style={{ width, maxWidth: "100vw" }}
 					>
 						{title && (
-							<div className="flex items-center justify-between px-6 py-4 border-b border-[var(--color-border)] flex-shrink-0">
-								<h2 className="text-lg font-semibold text-[var(--color-text-primary)]">{title}</h2>
+							<div className="flex items-center justify-between px-6 py-4 border-b border-(--color-border) shrink-0">
+								<h2 className="text-lg font-semibold text-(--color-text-primary)">{title}</h2>
 								<Button variant="ghost" size="sm" onClick={onClose} icon={<X size={16} />} />
 							</div>
 						)}
 						<div className="flex-1 overflow-y-auto px-6 py-5">{children}</div>
 						{footer && (
-							<div className="flex items-center justify-end gap-3 px-6 py-4 border-t border-[var(--color-border)] flex-shrink-0">
+							<div className="flex items-center justify-end gap-3 px-6 py-4 border-t border-(--color-border) shrink-0">
 								{footer}
 							</div>
 						)}

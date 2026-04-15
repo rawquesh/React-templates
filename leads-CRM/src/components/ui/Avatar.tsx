@@ -19,7 +19,7 @@ export function Avatar({ name, src, size = "md", color = "#3b82f6" }: AvatarProp
 	return (
 		<div
 			className={[
-				"rounded-full flex items-center justify-center font-semibold flex-shrink-0",
+				"rounded-full flex items-center justify-center font-semibold shrink-0",
 				sizes[size],
 			].join(" ")}
 			style={{ backgroundColor: `${color}20`, color }}
@@ -50,7 +50,7 @@ export function AvatarGroup({ avatars, max = 4, size = "sm" }: AvatarGroupProps)
 				<div
 					key={i}
 					className={[
-						"rounded-full flex items-center justify-center font-semibold border-2 border-[var(--color-surface)] flex-shrink-0",
+						"rounded-full flex items-center justify-center font-semibold border-2 border-(--color-surface) shrink-0",
 						sizes_map[size],
 						"-ml-2 first:ml-0",
 					].join(" ")}
@@ -66,7 +66,7 @@ export function AvatarGroup({ avatars, max = 4, size = "sm" }: AvatarGroupProps)
 			{remaining > 0 && (
 				<div
 					className={[
-						"rounded-full flex items-center justify-center font-semibold border-2 border-[var(--color-surface)] -ml-2 bg-[var(--color-bg-tertiary)] text-[var(--color-text-muted)]",
+						"rounded-full flex items-center justify-center font-semibold border-2 border-(--color-surface) -ml-2 bg-(--color-bg-tertiary) text-(--color-text-muted)",
 						sizes_map[size],
 					].join(" ")}
 				>

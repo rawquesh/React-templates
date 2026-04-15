@@ -13,15 +13,15 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const variants: Record<Variant, string> = {
 	primary:
-		"bg-[var(--color-primary)] text-white hover:bg-[var(--color-primary-hover)] shadow-sm",
+		"bg-(--color-primary) text-white hover:bg-(--color-primary-hover) shadow-sm",
 	secondary:
-		"bg-[var(--color-primary-soft)] text-[var(--color-primary)] hover:opacity-90 shadow-sm",
+		"bg-(--color-primary-soft) text-(--color-primary) hover:opacity-90 shadow-sm",
 	ghost:
-		"bg-transparent text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-tertiary)] hover:text-[var(--color-text-primary)]",
+		"bg-transparent text-(--color-text-secondary) hover:bg-(--color-bg-tertiary) hover:text-(--color-text-primary)",
 	outline:
-		"bg-transparent border border-[var(--color-border)] text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-tertiary)] hover:text-[var(--color-text-primary)]",
+		"bg-transparent border border-(--color-border) text-(--color-text-secondary) hover:bg-(--color-bg-tertiary) hover:text-(--color-text-primary)",
 	danger:
-		"bg-[var(--color-danger)] text-white hover:opacity-90 shadow-sm",
+		"bg-(--color-danger) text-white hover:opacity-90 shadow-sm",
 };
 
 const sizes: Record<Size, string> = {
@@ -52,7 +52,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
 				disabled={disabled || loading}
 				className={[
 					"inline-flex items-center justify-center font-medium transition-all duration-200",
-					"focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] focus-visible:ring-offset-2",
+					"focus:outline-none focus-visible:ring-2 focus-visible:ring-(--color-primary) focus-visible:ring-offset-2",
 					"disabled:opacity-50 disabled:cursor-not-allowed",
 					"active:scale-[0.98]",
 					variants[variant],

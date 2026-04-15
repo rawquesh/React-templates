@@ -64,8 +64,8 @@ const dealStages = [
 function CustomTooltip({ active, payload, label }: { active?: boolean; payload?: Array<{ value: number; color: string; name: string }>; label?: string }) {
 	if (!active || !payload?.length) return null;
 	return (
-		<div className="bg-[var(--color-surface)] border border-[var(--color-border)] rounded-xl px-3 py-2 shadow-lg">
-			<p className="text-xs font-semibold text-[var(--color-text-primary)] mb-1">{label}</p>
+		<div className="bg-(--color-surface) border border-(--color-border) rounded-xl px-3 py-2 shadow-lg">
+			<p className="text-xs font-semibold text-(--color-text-primary) mb-1">{label}</p>
 			{payload.map((entry, i) => (
 				<p key={i} className="text-xs" style={{ color: entry.color }}>
 					{entry.name}: {entry.value}
@@ -146,10 +146,10 @@ export function DashboardPage() {
 							<Card padding="none">
 								<div className="px-5 pt-5 pb-3 flex items-center justify-between">
 									<div>
-										<h3 className="text-sm font-semibold text-[var(--color-text-primary)]">Revenue & Pipeline Trend</h3>
-										<p className="text-xs text-[var(--color-text-muted)] mt-0.5">Monthly performance over the last 6 months</p>
+										<h3 className="text-sm font-semibold text-(--color-text-primary)">Revenue & Pipeline Trend</h3>
+										<p className="text-xs text-(--color-text-muted) mt-0.5">Monthly performance over the last 6 months</p>
 									</div>
-									<div className="flex items-center gap-1 p-1 bg-[var(--color-bg-tertiary)] rounded-lg">
+									<div className="flex items-center gap-1 p-1 bg-(--color-bg-tertiary) rounded-lg">
 										{["1m", "3m", "6m"].map((r) => (
 											<button
 												key={r}
@@ -157,8 +157,8 @@ export function DashboardPage() {
 												className={[
 													"px-3 py-1 text-xs font-medium rounded-md transition-all",
 													timeRange === r
-														? "bg-[var(--color-surface)] text-[var(--color-text-primary)] shadow-sm"
-														: "text-[var(--color-text-muted)] hover:text-[var(--color-text-secondary)]",
+														? "bg-(--color-surface) text-(--color-text-primary) shadow-sm"
+														: "text-(--color-text-muted) hover:text-(--color-text-secondary)",
 												].join(" ")}
 											>
 												{r}
@@ -197,8 +197,8 @@ export function DashboardPage() {
 						>
 							<Card padding="none">
 								<div className="px-5 pt-5 pb-3">
-									<h3 className="text-sm font-semibold text-[var(--color-text-primary)]">Pipeline by Stage</h3>
-									<p className="text-xs text-[var(--color-text-muted)] mt-0.5">Active deal distribution</p>
+									<h3 className="text-sm font-semibold text-(--color-text-primary)">Pipeline by Stage</h3>
+									<p className="text-xs text-(--color-text-muted) mt-0.5">Active deal distribution</p>
 								</div>
 								<ResponsiveContainer width="100%" height={180}>
 									<PieChart>
@@ -232,9 +232,9 @@ export function DashboardPage() {
 										<div key={stage.name} className="flex items-center justify-between">
 											<div className="flex items-center gap-2">
 												<div className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: stage.color }} />
-												<span className="text-xs text-[var(--color-text-secondary)]">{stage.name}</span>
+												<span className="text-xs text-(--color-text-secondary)">{stage.name}</span>
 											</div>
-											<span className="text-xs font-medium text-[var(--color-text-primary)]">{formatCurrency(stage.value, true)}</span>
+											<span className="text-xs font-medium text-(--color-text-primary)">{formatCurrency(stage.value, true)}</span>
 										</div>
 									))}
 								</div>
@@ -253,8 +253,8 @@ export function DashboardPage() {
 							<Card padding="none">
 								<div className="px-5 pt-5 pb-3 flex items-center justify-between">
 									<div>
-										<h3 className="text-sm font-semibold text-[var(--color-text-primary)]">Lead Source Performance</h3>
-										<p className="text-xs text-[var(--color-text-muted)] mt-0.5">Conversion by channel</p>
+										<h3 className="text-sm font-semibold text-(--color-text-primary)">Lead Source Performance</h3>
+										<p className="text-xs text-(--color-text-muted) mt-0.5">Conversion by channel</p>
 									</div>
 								</div>
 								<ResponsiveContainer width="100%" height={200}>
@@ -288,12 +288,12 @@ export function DashboardPage() {
 							<Card padding="none" className="flex flex-col">
 								<div className="px-5 pt-5 pb-3 flex items-center justify-between">
 									<div>
-										<h3 className="text-sm font-semibold text-[var(--color-text-primary)]">Active Deals</h3>
-										<p className="text-xs text-[var(--color-text-muted)] mt-0.5">{activeDeals.length} deals in pipeline</p>
+										<h3 className="text-sm font-semibold text-(--color-text-primary)">Active Deals</h3>
+										<p className="text-xs text-(--color-text-muted) mt-0.5">{activeDeals.length} deals in pipeline</p>
 									</div>
 									<button
 										onClick={() => navigate("/pipeline")}
-										className="text-xs text-[var(--color-primary)] font-medium hover:underline flex items-center gap-1"
+										className="text-xs text-(--color-primary) font-medium hover:underline flex items-center gap-1"
 									>
 										View all <ChevronRight size={12} />
 									</button>
@@ -302,11 +302,11 @@ export function DashboardPage() {
 									{activeDeals.slice(0, 5).map((deal) => (
 										<div
 											key={deal.id}
-											className="flex items-center justify-between p-3 rounded-xl bg-[var(--color-bg)] hover:bg-[var(--color-bg-tertiary)] transition-colors cursor-pointer"
+											className="flex items-center justify-between p-3 rounded-xl bg-(--color-bg) hover:bg-(--color-bg-tertiary) transition-colors cursor-pointer"
 											onClick={() => navigate("/pipeline")}
 										>
 											<div className="min-w-0">
-												<p className="text-sm font-medium text-[var(--color-text-primary)] truncate">{deal.title}</p>
+												<p className="text-sm font-medium text-(--color-text-primary) truncate">{deal.title}</p>
 												<div className="flex items-center gap-2 mt-0.5">
 													<Badge
 														variant={
@@ -320,10 +320,10 @@ export function DashboardPage() {
 													>
 														{dealStages.find((s) => s.value === deal.stage)?.label}
 													</Badge>
-													<span className="text-xs text-[var(--color-text-muted)]">{deal.owner.name.split(" ")[0]}</span>
+													<span className="text-xs text-(--color-text-muted)">{deal.owner?.name.split(" ")[0]}</span>
 												</div>
 											</div>
-											<span className="text-sm font-semibold text-[var(--color-text-primary)] whitespace-nowrap ml-3">
+											<span className="text-sm font-semibold text-(--color-text-primary) whitespace-nowrap ml-3">
 												{formatCurrency(deal.amount, true)}
 											</span>
 										</div>
@@ -340,8 +340,8 @@ export function DashboardPage() {
 						>
 							<Card padding="none">
 								<div className="px-5 pt-5 pb-3">
-									<h3 className="text-sm font-semibold text-[var(--color-text-primary)]">Quick Actions</h3>
-									<p className="text-xs text-[var(--color-text-muted)] mt-0.5">Common tasks</p>
+									<h3 className="text-sm font-semibold text-(--color-text-primary)">Quick Actions</h3>
+									<p className="text-xs text-(--color-text-muted) mt-0.5">Common tasks</p>
 								</div>
 								<div className="px-5 pb-5 space-y-2">
 									{[
@@ -354,7 +354,7 @@ export function DashboardPage() {
 										<button
 											key={action.label}
 											onClick={() => navigate(action.path)}
-											className="w-full flex items-center justify-between p-3 rounded-xl bg-[var(--color-bg)] hover:bg-[var(--color-bg-tertiary)] transition-colors group"
+											className="w-full flex items-center justify-between p-3 rounded-xl bg-(--color-bg) hover:bg-(--color-bg-tertiary) transition-colors group"
 										>
 											<div className="flex items-center gap-3">
 												<div
@@ -365,7 +365,7 @@ export function DashboardPage() {
 														<ArrowRight size={14} />
 													</span>
 												</div>
-												<span className="text-sm font-medium text-[var(--color-text-primary)]">{action.label}</span>
+												<span className="text-sm font-medium text-(--color-text-primary)">{action.label}</span>
 											</div>
 										</button>
 									))}
@@ -385,12 +385,12 @@ export function DashboardPage() {
 							<Card padding="none">
 								<div className="px-5 pt-5 pb-3 flex items-center justify-between">
 									<div>
-										<h3 className="text-sm font-semibold text-[var(--color-text-primary)]">Upcoming Meetings</h3>
-										<p className="text-xs text-[var(--color-text-muted)] mt-0.5">{upcomingMeetings.length} scheduled</p>
+										<h3 className="text-sm font-semibold text-(--color-text-primary)">Upcoming Meetings</h3>
+										<p className="text-xs text-(--color-text-muted) mt-0.5">{upcomingMeetings.length} scheduled</p>
 									</div>
 									<button
 										onClick={() => navigate("/meetings")}
-										className="text-xs text-[var(--color-primary)] font-medium hover:underline flex items-center gap-1"
+										className="text-xs text-(--color-primary) font-medium hover:underline flex items-center gap-1"
 									>
 										View all <ChevronRight size={12} />
 									</button>
@@ -399,11 +399,11 @@ export function DashboardPage() {
 									{upcomingMeetings.map((meeting) => (
 										<div
 											key={meeting.id}
-											className="flex items-start gap-3 p-3 rounded-xl bg-[var(--color-bg)] hover:bg-[var(--color-bg-tertiary)] transition-colors cursor-pointer"
+											className="flex items-start gap-3 p-3 rounded-xl bg-(--color-bg) hover:bg-(--color-bg-tertiary) transition-colors cursor-pointer"
 											onClick={() => navigate("/meetings")}
 										>
 											<div
-												className="w-10 h-10 rounded-xl flex flex-col items-center justify-center flex-shrink-0"
+												className="w-10 h-10 rounded-xl flex flex-col items-center justify-center shrink-0"
 												style={{ backgroundColor: "var(--color-primary-soft)" }}
 											>
 												<span className="text-[10px] font-semibold uppercase" style={{ color: "var(--color-primary)" }}>
@@ -414,12 +414,12 @@ export function DashboardPage() {
 												</span>
 											</div>
 											<div className="min-w-0 flex-1">
-												<p className="text-sm font-medium text-[var(--color-text-primary)] truncate">{meeting.title}</p>
+												<p className="text-sm font-medium text-(--color-text-primary) truncate">{meeting.title}</p>
 												<div className="flex items-center gap-2 mt-1">
-													<Clock size={10} className="text-[var(--color-text-muted)]" />
-													<span className="text-xs text-[var(--color-text-muted)]">{meeting.time}</span>
-													<span className="text-xs text-[var(--color-text-muted)]">·</span>
-													<span className="text-xs text-[var(--color-text-muted)]">{meeting.type}</span>
+													<Clock size={10} className="text-(--color-text-muted)" />
+													<span className="text-xs text-(--color-text-muted)">{meeting.time}</span>
+													<span className="text-xs text-(--color-text-muted)">·</span>
+													<span className="text-xs text-(--color-text-muted)">{meeting.type}</span>
 												</div>
 											</div>
 										</div>
@@ -437,12 +437,12 @@ export function DashboardPage() {
 							<Card padding="none">
 								<div className="px-5 pt-5 pb-3 flex items-center justify-between">
 									<div>
-										<h3 className="text-sm font-semibold text-[var(--color-text-primary)]">Today's Tasks</h3>
-										<p className="text-xs text-[var(--color-text-muted)] mt-0.5">{pendingTasks.length} pending</p>
+										<h3 className="text-sm font-semibold text-(--color-text-primary)">Today's Tasks</h3>
+										<p className="text-xs text-(--color-text-muted) mt-0.5">{pendingTasks.length} pending</p>
 									</div>
 									<button
 										onClick={() => navigate("/tasks")}
-										className="text-xs text-[var(--color-primary)] font-medium hover:underline flex items-center gap-1"
+										className="text-xs text-(--color-primary) font-medium hover:underline flex items-center gap-1"
 									>
 										View all <ChevronRight size={12} />
 									</button>
@@ -459,16 +459,16 @@ export function DashboardPage() {
 										return (
 											<div
 												key={task.id}
-												className="flex items-center gap-3 p-3 rounded-xl bg-[var(--color-bg)] hover:bg-[var(--color-bg-tertiary)] transition-colors cursor-pointer"
+												className="flex items-center gap-3 p-3 rounded-xl bg-(--color-bg) hover:bg-(--color-bg-tertiary) transition-colors cursor-pointer"
 												onClick={() => navigate("/tasks")}
 											>
 												<div
-													className="w-1.5 h-8 rounded-full flex-shrink-0"
+													className="w-1.5 h-8 rounded-full shrink-0"
 													style={{ backgroundColor: color }}
 												/>
 												<div className="min-w-0 flex-1">
-													<p className="text-sm font-medium text-[var(--color-text-primary)] truncate">{task.title}</p>
-													<p className="text-xs text-[var(--color-text-muted)] mt-0.5">
+													<p className="text-sm font-medium text-(--color-text-primary) truncate">{task.title}</p>
+													<p className="text-xs text-(--color-text-muted) mt-0.5">
 														{task.dueDate && `Due ${formatRelativeDate(task.dueDate)}`}
 													</p>
 												</div>
@@ -491,12 +491,12 @@ export function DashboardPage() {
 							<Card padding="none">
 								<div className="px-5 pt-5 pb-3 flex items-center justify-between">
 									<div>
-										<h3 className="text-sm font-semibold text-[var(--color-text-primary)]">Recent Activity</h3>
-										<p className="text-xs text-[var(--color-text-muted)] mt-0.5">Team updates</p>
+										<h3 className="text-sm font-semibold text-(--color-text-primary)">Recent Activity</h3>
+										<p className="text-xs text-(--color-text-muted) mt-0.5">Team updates</p>
 									</div>
 									<button
 										onClick={() => navigate("/activities")}
-										className="text-xs text-[var(--color-primary)] font-medium hover:underline flex items-center gap-1"
+										className="text-xs text-(--color-primary) font-medium hover:underline flex items-center gap-1"
 									>
 										View all <ChevronRight size={12} />
 									</button>
@@ -521,17 +521,17 @@ export function DashboardPage() {
 												className="flex items-start gap-3"
 											>
 												<div
-													className="w-7 h-7 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5"
+													className="w-7 h-7 rounded-lg flex items-center justify-center shrink-0 mt-0.5"
 													style={{ backgroundColor: `${color}15` }}
 												>
 													<div className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: color }} />
 												</div>
 												<div className="min-w-0 flex-1">
-													<p className="text-sm text-[var(--color-text-secondary)]">
-														<strong className="font-medium text-[var(--color-text-primary)]">{activity.user.name.split(" ")[0]}</strong>{" "}
-														{activity.title.replace(new RegExp(`^${activity.user.name} `), "")}
+													<p className="text-sm text-(--color-text-secondary)">
+														<strong className="font-medium text-(--color-text-primary)">{activity.user?.name.split(" ")[0]}</strong>{" "}
+														{activity.title.replace(new RegExp(`^${activity.user?.name} `), "")}
 													</p>
-													<p className="text-xs text-[var(--color-text-muted)] mt-0.5">{formatRelativeDate(activity.timestamp)}</p>
+													<p className="text-xs text-(--color-text-muted) mt-0.5">{formatRelativeDate(activity.timestamp)}</p>
 												</div>
 											</div>
 										);
@@ -550,12 +550,12 @@ export function DashboardPage() {
 						<Card padding="none">
 							<div className="px-5 pt-5 pb-3 flex items-center justify-between">
 								<div>
-									<h3 className="text-sm font-semibold text-[var(--color-text-primary)]">Recent Leads</h3>
-									<p className="text-xs text-[var(--color-text-muted)] mt-0.5">Latest added leads</p>
+									<h3 className="text-sm font-semibold text-(--color-text-primary)">Recent Leads</h3>
+									<p className="text-xs text-(--color-text-muted) mt-0.5">Latest added leads</p>
 								</div>
 								<button
 									onClick={() => navigate("/leads")}
-									className="text-xs text-[var(--color-primary)] font-medium hover:underline flex items-center gap-1"
+									className="text-xs text-(--color-primary) font-medium hover:underline flex items-center gap-1"
 								>
 									View all <ChevronRight size={12} />
 								</button>
@@ -563,14 +563,14 @@ export function DashboardPage() {
 							<div className="overflow-x-auto">
 								<table className="w-full">
 									<thead>
-										<tr className="border-t border-[var(--color-border)]">
-											<th className="px-5 py-3 text-left text-xs font-semibold uppercase tracking-wider text-[var(--color-text-muted)]">Lead</th>
-											<th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-[var(--color-text-muted)]">Company</th>
-											<th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-[var(--color-text-muted)]">Source</th>
-											<th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-[var(--color-text-muted)]">Status</th>
-											<th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-[var(--color-text-muted)]">Value</th>
-											<th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-[var(--color-text-muted)]">Assigned</th>
-											<th className="px-4 py-3 text-right text-xs font-semibold uppercase tracking-wider text-[var(--color-text-muted)]">Action</th>
+										<tr className="border-t border-(--color-border)">
+											<th className="px-5 py-3 text-left text-xs font-semibold uppercase tracking-wider text-(--color-text-muted)">Lead</th>
+											<th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-(--color-text-muted)">Company</th>
+											<th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-(--color-text-muted)">Source</th>
+											<th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-(--color-text-muted)">Status</th>
+											<th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-(--color-text-muted)">Value</th>
+											<th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-(--color-text-muted)">Assigned</th>
+											<th className="px-4 py-3 text-right text-xs font-semibold uppercase tracking-wider text-(--color-text-muted)">Action</th>
 										</tr>
 									</thead>
 									<tbody>
@@ -579,34 +579,34 @@ export function DashboardPage() {
 											return (
 												<tr
 													key={lead.id}
-													className="border-t border-[var(--color-border-subtle)] hover:bg-[var(--color-bg-tertiary)]/50 transition-colors cursor-pointer"
+													className="border-t border-(--color-border-subtle) hover:bg-(--color-bg-tertiary)/50 transition-colors cursor-pointer"
 													onClick={() => navigate(`/leads/${lead.id}`)}
 												>
 													<td className="px-5 py-3.5">
 														<div className="flex items-center gap-3">
 															<Avatar name={lead.name} size="sm" color="#3b82f6" />
 															<div>
-																<p className="text-sm font-medium text-[var(--color-text-primary)]">{lead.name}</p>
-																<p className="text-xs text-[var(--color-text-muted)]">{lead.email}</p>
+																<p className="text-sm font-medium text-(--color-text-primary)">{lead.name}</p>
+																<p className="text-xs text-(--color-text-muted)">{lead.email}</p>
 															</div>
 														</div>
 													</td>
-													<td className="px-4 py-3.5 text-sm text-[var(--color-text-secondary)]">{lead.company}</td>
-													<td className="px-4 py-3.5 text-sm text-[var(--color-text-secondary)]">{lead.source}</td>
+													<td className="px-4 py-3.5 text-sm text-(--color-text-secondary)">{lead.company}</td>
+													<td className="px-4 py-3.5 text-sm text-(--color-text-secondary)">{lead.source}</td>
 													<td className="px-4 py-3.5">
 														<Badge variant={(status?.color as "primary" | "success" | "warning" | "danger" | "info" | "purple" | "orange") ?? "default"} size="sm">
 															{status?.label ?? lead.status}
 														</Badge>
 													</td>
-													<td className="px-4 py-3.5 text-sm font-medium text-[var(--color-text-primary)]">
+													<td className="px-4 py-3.5 text-sm font-medium text-(--color-text-primary)">
 														{formatCurrency(lead.estimatedValue, true)}
 													</td>
 													<td className="px-4 py-3.5">
 														<Avatar name={lead.assignedTo.name} size="xs" color={lead.assignedTo.color} />
 													</td>
 													<td className="px-4 py-3.5 text-right">
-														<button className="p-1 rounded-lg hover:bg-[var(--color-bg-tertiary)] transition-colors">
-															<MoreHorizontal size={14} className="text-[var(--color-text-muted)]" />
+														<button className="p-1 rounded-lg hover:bg-(--color-bg-tertiary) transition-colors">
+															<MoreHorizontal size={14} className="text-(--color-text-muted)" />
 														</button>
 													</td>
 												</tr>

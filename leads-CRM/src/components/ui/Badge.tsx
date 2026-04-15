@@ -11,27 +11,27 @@ interface BadgeProps {
 }
 
 const variantStyles: Record<BadgeVariant, string> = {
-	default: "bg-[var(--color-bg-tertiary)] text-[var(--color-text-secondary)] border border-[var(--color-border)]",
-	primary: "bg-[var(--color-primary-soft)] text-[var(--color-primary)] border border-[var(--color-primary-border)]",
-	success: "bg-[var(--color-success-soft)] text-[var(--color-success)] border border-green-200 dark:border-green-900",
-	warning: "bg-[var(--color-warning-soft)] text-[var(--color-warning)] border border-amber-200 dark:border-amber-900",
-	danger: "bg-[var(--color-danger-soft)] text-[var(--color-danger)] border border-red-200 dark:border-red-900",
-	info: "bg-[var(--color-info-soft)] text-[var(--color-info)] border border-indigo-200 dark:border-indigo-900",
+	default: "bg-(--color-bg-tertiary) text-(--color-text-secondary) border border-(--color-border)",
+	primary: "bg-(--color-primary-soft) text-(--color-primary) border border-(--color-primary-border)",
+	success: "bg-(--color-success-soft) text-(--color-success) border border-green-200 dark:border-green-900",
+	warning: "bg-(--color-warning-soft) text-(--color-warning) border border-amber-200 dark:border-amber-900",
+	danger: "bg-(--color-danger-soft) text-(--color-danger) border border-red-200 dark:border-red-900",
+	info: "bg-(--color-info-soft) text-(--color-info) border border-indigo-200 dark:border-indigo-900",
 	purple: "bg-purple-50 text-purple-700 border border-purple-200 dark:bg-purple-950 dark:text-purple-300 dark:border-purple-900",
 	orange: "bg-orange-50 text-orange-700 border border-orange-200 dark:bg-orange-950 dark:text-orange-300 dark:border-orange-900",
-	muted: "bg-[var(--color-bg-tertiary)] text-[var(--color-text-muted)] border border-[var(--color-border)]",
+	muted: "bg-(--color-bg-tertiary) text-(--color-text-muted) border border-(--color-border)",
 };
 
 const dotColors: Record<BadgeVariant, string> = {
-	default: "bg-[var(--color-text-muted)]",
-	primary: "bg-[var(--color-primary)]",
-	success: "bg-[var(--color-success)]",
-	warning: "bg-[var(--color-warning)]",
-	danger: "bg-[var(--color-danger)]",
-	info: "bg-[var(--color-info)]",
+	default: "bg-(--color-text-muted)",
+	primary: "bg-(--color-primary)",
+	success: "bg-(--color-success)",
+	warning: "bg-(--color-warning)",
+	danger: "bg-(--color-danger)",
+	info: "bg-(--color-info)",
 	purple: "bg-purple-500",
 	orange: "bg-orange-500",
-	muted: "bg-[var(--color-text-muted)]",
+	muted: "bg-(--color-text-muted)",
 };
 
 const sizeStyles = {
@@ -60,7 +60,7 @@ export function Badge({
 		>
 			{dot && (
 				<span
-					className={["w-1.5 h-1.5 rounded-full flex-shrink-0", dotColors[variant]].join(
+					className={["w-1.5 h-1.5 rounded-full shrink-0", dotColors[variant]].join(
 						" "
 					)}
 				/>
@@ -72,9 +72,9 @@ export function Badge({
 
 export function StatusDot({ status }: { status: "online" | "away" | "offline" }) {
 	const colors = {
-		online: "bg-[var(--color-success)]",
-		away: "bg-[var(--color-warning)]",
-		offline: "bg-[var(--color-text-muted)]",
+		online: "bg-(--color-success)",
+		away: "bg-(--color-warning)",
+		offline: "bg-(--color-text-muted)",
 	};
 	return (
 		<span

@@ -58,20 +58,20 @@ export function Modal({
 						exit={{ opacity: 0, scale: 0.95, y: 10 }}
 						transition={{ duration: 0.2 }}
 						className={[
-							"relative w-full bg-[var(--color-surface)] border border-[var(--color-border)] rounded-2xl shadow-xl",
+							"relative w-full bg-(--color-surface) border border-(--color-border) rounded-2xl shadow-xl",
 							"max-h-[90vh] flex flex-col",
 							sizeClasses[size],
 						].join(" ")}
 					>
 						{title && (
-							<div className="flex items-center justify-between px-6 py-4 border-b border-[var(--color-border)]">
-								<h2 className="text-lg font-semibold text-[var(--color-text-primary)]">{title}</h2>
+							<div className="flex items-center justify-between px-6 py-4 border-b border-(--color-border)">
+								<h2 className="text-lg font-semibold text-(--color-text-primary)">{title}</h2>
 								<Button variant="ghost" size="sm" onClick={onClose} icon={<X size={16} />} />
 							</div>
 						)}
 						<div className="flex-1 overflow-y-auto px-6 py-5">{children}</div>
 						{footer && (
-							<div className="flex items-center justify-end gap-3 px-6 py-4 border-t border-[var(--color-border)]">
+							<div className="flex items-center justify-end gap-3 px-6 py-4 border-t border-(--color-border)">
 								{footer}
 							</div>
 						)}

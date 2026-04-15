@@ -1,14 +1,13 @@
 import { useState, useMemo } from "react";
-import { Plus, Search, Building2, Users, DollarSign, Calendar, MoreHorizontal, Globe } from "lucide-react";
+import { Plus, Search, Users, MoreHorizontal } from "lucide-react";
 import { AppShell } from "@/components/layout/AppShell";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
-import { Badge } from "@/components/ui/Badge";
 import { Avatar } from "@/components/ui/Avatar";
 import { Pagination } from "@/components/ui/Table";
 import { companies } from "@/data/mockData";
-import { formatCurrency, formatDate, formatRelativeDate } from "@/utils/formatters";
+import { formatCurrency, formatRelativeDate } from "@/utils/formatters";
 
 export function CompaniesPage() {
 	const [query, setQuery] = useState("");
@@ -42,13 +41,13 @@ export function CompaniesPage() {
 					{/* Search */}
 					<Card padding="sm">
 						<div className="relative max-w-md">
-							<Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--color-text-muted)]" />
+							<Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-(--color-text-muted)" />
 							<input
 								type="text"
 								placeholder="Search companies..."
 								value={query}
 								onChange={(e) => { setQuery(e.target.value); setPage(1); }}
-								className="w-full h-9 pl-9 pr-4 text-sm rounded-lg border border-[var(--color-border)] bg-[var(--color-bg)] text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)] transition-all"
+								className="w-full h-9 pl-9 pr-4 text-sm rounded-lg border border-(--color-border) bg-(--color-bg) text-(--color-text-primary) placeholder:text-(--color-text-muted) focus:outline-none focus:ring-2 focus:ring-(--color-primary) transition-all"
 							/>
 						</div>
 					</Card>
@@ -72,46 +71,46 @@ export function CompaniesPage() {
 												{company.name.slice(0, 2).toUpperCase()}
 											</div>
 											<div>
-												<p className="text-sm font-semibold text-[var(--color-text-primary)]">{company.name}</p>
-												<p className="text-xs text-[var(--color-text-muted)]">{company.industry}</p>
+												<p className="text-sm font-semibold text-(--color-text-primary)">{company.name}</p>
+												<p className="text-xs text-(--color-text-muted)">{company.industry}</p>
 											</div>
 										</div>
 										<div className="flex items-center gap-1.5">
 											<div className="w-2 h-2 rounded-full" style={{ backgroundColor: healthColors[company.health] }} />
-											<span className="text-xs text-[var(--color-text-muted)] capitalize">{company.health}</span>
+											<span className="text-xs text-(--color-text-muted) capitalize">{company.health}</span>
 										</div>
 									</div>
 
 									<div className="grid grid-cols-2 gap-3 mb-4">
-										<div className="p-3 rounded-xl bg-[var(--color-bg)]">
-											<p className="text-[10px] text-[var(--color-text-muted)] mb-0.5">Est. Value</p>
-											<p className="text-sm font-bold text-[var(--color-text-primary)]">
+										<div className="p-3 rounded-xl bg-(--color-bg)">
+											<p className="text-[10px] text-(--color-text-muted) mb-0.5">Est. Value</p>
+											<p className="text-sm font-bold text-(--color-text-primary)">
 												{company.estimatedValue > 0 ? formatCurrency(company.estimatedValue, true) : "—"}
 											</p>
 										</div>
-										<div className="p-3 rounded-xl bg-[var(--color-bg)]">
-											<p className="text-[10px] text-[var(--color-text-muted)] mb-0.5">Open Deals</p>
-											<p className="text-sm font-bold text-[var(--color-text-primary)]">{company.openDeals}</p>
+										<div className="p-3 rounded-xl bg-(--color-bg)">
+											<p className="text-[10px] text-(--color-text-muted) mb-0.5">Open Deals</p>
+											<p className="text-sm font-bold text-(--color-text-primary)">{company.openDeals}</p>
 										</div>
 									</div>
 
 									<div className="flex items-center justify-between mb-4">
 										<div className="flex items-center gap-2">
-											<Avatar name={company.owner.name} size="xs" color={company.owner.color} />
-											<span className="text-xs text-[var(--color-text-muted)]">{company.owner.name.split(" ")[0]}</span>
+											<Avatar name={company.owner?.name ?? ""} size="xs" color={company.owner?.color ?? "#6b7280"} />
+											<span className="text-xs text-(--color-text-muted)">{company.owner?.name?.split(" ")[0] ?? ""}</span>
 										</div>
 										<div className="flex items-center gap-2">
-											<Users size={11} className="text-[var(--color-text-muted)]" />
-											<span className="text-xs text-[var(--color-text-muted)]">{company.size} employees</span>
+											<Users size={11} className="text-(--color-text-muted)" />
+											<span className="text-xs text-(--color-text-muted)">{company.size} employees</span>
 										</div>
 									</div>
 
-									<div className="flex items-center justify-between pt-3 border-t border-[var(--color-border-subtle)]">
-										<span className="text-xs text-[var(--color-text-muted)]">
+									<div className="flex items-center justify-between pt-3 border-t border-(--color-border-subtle)">
+										<span className="text-xs text-(--color-text-muted)">
 											{company.linkedContacts} contacts · Last {formatRelativeDate(company.lastInteraction)}
 										</span>
-										<button className="p-1 rounded-lg hover:bg-[var(--color-bg-tertiary)] transition-colors">
-											<MoreHorizontal size={14} className="text-[var(--color-text-muted)]" />
+										<button className="p-1 rounded-lg hover:bg-(--color-bg-tertiary) transition-colors">
+											<MoreHorizontal size={14} className="text-(--color-text-muted)" />
 										</button>
 									</div>
 								</Card>

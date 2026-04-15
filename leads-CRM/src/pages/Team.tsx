@@ -40,7 +40,7 @@ export function TeamPage() {
 											hoverable
 											className={[
 												"cursor-pointer transition-all",
-												selectedMember === member.id ? "ring-2 ring-[var(--color-primary)]" : "",
+												selectedMember === member.id ? "ring-2 ring-(--color-primary)" : "",
 											].join(" ")}
 											onClick={() => setSelectedMember(member.id === selectedMember ? null : member.id)}
 										>
@@ -50,54 +50,54 @@ export function TeamPage() {
 														<Avatar name={member.name} size="lg" color={member.color} />
 														<div
 															className={[
-																"absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full border-2 border-[var(--color-surface)]",
-																member.status === "online" ? "bg-[var(--color-success)]" :
-																member.status === "away" ? "bg-[var(--color-warning)]" :
-																"bg-[var(--color-text-muted)]",
+																"absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full border-2 border-(--color-surface)",
+																member.status === "online" ? "bg-(--color-success)" :
+																member.status === "away" ? "bg-(--color-warning)" :
+																"bg-(--color-text-muted)",
 																member.status === "online" ? "animate-pulse" : "",
 															].join(" ")}
 														/>
 													</div>
 													<div>
-														<p className="text-sm font-semibold text-[var(--color-text-primary)]">{member.name}</p>
-														<p className="text-xs text-[var(--color-text-muted)]">{member.role}</p>
+														<p className="text-sm font-semibold text-(--color-text-primary)">{member.name}</p>
+														<p className="text-xs text-(--color-text-muted)">{member.role}</p>
 													</div>
 												</div>
 												<button
-													className="p-1 rounded-lg hover:bg-[var(--color-bg-tertiary)] transition-colors"
+													className="p-1 rounded-lg hover:bg-(--color-bg-tertiary) transition-colors"
 													onClick={(e) => e.stopPropagation()}
 												>
-													<MoreHorizontal size={14} className="text-[var(--color-text-muted)]" />
+													<MoreHorizontal size={14} className="text-(--color-text-muted)" />
 												</button>
 											</div>
 
 											<div className="grid grid-cols-2 gap-3 mb-4">
-												<div className="p-3 rounded-xl bg-[var(--color-bg)]">
-													<p className="text-[10px] text-[var(--color-text-muted)]">Leads</p>
-													<p className="text-lg font-bold text-[var(--color-text-primary)]">{member.leadsAssigned}</p>
+												<div className="p-3 rounded-xl bg-(--color-bg)">
+													<p className="text-[10px] text-(--color-text-muted)">Leads</p>
+													<p className="text-lg font-bold text-(--color-text-primary)">{member.leadsAssigned}</p>
 												</div>
-												<div className="p-3 rounded-xl bg-[var(--color-bg)]">
-													<p className="text-[10px] text-[var(--color-text-muted)]">Closed</p>
-													<p className="text-lg font-bold text-[var(--color-success)]">{member.closedDeals}</p>
+												<div className="p-3 rounded-xl bg-(--color-bg)">
+													<p className="text-[10px] text-(--color-text-muted)">Closed</p>
+													<p className="text-lg font-bold text-(--color-success)">{member.closedDeals}</p>
 												</div>
-												<div className="p-3 rounded-xl bg-[var(--color-bg)]">
-													<p className="text-[10px] text-[var(--color-text-muted)]">Meetings</p>
-													<p className="text-lg font-bold text-[var(--color-text-primary)]">{member.meetingsScheduled}</p>
+												<div className="p-3 rounded-xl bg-(--color-bg)">
+													<p className="text-[10px] text-(--color-text-muted)">Meetings</p>
+													<p className="text-lg font-bold text-(--color-text-primary)">{member.meetingsScheduled}</p>
 												</div>
-												<div className="p-3 rounded-xl bg-[var(--color-bg)]">
-													<p className="text-[10px] text-[var(--color-text-muted)]">Score</p>
+												<div className="p-3 rounded-xl bg-(--color-bg)">
+													<p className="text-[10px] text-(--color-text-muted)">Score</p>
 													<p className="text-lg font-bold" style={{ color: member.color }}>{member.activityScore}</p>
 												</div>
 											</div>
 
-											<div className="flex items-center gap-2 pt-3 border-t border-[var(--color-border-subtle)]">
+											<div className="flex items-center gap-2 pt-3 border-t border-(--color-border-subtle)">
 												<div
 													className="w-2 h-2 rounded-full"
 													style={{
 														backgroundColor: member.status === "online" ? "#22c55e" : member.status === "away" ? "#f59e0b" : "#94a3b8"
 													}}
 												/>
-												<span className="text-xs text-[var(--color-text-muted)] capitalize">{member.status}</span>
+												<span className="text-xs text-(--color-text-muted) capitalize">{member.status}</span>
 											</div>
 										</Card>
 									</motion.div>
@@ -111,8 +111,8 @@ export function TeamPage() {
 								<Card>
 									<div className="text-center mb-6">
 										<Avatar name={member.name} size="xl" color={member.color} />
-										<h3 className="text-lg font-bold text-[var(--color-text-primary)] mt-3">{member.name}</h3>
-										<p className="text-sm text-[var(--color-text-muted)]">{member.role}</p>
+										<h3 className="text-lg font-bold text-(--color-text-primary) mt-3">{member.name}</h3>
+										<p className="text-sm text-(--color-text-muted)">{member.role}</p>
 										<div
 											className="inline-flex items-center gap-1.5 mt-2 px-3 py-1 rounded-full text-xs font-medium"
 											style={{
@@ -131,14 +131,14 @@ export function TeamPage() {
 									</div>
 
 									<div className="space-y-3 mb-6">
-										<div className="flex items-center gap-3 p-3 rounded-xl bg-[var(--color-bg)]">
-											<Mail size={14} className="text-[var(--color-text-muted)]" />
-											<span className="text-sm text-[var(--color-text-secondary)]">{member.email}</span>
+										<div className="flex items-center gap-3 p-3 rounded-xl bg-(--color-bg)">
+											<Mail size={14} className="text-(--color-text-muted)" />
+											<span className="text-sm text-(--color-text-secondary)">{member.email}</span>
 										</div>
 									</div>
 
 									<div className="mb-4">
-										<p className="text-xs font-semibold text-[var(--color-text-muted)] uppercase tracking-wider mb-3">Performance</p>
+										<p className="text-xs font-semibold text-(--color-text-muted) uppercase tracking-wider mb-3">Performance</p>
 										<div className="space-y-3">
 											{[
 												{ label: "Leads Assigned", value: member.leadsAssigned, icon: <Users size={14} />, color: "#3b82f6" },
@@ -149,17 +149,17 @@ export function TeamPage() {
 												<div key={item.label} className="flex items-center justify-between">
 													<div className="flex items-center gap-2">
 														<span style={{ color: item.color }}>{item.icon}</span>
-														<span className="text-sm text-[var(--color-text-secondary)]">{item.label}</span>
+														<span className="text-sm text-(--color-text-secondary)">{item.label}</span>
 													</div>
-													<span className="text-sm font-semibold text-[var(--color-text-primary)]">{item.value}</span>
+													<span className="text-sm font-semibold text-(--color-text-primary)">{item.value}</span>
 												</div>
 											))}
 										</div>
 									</div>
 
 									<div className="mb-4">
-										<p className="text-xs font-semibold text-[var(--color-text-muted)] uppercase tracking-wider mb-2">About</p>
-										<p className="text-sm text-[var(--color-text-secondary)] leading-relaxed">{member.bio}</p>
+										<p className="text-xs font-semibold text-(--color-text-muted) uppercase tracking-wider mb-2">About</p>
+										<p className="text-sm text-(--color-text-secondary) leading-relaxed">{member.bio}</p>
 									</div>
 
 									<div className="flex gap-2">
@@ -169,11 +169,11 @@ export function TeamPage() {
 								</Card>
 							) : (
 								<Card className="flex flex-col items-center justify-center py-16 text-center">
-									<div className="w-14 h-14 rounded-2xl bg-[var(--color-bg-tertiary)] flex items-center justify-center mb-4">
-										<Users size={20} className="text-[var(--color-text-muted)]" />
+									<div className="w-14 h-14 rounded-2xl bg-(--color-bg-tertiary) flex items-center justify-center mb-4">
+										<Users size={20} className="text-(--color-text-muted)" />
 									</div>
-									<p className="text-sm font-medium text-[var(--color-text-secondary)]">Select a team member</p>
-									<p className="text-xs text-[var(--color-text-muted)] mt-1">Click on a team card to view details</p>
+									<p className="text-sm font-medium text-(--color-text-secondary)">Select a team member</p>
+									<p className="text-xs text-(--color-text-muted) mt-1">Click on a team card to view details</p>
 								</Card>
 							)}
 						</div>

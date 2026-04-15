@@ -105,17 +105,17 @@ export function LoginPage() {
 				>
 					{/* Mobile logo */}
 					<div className="lg:hidden flex items-center gap-3 mb-8">
-						<div className="w-10 h-10 rounded-xl bg-[var(--color-primary)] flex items-center justify-center">
+						<div className="w-10 h-10 rounded-xl bg-(--color-primary) flex items-center justify-center">
 							<svg width="20" height="20" viewBox="0 0 24 24" fill="none">
 								<path d="M4 8h16M4 12h12M4 16h8" stroke="white" strokeWidth="2.5" strokeLinecap="round" />
 							</svg>
 						</div>
-						<span className="font-bold text-xl text-[var(--color-text-primary)]">LeadsCRM</span>
+						<span className="font-bold text-xl text-(--color-text-primary)">LeadsCRM</span>
 					</div>
 
 					<div className="mb-8">
-						<h1 className="text-2xl font-bold text-[var(--color-text-primary)]">Welcome back</h1>
-						<p className="text-sm text-[var(--color-text-secondary)] mt-2">
+						<h1 className="text-2xl font-bold text-(--color-text-primary)">Welcome back</h1>
+						<p className="text-sm text-(--color-text-secondary) mt-2">
 							Sign in to your agency's CRM dashboard
 						</p>
 					</div>
@@ -123,11 +123,11 @@ export function LoginPage() {
 					<form onSubmit={handleSignIn} className="space-y-5">
 						{/* Email */}
 						<div className="space-y-1.5">
-							<label className="text-sm font-medium text-[var(--color-text-primary)]">
+							<label className="text-sm font-medium text-(--color-text-primary)">
 								Email address
 							</label>
 							<div className="relative">
-								<div className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--color-text-muted)]">
+								<div className="absolute left-3.5 top-1/2 -translate-y-1/2 text-(--color-text-muted)">
 									<Mail size={16} />
 								</div>
 								<input
@@ -135,7 +135,7 @@ export function LoginPage() {
 									value={email}
 									onChange={(e) => setEmail(e.target.value)}
 									placeholder="you@agency.com"
-									className="w-full h-12 pl-11 pr-4 text-sm rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)] focus:border-transparent transition-all"
+									className="w-full h-12 pl-11 pr-4 text-sm rounded-xl border border-(--color-border) bg-(--color-surface) text-(--color-text-primary) placeholder:text-(--color-text-muted) focus:outline-none focus:ring-2 focus:ring-(--color-primary) focus:border-transparent transition-all"
 								/>
 							</div>
 						</div>
@@ -143,18 +143,18 @@ export function LoginPage() {
 						{/* Password */}
 						<div className="space-y-1.5">
 							<div className="flex items-center justify-between">
-								<label className="text-sm font-medium text-[var(--color-text-primary)]">
+								<label className="text-sm font-medium text-(--color-text-primary)">
 									Password
 								</label>
 								<button
 									type="button"
-									className="text-xs text-[var(--color-primary)] font-medium hover:underline"
+									className="text-xs text-(--color-primary) font-medium hover:underline"
 								>
 									Forgot password?
 								</button>
 							</div>
 							<div className="relative">
-								<div className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--color-text-muted)]">
+								<div className="absolute left-3.5 top-1/2 -translate-y-1/2 text-(--color-text-muted)">
 									<Lock size={16} />
 								</div>
 								<input
@@ -162,12 +162,12 @@ export function LoginPage() {
 									value={password}
 									onChange={(e) => setPassword(e.target.value)}
 									placeholder="••••••••"
-									className="w-full h-12 pl-11 pr-11 text-sm rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)] focus:border-transparent transition-all"
+									className="w-full h-12 pl-11 pr-11 text-sm rounded-xl border border-(--color-border) bg-(--color-surface) text-(--color-text-primary) placeholder:text-(--color-text-muted) focus:outline-none focus:ring-2 focus:ring-(--color-primary) focus:border-transparent transition-all"
 								/>
 								<button
 									type="button"
 									onClick={() => setShowPassword((v) => !v)}
-									className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[var(--color-text-muted)] hover:text-[var(--color-text-secondary)] transition-colors"
+									className="absolute right-3.5 top-1/2 -translate-y-1/2 text-(--color-text-muted) hover:text-(--color-text-secondary) transition-colors"
 								>
 									{showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
 								</button>
@@ -181,11 +181,11 @@ export function LoginPage() {
 								id="remember"
 								checked={remember}
 								onChange={(e) => setRemember(e.target.checked)}
-								className="w-4 h-4 rounded border-[var(--color-border)] text-[var(--color-primary)] focus:ring-[var(--color-primary)]"
+								className="w-4 h-4 rounded border-(--color-border) text-(--color-primary) focus:ring-(--color-primary)"
 							/>
 							<label
 								htmlFor="remember"
-								className="text-sm text-[var(--color-text-secondary)] cursor-pointer"
+								className="text-sm text-(--color-text-secondary) cursor-pointer"
 							>
 								Remember me for 30 days
 							</label>
@@ -209,17 +209,17 @@ export function LoginPage() {
 							border: "1px solid var(--color-border)",
 						}}
 					>
-						<p className="text-[var(--color-text-muted)]">
-							<strong className="text-[var(--color-text-secondary)]">Demo credentials</strong> are pre-filled — just click Sign In
+						<p className="text-(--color-text-muted)">
+							<strong className="text-(--color-text-secondary)">Demo credentials</strong> are pre-filled — just click Sign In
 						</p>
 					</div>
 
 					{/* Footer */}
-					<div className="mt-8 flex items-center justify-center gap-1 text-xs text-[var(--color-text-muted)]">
+					<div className="mt-8 flex items-center justify-center gap-1 text-xs text-(--color-text-muted)">
 						<p>By signing in, you agree to our</p>
-						<a href="#" className="text-[var(--color-primary)] hover:underline">Terms of Service</a>
+						<a href="#" className="text-(--color-primary) hover:underline">Terms of Service</a>
 						<p>and</p>
-						<a href="#" className="text-[var(--color-primary)] hover:underline">Privacy Policy</a>
+						<a href="#" className="text-(--color-primary) hover:underline">Privacy Policy</a>
 					</div>
 				</motion.div>
 			</div>

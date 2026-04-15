@@ -74,7 +74,7 @@ export function TasksPage() {
 
 				<div className="p-6 lg:p-8 space-y-6">
 					{/* Tabs */}
-					<div className="flex items-center gap-1 p-1 bg-[var(--color-bg-tertiary)] rounded-xl w-fit">
+					<div className="flex items-center gap-1 p-1 bg-(--color-bg-tertiary) rounded-xl w-fit">
 						{tabs.map((t) => (
 							<button
 								key={t.id}
@@ -82,14 +82,14 @@ export function TasksPage() {
 								className={[
 									"flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-lg transition-all duration-200",
 									tab === t.id
-										? "bg-[var(--color-surface)] text-[var(--color-text-primary)] shadow-sm"
-										: "text-[var(--color-text-muted)] hover:text-[var(--color-text-secondary)]",
+										? "bg-(--color-surface) text-(--color-text-primary) shadow-sm"
+										: "text-(--color-text-muted) hover:text-(--color-text-secondary)",
 								].join(" ")}
 							>
 								{t.label}
 								<span className={[
 									"text-xs px-1.5 py-0.5 rounded-full",
-									tab === t.id ? "bg-[var(--color-bg-tertiary)] text-[var(--color-text-secondary)]" : "bg-[var(--color-surface)] text-[var(--color-text-muted)]",
+									tab === t.id ? "bg-(--color-bg-tertiary) text-(--color-text-secondary)" : "bg-(--color-surface) text-(--color-text-muted)",
 								].join(" ")}>
 									{t.count}
 								</span>
@@ -100,11 +100,11 @@ export function TasksPage() {
 					{/* Filters */}
 					<Card padding="sm">
 						<div className="flex flex-wrap items-center gap-3">
-							<span className="text-sm text-[var(--color-text-muted)]">Filter:</span>
+							<span className="text-sm text-(--color-text-muted)">Filter:</span>
 							<select
 								value={priorityFilter}
 								onChange={(e) => setPriorityFilter(e.target.value)}
-								className="h-9 px-3 text-sm rounded-lg border border-[var(--color-border)] bg-[var(--color-bg)] text-[var(--color-text-secondary)] focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)] cursor-pointer"
+								className="h-9 px-3 text-sm rounded-lg border border-(--color-border) bg-(--color-bg) text-(--color-text-secondary) focus:outline-none focus:ring-2 focus:ring-(--color-primary) cursor-pointer"
 							>
 								<option value="">All Priority</option>
 								<option value="urgent">Urgent</option>
@@ -118,8 +118,8 @@ export function TasksPage() {
 					{tab === "pending" && overdueTasks.length > 0 && (
 						<div>
 							<div className="flex items-center gap-2 mb-3">
-								<AlertCircle size={14} className="text-[var(--color-danger)]" />
-								<h3 className="text-sm font-semibold text-[var(--color-danger)]">Overdue ({overdueTasks.length})</h3>
+								<AlertCircle size={14} className="text-(--color-danger)" />
+								<h3 className="text-sm font-semibold text-(--color-danger)">Overdue ({overdueTasks.length})</h3>
 							</div>
 							<div className="space-y-2 mb-6">
 								{overdueTasks.map((task) => (
@@ -132,8 +132,8 @@ export function TasksPage() {
 					{tab === "pending" && todayTasks.length > 0 && (
 						<div>
 							<div className="flex items-center gap-2 mb-3">
-								<Clock size={14} className="text-[var(--color-primary)]" />
-								<h3 className="text-sm font-semibold text-[var(--color-text-primary)]">Today ({todayTasks.length})</h3>
+								<Clock size={14} className="text-(--color-primary)" />
+								<h3 className="text-sm font-semibold text-(--color-text-primary)">Today ({todayTasks.length})</h3>
 							</div>
 							<div className="space-y-2 mb-6">
 								{todayTasks.map((task) => (
@@ -144,7 +144,7 @@ export function TasksPage() {
 					)}
 
 					<div>
-						<h3 className="text-sm font-semibold text-[var(--color-text-primary)] mb-3">
+						<h3 className="text-sm font-semibold text-(--color-text-primary) mb-3">
 							{tab === "completed" ? "Completed Tasks" : "Upcoming"}
 						</h3>
 						<div className="space-y-2">
@@ -193,21 +193,21 @@ function TaskRow({
 		<Card padding="sm">
 			<div className="flex items-center gap-3">
 				<div
-					className="w-1.5 h-10 rounded-full flex-shrink-0"
+					className="w-1.5 h-10 rounded-full shrink-0"
 					style={{ backgroundColor: priorityColors[task.priority] }}
 				/>
 				<div className="flex-1 min-w-0">
-					<p className={["text-sm font-medium", done ? "line-through text-[var(--color-text-muted)]" : "text-[var(--color-text-primary)]"].join(" ")}>
+					<p className={["text-sm font-medium", done ? "line-through text-(--color-text-muted)" : "text-(--color-text-primary)"].join(" ")}>
 						{task.title}
 					</p>
-					<p className="text-xs text-[var(--color-text-muted)] mt-0.5">{task.description}</p>
+					<p className="text-xs text-(--color-text-muted) mt-0.5">{task.description}</p>
 				</div>
-				<div className="flex items-center gap-3 flex-shrink-0">
+				<div className="flex items-center gap-3 shrink-0">
 					<Badge variant={priorityBadge[task.priority]} size="sm">{task.priority}</Badge>
-					<span className="text-xs text-[var(--color-text-muted)]">{formatDate(task.dueDate)}</span>
+					<span className="text-xs text-(--color-text-muted)">{formatDate(task.dueDate)}</span>
 					<Avatar name={task.assignedTo.name} size="xs" color={task.assignedTo.color} />
-					<button className="p-1 rounded-lg hover:bg-[var(--color-bg-tertiary)] transition-colors">
-						<MoreHorizontal size={14} className="text-[var(--color-text-muted)]" />
+					<button className="p-1 rounded-lg hover:bg-(--color-bg-tertiary) transition-colors">
+						<MoreHorizontal size={14} className="text-(--color-text-muted)" />
 					</button>
 				</div>
 			</div>
