@@ -19,14 +19,9 @@ export const router = createBrowserRouter([
 		element: <Navigate to="/login" replace />,
 	},
 	{
-		path: '/login',
-		element: <LoginPage />,
-	},
-	{
 		path: '/',
 		element: <DashboardLayout />,
 		children: [
-			{ index: true, element: <Navigate to="/dashboard" replace /> },
 			{ path: 'dashboard', element: <DashboardPage /> },
 			{ path: 'appointments', element: <AppointmentsPage /> },
 			{ path: 'customers', element: <CustomersPage /> },
@@ -40,4 +35,5 @@ export const router = createBrowserRouter([
 			{ path: 'settings', element: <SettingsPage /> },
 		],
 	},
+	{ path: '/login', element: <LoginPage /> },
 ])
