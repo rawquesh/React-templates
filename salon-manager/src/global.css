@@ -1,10 +1,74 @@
 @import "tailwindcss";
 
 @theme {
-	--font-sans: Inter, sans-serif;
+	--font-display: 'Outfit', sans-serif;
+	--font-sans: 'DM Sans', sans-serif;
+	--font-mono: 'Space Grotesk', monospace;
+}
+
+:root {
+	--app-primary: #3b82f6;
+	--app-primary-light: #60a5fa;
+	--app-primary-dark: #1d4ed8;
+	--app-primary-soft: #dbeafe;
+	--app-accent: #8b5cf6;
+	--app-accent-soft: #ede9fe;
+	--app-success: #10b981;
+	--app-success-soft: #d1fae5;
+	--app-warning: #f59e0b;
+	--app-warning-soft: #fef3c7;
+	--app-danger: #ef4444;
+	--app-danger-soft: #fee2e2;
+	--app-info: #06b6d4;
+	--app-info-soft: #cffafe;
+}
+
+* {
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+html {
+	scroll-behavior: smooth;
 }
 
 body {
-	-webkit-font-smoothing: antialiased;
-	-moz-osx-font-smoothing: grayscale;
+	font-family: var(--font-sans);
+	overflow-x: hidden;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+	width: 6px;
+	height: 6px;
+}
+
+::-webkit-scrollbar-track {
+	background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+	background: rgba(128, 128, 128, 0.3);
+	border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+	background: rgba(128, 128, 128, 0.5);
+}
+
+/* Selection */
+::selection {
+	background: rgba(59, 130, 246, 0.2);
+	color: inherit;
+}
+
+/* Focus visible */
+:focus-visible {
+	outline: 2px solid var(--app-primary);
+	outline-offset: 2px;
+}
+
+/* Radix UI overrides */
+[data-radix-popper-content-wrapper] {
+	z-index: 9999 !important;
 }

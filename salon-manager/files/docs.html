@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>[PROJECT_NAME] - Documentation</title>
+    <title>Auralis Care — Documentation</title>
     <style>
       :root {
-        --primary-color: #2563eb;
+        --primary-color: #3b82f6;
         --text-color: #333;
         --bg-color: #f9f9f9;
         --sidebar-width: 280px;
@@ -122,9 +122,7 @@
         border-bottom: 2px solid var(--primary-color);
       }
 
-      h1,
-      h2,
-      h3 {
+      h1, h2, h3 {
         color: #222;
       }
 
@@ -135,8 +133,7 @@
         padding-bottom: 10px;
       }
 
-      p,
-      li {
+      p, li {
         font-size: 1rem;
       }
 
@@ -173,6 +170,29 @@
         font-size: 0.9rem;
       }
 
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        margin: 16px 0;
+      }
+
+      table th, table td {
+        border: 1px solid #ddd;
+        padding: 10px 14px;
+        text-align: left;
+        font-size: 0.9rem;
+      }
+
+      table th {
+        background-color: #eff6ff;
+        font-weight: 600;
+        color: var(--primary-color);
+      }
+
+      table tr:nth-child(even) {
+        background-color: #fafafa;
+      }
+
       @media (max-width: 768px) {
         body {
           flex-direction: column;
@@ -193,11 +213,18 @@
     <nav>
       <div class="nav-content">
         <div style="text-align: center; padding: 20px 0">
-          <h1 style="margin: 0; font-size: 24px">[PROJECT_NAME]</h1>
+          <h1 style="margin: 0; font-size: 24px">Auralis Care</h1>
           <p style="margin: 4px 0 0; font-size: 0.8rem; color: rgba(255,255,255,0.7)">Documentation</p>
         </div>
 
         <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#pages">Pages</a></li>
+          <li><a href="#components">Components</a></li>
+          <li><a href="#data">Mock Data</a></li>
+          <li><a href="#theme">Theme &amp; Branding</a></li>
+          <li><a href="#folder-structure">Folder Structure</a></li>
+          <li><a href="#customization">Customization</a></li>
           <li><a href="#requirements">Requirements</a></li>
           <li><a href="#install">Installation</a></li>
           <li><a href="#run">Run the App</a></li>
@@ -218,15 +245,247 @@
       <header id="about">
         <h1>Documentation</h1>
         <p>
-          <strong>[PROJECT_NAME]</strong> is a production-ready web application built with <strong>React / Vite</strong>.
-          [PROJECT_DESCRIPTION — Add a detailed description of your project here. Include what the app does, who it's for, and what makes it stand out.]
+          <strong>Auralis Care</strong> is a premium, marketplace-ready React + Vite UI template for salon, spa, clinic, dental,
+          wellness, and beauty businesses. Everything is UI-only: no backend, no database, no API calls. All interactions
+          use local React state with rich, realistic mock data.
+        </p>
+        <p>
+          The demo brand is pre-configured as <strong>Auralis Care</strong>, a premium salon, spa, clinic &amp; wellness
+          appointment management platform. The entire template can be rebranded in minutes by editing a single configuration
+          file. Includes <strong>12 fully designed pages</strong>, <strong>14+ reusable components</strong>, <strong>3 theme
+          variants</strong>, and <strong>Framer Motion animations</strong> throughout for a premium SaaS feel.
+        </p>
+        <p>
+          Initial route is <code>/login</code>. The login page features a split-panel branded layout with glassmorphism,
+          decorative floating orbs, and live stats preview. Clicking Sign In routes to the main dashboard. The theme
+          switcher in the top-right header switches between Light, Duo (dark sidebar + light content), and Full Dark themes
+          instantly. The app is flexible enough to be rebranded for either salon/spa or clinic/healthcare use via the domain
+          mode selector in Settings.
         </p>
       </header>
+
+      <section id="pages">
+        <h2>Pages</h2>
+
+        <h3>Login <code>/login</code></h3>
+        <p>Split-panel layout with a dark gradient branded left panel (55% width on desktop) featuring floating decorative orbs, a grid pattern overlay, live stats preview (appointments today, revenue, clients), and a testimonial quote. Right panel contains the sign-in form with email/password fields, remember me checkbox, forgot password link, social sign-in buttons (Google, GitHub), and a 1.2-second simulated loading state. Fully responsive — collapses to centered card on mobile. Glassmorphism panels throughout. Staggered entrance animation on load.</p>
+
+        <h3>Dashboard <code>/dashboard</code></h3>
+        <p>Operations home screen with 8 KPI StatCards: Today's Appointments, Revenue Today, Total Clients, Staff On Duty, Pending Confirmations, Occupancy Rate, Avg Rating, and Cancellations. Includes a 6-month Revenue Trend area chart, Service Mix donut/PieChart, 14-day Daily Bookings bar chart, Upcoming Appointments list with status badges, a 10-event Live Activity Feed with typed icons, Branch Performance horizontal bar chart, and a Reminders &amp; Alerts section. All charts use Recharts with themed colors.</p>
+
+        <h3>Appointments <code>/appointments</code></h3>
+        <p>30 appointments spanning past 3 days through 2 days in the future, across all 6 statuses (Confirmed, Pending, Checked In, Completed, Cancelled, No-show). Search bar and multi-filter bar with status, branch, staff, service, and date range filters. 4 summary cards: Today / Upcoming / Pending / Total. An 8-column data table with customer avatar, service, staff, branch, time range, amount, status badge, and action dropdown. "New Appointment" modal with customer, service, staff, date, and time fields. Appointment detail modal showing customer profile and Cancel / Reschedule / Confirm actions.</p>
+
+        <h3>Customers <code>/customers</code></h3>
+        <p>10 customers with VIP/Regular/New/Follow-up tags and membership tiers (Gold, Silver, Platinum, Bronze). Table shows avatar+name+email, phone, branch, tags with membership badges, total visits, total spend, last visit date, and status. Search by name or email. Tag filter tabs (All / VIP / Regular / New / Follow-up). Customer profile modal with contact info, notes section (amber-tinted for important notes), visit history, and spend summary.</p>
+
+        <h3>Staff <code>/staff</code></h3>
+        <p>10 staff members in a responsive grid (1-4 columns) with role-colored top bar, avatar with initials, role badge, star ratings with review count, today's appointment count and revenue, and specialty tags. Roles include Stylist, Therapist, Dentist, Aesthetic Specialist, Receptionist, Doctor, and more. Search and role filter dropdown. Staff profile modal with extended stats grid (today's revenue, appointments, reviews), contact info, and specialties.</p>
+
+        <h3>Services <code>/services</code></h3>
+        <p>12 services across 8 categories: Hair, Skin, Dental, Medical, Wellness, Spa, and Advanced. Each service card has a color-coded category band at the top, category badge, description, duration (minutes), price, and a popularity progress bar. Category pill filter tabs. Summary cards: Total / Categories / Avg Price / Total Revenue. Service detail modal with stats grid (duration, price, popularity) and assigned staff avatars.</p>
+
+        <h3>Schedule <code>/schedule</code></h3>
+        <p>Weekly calendar grid with 7-day navigation (Previous / Today / Next) and time slots from 08:00 to 19:00. Appointment blocks are color-coded by status with a legend (6 statuses). Today's Timeline panel below the calendar with a vertical timeline of appointment cards showing time, customer, service, staff, and status. Responsive: collapses to a list/timeline view on mobile.</p>
+
+        <h3>Payments <code>/payments</code></h3>
+        <p>12 transactions with invoice numbers, customer names, amounts, payment methods (card/cash with icons), branch, date, status badge (paid/pending/overdue), and action menu. Search and status filter (paid/pending/overdue). Method filter (card/cash). 4 summary cards: Total Revenue / Pending / Overdue / Transactions. Monthly revenue trend bar chart and payment methods pie chart. Transaction detail modal with invoice preview card showing itemized breakdown.</p>
+
+        <h3>Reports <code>/reports</code></h3>
+        <p>5-tab analytics dashboard: Overview / Bookings / Revenue / Staff / Services. KPI cards: Total Bookings, Total Revenue, Active Customers, Cancellation Rate. Bookings Trend area chart. Daily Bookings bar chart. Revenue bar chart with branch comparison. Staff Performance horizontal bar chart. Service Popularity pie chart. Insight cards: Repeat Customer Rate, Cancellation Ratio, No-Show Rate. All charts use Recharts with themed colors.</p>
+
+        <h3>Branches <code>/branches</code></h3>
+        <p>4 locations: Downtown Studio, North Clinic, Premium Care Center, City Wellness Hub. Each branch card shows a color band, manager name, revenue, bookings count, staff count, and utilization progress bar. Branch comparison section with animated horizontal progress bars (normalized to max revenue). "Add Branch" modal and branch detail modal with address, phone, email, and manager info.</p>
+
+        <h3>Announcements <code>/announcements</code></h3>
+        <p>5 announcements with pinned indicator (amber ring), category icons and colors (promotion=pink, news=blue, notice=amber), status badges (Published, Draft, Scheduled), author name, date, and scheduled date. Summary cards: Published / Draft / Scheduled / Pinned counts. Category and status filters. "New Announcement" composer modal with title, content textarea, category select, audience selector (All Customers / VIP Customers / Staff Only / Branch Specific), and Publish / Save Draft buttons. Announcement detail modal.</p>
+
+        <h3>Settings <code>/settings</code></h3>
+        <p>8 configuration tabs in a left sidebar nav: <strong>General</strong> (business name, tagline, contact, domain mode: Salon &amp; Spa / Clinic &amp; Healthcare / Wellness Studio), <strong>Business</strong> (type, Tax ID, address, currency, description), <strong>Notifications</strong> (6 toggle switches for email, SMS, push, digest, staff alerts, payment alerts), <strong>Appearance</strong> (3 theme selector cards with visual preview, accent color palette), <strong>Billing</strong> (Professional plan $49/mo, card details, invoice download), <strong>Team</strong> (role-managed list, invite button), <strong>Security</strong> (password change form), <strong>Integrations</strong> (Google Calendar, Stripe, Slack, Zapier, Google Analytics — connect/connected status).</p>
+      </section>
+
+      <section id="components">
+        <h2>Reusable Components</h2>
+        <p>All components are in <code>src/components/ui/</code>:</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Component</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>Avatar</code></td><td>User avatar with image or initials fallback; 5 sizes, custom background color support</td></tr>
+            <tr><td><code>Badge</code></td><td>Status indicator pills with auto-coloring from <code>getStatusColor()</code> map; handles 35+ status values</td></tr>
+            <tr><td><code>Button</code></td><td>5 variants (primary, secondary, ghost, outline, danger) x 4 sizes; icon slots, loading spinner, whileTap animation</td></tr>
+            <tr><td><code>Card</code></td><td>Surface container with 4 padding levels, optional hover lift, glass blur variant</td></tr>
+            <tr><td><code>StatCard</code></td><td>KPI card with colored top-bar accent, icon, large formatted value, trend badge with +/- percentage</td></tr>
+            <tr><td><code>ChartContainer</code></td><td>Recharts wrapper card with title, subtitle, and action slot; glass card styling</td></tr>
+            <tr><td><code>Input</code></td><td>Label, error state, hint text, leftIcon/rightIcon slots; text, email, number, password, date types</td></tr>
+            <tr><td><code>Select</code></td><td>Radix Select portal dropdown; 4 sizes, check indicator on selected item</td></tr>
+            <tr><td><code>Modal</code></td><td>Radix Dialog in 5 sizes (sm/md/lg/xl/2xl); scale-in animation, backdrop blur, Escape key close</td></tr>
+            <tr><td><code>Dropdown</code></td><td>Radix DropdownMenu with motion animations; Trigger/Content/Item/Separator, danger state support</td></tr>
+            <tr><td><code>Tabs</code></td><td>Radix Tabs with pill-style navigation; animated sliding active indicator via Framer Motion layoutId</td></tr>
+            <tr><td><code>Table</code></td><td>Generic typed table with custom cell renderers; empty state, click-outside deselect</td></tr>
+            <tr><td><code>Skeleton</code></td><td>Pulse animation skeleton; card and table variants</td></tr>
+            <tr><td><code>EmptyState</code></td><td>Centered icon, title, description, and optional action button</td></tr>
+          </tbody>
+        </table>
+
+        <p>Layout components are in <code>src/components/layout/</code>:</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Component</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>DashboardLayout</code></td><td>Main layout shell: sidebar + header + animated scrollable content outlet</td></tr>
+            <tr><td><code>Header</code></td><td>Top bar: page title, search input, theme switcher popup, notifications bell with badge, quick-add button, profile dropdown</td></tr>
+            <tr><td><code>Sidebar</code></td><td>Collapsible navigation (full 260px / icon-only 72px / mobile drawer), dark themed, grouped nav items, logo, admin user info, collapse toggle</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="data">
+        <h2>Mock Data</h2>
+        <p>All mock data lives in <code>src/data/mockData.ts</code> with TypeScript interfaces:</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Entity</th>
+              <th>Records</th>
+              <th>Content</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>branches</code></td><td>4</td><td>San Francisco addresses, managers, staff counts, capacity, color codes</td></tr>
+            <tr><td><code>staff</code></td><td>10</td><td>Specialties, ratings, reviews, daily revenue, appointment counts, online/offline status</td></tr>
+            <tr><td><code>services</code></td><td>12</td><td>8 categories (Hair, Skin, Dental, Medical, Wellness, Spa, Advanced), duration, price, popularity score, color, assigned staff IDs</td></tr>
+            <tr><td><code>customers</code></td><td>10</td><td>VIP/Regular/New/Follow-up tags, membership tier (Gold/Silver/Platinum/Bronze), total spend, visit count, last visit, notes</td></tr>
+            <tr><td><code>appointments</code></td><td>30</td><td>Past 3 days through 2 days future, all 6 statuses, customer/staff/service/branch associations</td></tr>
+            <tr><td><code>payments</code></td><td>12</td><td>Card/cash methods, paid/pending/overdue statuses, invoice numbers, amounts, dates</td></tr>
+            <tr><td><code>announcements</code></td><td>5</td><td>Promotion/news/notice categories, published/draft/scheduled status, pinned flags, audience targeting</td></tr>
+            <tr><td><code>activity</code></td><td>10</td><td>Typed events with icons (appointment, payment, customer, staff, system), messages, timestamps</td></tr>
+            <tr><td><code>reportData</code></td><td>aggregated</td><td>6-month bookings/revenue trend, service mix pie data, staff performance, branch performance, 14-day daily bookings</td></tr>
+            <tr><td><code>kpiSummary</code></td><td>7 values</td><td>Dashboard KPIs: today's appointments, revenue, clients, staff on duty, pending, occupancy, avg rating</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="theme">
+        <h2>Theme &amp; Branding</h2>
+        <p>All theme and branding values are centralized in <code>src/config/appConfig.tsx</code>. Edit this file to rebrand the entire template:</p>
+        <pre>export const appConfig = {
+  name: 'Auralis',
+  fullName: 'Auralis Care',
+  tagline: 'Elegant management for modern care & beauty businesses',
+  description: 'A premium salon, spa, clinic & wellness appointment management platform',
+  logo: {
+    text: 'A',
+    icon: 'sparkle',
+  },
+  domainModes: [
+    { label: 'Salon & Spa', value: 'salon' },
+    { label: 'Clinic & Healthcare', value: 'clinic' },
+    { label: 'Wellness Studio', value: 'wellness' },
+  ],
+  defaultDomainMode: 'salon',
+  supports: {
+    email: 'hello@auralis.care',
+    url: 'https://auralis.care',
+  },
+  company: {
+    name: 'Auralis Technologies',
+    year: 2026,
+  },
+};</pre>
+
+        <h3>Theme Tokens</h3>
+        <p>The <code>src/theme/themeTokens.ts</code> file defines three theme variants, each with a complete map of Tailwind class strings for sidebar, content area, and header surfaces. The <code>ThemeProvider</code> in <code>src/theme/themeContext.tsx</code> exposes <code>{ theme, setTheme, tokens }</code> and persists the choice to localStorage.</p>
+
+        <h3>CSS Variables (global.css)</h3>
+        <p>The <code>src/global.css</code> file defines CSS custom properties for colors, shadows, typography (via Google Fonts: DM Sans, Outfit, Space Grotesk), and Recharts overrides. No other files need editing to rebrand the visual appearance.</p>
+      </section>
+
+      <section id="folder-structure">
+        <h2>Folder Structure</h2>
+        <pre>src/
+  config/
+    appConfig.tsx     — App name, logo, tagline, nav items, domain modes,
+                        support info, company name
+  data/
+    mockData.ts       — All mock entities: branches, staff, services, customers,
+                        appointments, payments, announcements, activity, reports
+  hooks/
+    useMobile.ts      — useMobile, useTablet, useSidebar responsive hooks
+  lib/
+    utils.ts          — cn(), formatCurrency(), getStatusColor(), formatDate helpers
+  components/
+    layout/
+      DashboardLayout.tsx — Shell: sidebar + header + animated content outlet
+      Header.tsx          — Search, theme switcher, notifications, profile menu
+      Sidebar.tsx         — Collapsible sidebar (full/icon-only/mobile drawer)
+    ui/                  — 14 reusable components (Avatar, Badge, Button,
+                        Card, StatCard, ChartContainer, Input, Select, Modal,
+                        Dropdown, Tabs, Table, Skeleton, EmptyState)
+  pages/
+    Login.tsx         — Split-screen branded login with glassmorphism
+    Dashboard.tsx      — KPIs, charts, upcoming appointments, activity feed
+    Appointments.tsx   — Table with filters, create/detail modals
+    Customers.tsx      — Customer table with tags and profile modal
+    Staff.tsx          — Staff card grid with role colors
+    Services.tsx       — Service catalog with category filters
+    Schedule.tsx       — Weekly calendar grid + daily timeline
+    Payments.tsx       — Transaction table and revenue charts
+    Reports.tsx        — 5-tab analytics dashboard
+    Branches.tsx       — Branch cards with comparison bars
+    Announcements.tsx  — Announcement list with composer modal
+    Settings.tsx       — 8-tab settings: General, Business, Notifications,
+                        Appearance, Billing, Team, Security, Integrations
+  theme/
+    themeContext.tsx   — ThemeProvider + useTheme hook; localStorage persistence
+    themeTokens.ts     — 3 theme variants with full CSS token maps
+  App.tsx             — Empty shell (routing lives in main.tsx)
+  main.tsx            — RouterProvider entry point
+  global.css          — Tailwind import + CSS variables + Google Fonts</pre>
+      </section>
+
+      <section id="customization">
+        <h2>Customization</h2>
+
+        <h3>Adding a New Page</h3>
+        <p>Create the page component in <code>src/pages/</code>, then add the route in <code>src/main.tsx</code>. If the page should appear in the sidebar, add it to the <code>navItems</code> array in <code>src/config/appConfig.tsx</code>.</p>
+        <pre>// src/main.tsx (within the route definitions)
+import NewPage from './pages/NewPage';
+
+&lt;Route path="/new-page" element={&lt;NewPage />} /&gt;</pre>
+
+        <h3>Adding Recharts Charts</h3>
+        <p>All charts use Recharts. Import chart components directly into any page. Wrap in a <code>ChartContainer</code> for consistent styling:</p>
+        <pre>import { ChartContainer } from '../components/ui/ChartContainer';
+import { AreaChart, BarChart, PieChart } from 'recharts';
+
+&lt;ChartContainer title="Revenue Trend"&gt;
+  &lt;AreaChart data={data} ... /&gt;
+&lt;/ChartContainer&gt;</pre>
+
+        <h3>Changing Colors</h3>
+        <p>Update the CSS variables in <code>src/global.css</code> (primary, accent, success, warning, danger, info). For sidebar and card backgrounds, edit the corresponding classes in <code>src/theme/themeTokens.ts</code>.</p>
+
+        <h3>Theme Switcher</h3>
+        <p>The <code>ThemeProvider</code> in <code>src/theme/themeContext.tsx</code> exposes <code>{ theme, setTheme }</code>. The header theme switcher in <code>Header.tsx</code> uses this context directly. Call <code>setTheme('light-sidebar' | 'dark-sidebar' | 'dark')</code> from any component to switch themes programmatically.</p>
+
+        <h3>Domain Mode (Salon vs. Clinic vs. Wellness)</h3>
+        <p>The domain mode is stored in localStorage and controls terminology throughout the app (e.g., "client" vs "patient"). Change it via the Settings &rarr; General tab, or update <code>defaultDomainMode</code> in <code>src/config/appConfig.tsx</code>.</p>
+      </section>
 
       <section id="requirements">
         <h2>Requirements</h2>
         <ul>
           <li><a href="https://nodejs.org/" target="_blank">Node.js</a> (v18 or higher)</li>
+          <li>pnpm (recommended) or npm</li>
         </ul>
       </section>
 
@@ -245,12 +504,12 @@
         <p>or</p>
         <pre>npm run dev</pre>
         <div class="note">
-          Open the URL shown in the terminal (e.g., <code>http://localhost:5173</code>) in your browser to view the app.
+          Open the URL shown in the terminal (e.g., <code>http://localhost:5173</code>) in your browser. The app opens on <code>/login</code> by default. Click Sign In (demo credentials are pre-filled) to enter the dashboard.
         </div>
       </section>
 
       <footer>
-        <p>&copy; 2026 [PROJECT_NAME]. All rights reserved.</p>
+        <p>&copy; 2026 Auralis Care. All rights reserved.</p>
       </footer>
     </main>
   </body>

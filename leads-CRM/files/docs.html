@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>[PROJECT_NAME] - Documentation</title>
+    <title>Leads CRM — Documentation</title>
     <style>
       :root {
-        --primary-color: #2563eb;
+        --primary-color: #3b82f6;
         --text-color: #333;
         --bg-color: #f9f9f9;
         --sidebar-width: 280px;
@@ -122,9 +122,7 @@
         border-bottom: 2px solid var(--primary-color);
       }
 
-      h1,
-      h2,
-      h3 {
+      h1, h2, h3 {
         color: #222;
       }
 
@@ -135,8 +133,7 @@
         padding-bottom: 10px;
       }
 
-      p,
-      li {
+      p, li {
         font-size: 1rem;
       }
 
@@ -173,6 +170,29 @@
         font-size: 0.9rem;
       }
 
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        margin: 16px 0;
+      }
+
+      table th, table td {
+        border: 1px solid #ddd;
+        padding: 10px 14px;
+        text-align: left;
+        font-size: 0.9rem;
+      }
+
+      table th {
+        background-color: #eff6ff;
+        font-weight: 600;
+        color: var(--primary-color);
+      }
+
+      table tr:nth-child(even) {
+        background-color: #fafafa;
+      }
+
       @media (max-width: 768px) {
         body {
           flex-direction: column;
@@ -193,11 +213,18 @@
     <nav>
       <div class="nav-content">
         <div style="text-align: center; padding: 20px 0">
-          <h1 style="margin: 0; font-size: 24px">[PROJECT_NAME]</h1>
+          <h1 style="margin: 0; font-size: 24px">Leads CRM</h1>
           <p style="margin: 4px 0 0; font-size: 0.8rem; color: rgba(255,255,255,0.7)">Documentation</p>
         </div>
 
         <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#pages">Pages</a></li>
+          <li><a href="#components">Components</a></li>
+          <li><a href="#data">Mock Data</a></li>
+          <li><a href="#theme">Theme & Branding</a></li>
+          <li><a href="#folder-structure">Folder Structure</a></li>
+          <li><a href="#customization">Customization</a></li>
           <li><a href="#requirements">Requirements</a></li>
           <li><a href="#install">Installation</a></li>
           <li><a href="#run">Run the App</a></li>
@@ -205,7 +232,7 @@
       </div>
 
       <div class="sidebar-footer">
-        <span class="agency-name">Blue Touch</span>
+        <span class="agency-name">Horizon Digital Agency</span>
         <p class="agency-desc">
           A software development agency building custom mobile and web applications. Trusted by 70+ clients with a 99%
           success rate, we build scalable apps using Flutter, React, and NodeJS. Full source code ownership included.
@@ -218,15 +245,270 @@
       <header id="about">
         <h1>Documentation</h1>
         <p>
-          <strong>[PROJECT_NAME]</strong> is a production-ready web application built with <strong>React / Vite</strong>.
-          [PROJECT_DESCRIPTION — Add a detailed description of your project here. Include what the app does, who it's for, and what makes it stand out.]
+          <strong>Leads CRM for Agencies</strong> is a premium, marketplace-ready React + Vite CRM dashboard UI template
+          built for agencies, service businesses, and client-focused teams. Everything is UI-only: no backend, no database,
+          no API calls. All interactions use local React state with rich, realistic mock data.
+        </p>
+        <p>
+          The demo agency is pre-configured as <strong>Horizon Digital Agency</strong>. The entire template can be rebranded
+          in minutes by editing two centralized configuration files. Includes <strong>13 fully designed pages</strong>,
+          <strong>19 reusable components</strong>, <strong>3 theme variants</strong>, and <strong>Framer Motion animations</strong>
+          throughout for a premium SaaS feel.
+        </p>
+        <p>
+          Initial route is <code>/login</code>. Clicking Sign In routes to the main dashboard. The theme switcher is in
+          the top-right header area and switches between Light, Professional (dark sidebar + light content), and Full Dark themes instantly.
         </p>
       </header>
+
+      <section id="pages">
+        <h2>Pages</h2>
+
+        <h3>Login <code>/login</code></h3>
+        <p>Split-panel layout with a decorative branded left side and a form on the right. Pre-filled demo credentials (alex@horizondigital.co / demo1234). Live stats preview showing 127 leads, $428K pipeline, and 28.5% conversion. Glassmorphism panel with decorative circles and grid pattern. Subtle entrance animation.</p>
+
+        <h3>Dashboard <code>/dashboard</code></h3>
+        <p>Operations home screen with 6 KPI stat cards (Total Leads, Qualified Leads, Won Deals, Conversion Rate, Pipeline Value, Avg Response Time), revenue and pipeline trend area chart with 1m/3m/6m toggle, pipeline-by-stage donut chart, lead source performance bar chart, top 5 active deals list, upcoming meetings, today's tasks, recent activity feed, and a recent leads table with inline actions.</p>
+
+        <h3>Leads <code>/leads</code></h3>
+        <p>12+ leads in a searchable, filterable table with 9 columns (name, company, source, status, priority, assigned to, budget, last activity, next follow-up). Multi-filter bar with status, source, assignee, and priority dropdowns. Bulk selection checkboxes. "Add Lead" modal with 11 form fields including contact info, company, source, priority, budget, and tags. Pagination at 10 rows per page.</p>
+
+        <h3>Lead Details <code>/leads/:id</code></h3>
+        <p>Rich detail page with a hero section showing avatar, status badge, contact info, tags, and action buttons (Edit, Convert to Deal). 4-tab navigation: Overview (lead score bar, stats grid, notes, activity timeline), Activities (filtered by type with typed icons), Tasks (priority color bars and status badges), Meetings (date blocks with agenda and attendees). Right sidebar with lead health score circle, assigned-to card, and quick actions (Send Email, Call, Schedule, Add Task, Add Note). Edit info slides in from a right-side drawer.</p>
+
+        <h3>Pipeline <code>/pipeline</code></h3>
+        <p>7-column Kanban board (New, Contacted, Qualified, Proposal Sent, Negotiation, Won, Lost) — the flagship selling screen. Per-column deal count badges and total value summaries in headers. Deal cards show company name, deal title, formatted amount, tags, owner avatar, expected close date, and next step. Stats bar above the board with Pipeline Value, Active Deals, Won, and Lost counts, plus an owner filter dropdown. "Add Deal" modal. AnimatePresence transitions on card enter/exit.</p>
+
+        <h3>Contacts <code>/contacts</code></h3>
+        <p>10 contacts in a list or grid view with alternating row backgrounds. Search by name or email. Status filter. Clicking a contact opens a profile preview panel on the right showing role, company, email/phone, tags, notes, and Email/Call action buttons. "Add Contact" modal with full form fields. Empty state when no contact is selected.</p>
+
+        <h3>Companies <code>/companies</code></h3>
+        <p>8 companies in a 3-column card grid. Each card displays a 2-letter logo with a color accent, industry badge, health dot (healthy/at-risk/inactive), estimated value, open deals count, owner avatar, employee count, and last interaction date. Search filter. Pagination at 6 per page. "Add Company" modal.</p>
+
+        <h3>Activities <code>/activities</code></h3>
+        <p>15 activity records grouped by date with horizontal dividers and date badges. 9 activity types: Email (blue), Call (green), Meeting (purple), Note (amber), Deal Won (red), Deal Lost (red), Status Change (indigo), Task (cyan), Follow-up (pink). Each activity card shows a type icon, label badge, relative timestamp, team member name, and description. Filters by type and team member via dropdowns.</p>
+
+        <h3>Tasks &amp; Follow-ups <code>/tasks</code></h3>
+        <p>14 tasks in 3 tabs: Pending, Completed, All Tasks (with per-tab counts). Tasks grouped into Overdue (red section header), Today (blue), and Upcoming sections. Each task row has a left-side priority color bar (urgent=red, high=orange, medium=amber, low=green), title, description, status badge, due date, and assigned avatar. Completed tasks show strikethrough text. Priority filter dropdown. "Create Task" modal with 7 fields.</p>
+
+        <h3>Meetings <code>/meetings</code></h3>
+        <p>9 meetings in a 3-column card grid with Upcoming and Past tabs. Each meeting card has a styled date block (month + day), title, type icon (Video/Phone/In-person) with label, time and duration, description, expandable agenda panel, attendee pills, and owner avatar. Upcoming meetings show a "Join" button; past meetings show a "Completed" badge. "Schedule Meeting" modal with 9 fields.</p>
+
+        <h3>Reports <code>/reports</code></h3>
+        <p>Analytics dashboard with 1m/3m/6m/12m date range selector and an Export Report button. KPI row: Total Leads, Pipeline Value, Won Revenue, Conversion Rate. Revenue trend area chart. Win/Loss ratio donut chart (Won/Lost/Open). Lead source performance horizontal bar chart comparing leads, conversions, and value by channel. Team performance table with leads, deals, revenue, conversion rate, and an activity score progress bar.</p>
+
+        <h3>Team <code>/team</code></h3>
+        <p>5 team member cards in a 2-column grid. Each card shows avatar with online/away/offline animated status dot, role, and a 4-stat grid (Leads Assigned, Closed Deals, Meetings Scheduled, Activity Score). Clicking a member opens a detail panel with extended bio, Email/Call buttons, and performance metrics. "Invite Member" button in the page header.</p>
+
+        <h3>Settings <code>/settings</code></h3>
+        <p>7 configuration sections in a left sidebar nav: Agency Profile (name, website, email, phone, address), Branding &amp; Theme (3 theme selector cards with visual preview, primary color picker, logo text input), Notification Preferences (6 toggle switches), Pipeline Settings (read-only 7-stage list), Team &amp; Permissions (Admin/Manager/Sales Rep role cards), Integrations (Slack and Google Calendar shown as connected; HubSpot, Zapier, Stripe shown as available), and Security (password change form with 2FA enable button).</p>
+      </section>
+
+      <section id="components">
+        <h2>Reusable Components</h2>
+        <p>All components are in <code>src/components/ui/</code>:</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Component</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>Avatar</code></td><td>User avatar with image or initials fallback; AvatarGroup with overflow count</td></tr>
+            <tr><td><code>Badge</code></td><td>Status indicator pills with 9 variant styles (default, primary, success, warning, danger, info, purple, orange, muted)</td></tr>
+            <tr><td><code>Button</code></td><td>5 variants (primary, secondary, ghost, outline, danger) × 4 sizes; icon left/right slots, loading spinner, disabled state</td></tr>
+            <tr><td><code>Card</code></td><td>Surface container with padding variants, shadow/border options, hoverable state</td></tr>
+            <tr><td><code>GlassCard</code></td><td>Backdrop blur surface with translucent border for premium panels</td></tr>
+            <tr><td><code>StatCard</code></td><td>KPI card with label, large formatted value, trend arrow, change percentage, and colored icon background</td></tr>
+            <tr><td><code>Modal</code></td><td>Dialog overlay in 4 sizes (sm/md/lg/xl) with header/body/footer slots, Escape key close, scale-in animation</td></tr>
+            <tr><td><code>Drawer</code></td><td>Slide-in right panel with backdrop, configurable width, Escape close, body scroll lock</td></tr>
+            <tr><td><code>Input</code></td><td>Label, error, hint, leftIcon/rightIcon slots; text, email, number, password, color, date types</td></tr>
+            <tr><td><code>Textarea</code></td><td>Multi-line input with label, error, and resize-none option</td></tr>
+            <tr><td><code>Select</code></td><td>Custom dropdown with SVG arrow, label, and full styling control</td></tr>
+            <tr><td><code>Table</code></td><td>Checkbox select, onRowClick, custom cell renderers, and empty state</td></tr>
+            <tr><td><code>Pagination</code></td><td>Ellipsis logic, prev/next arrows, active page highlight</td></tr>
+            <tr><td><code>Tabs</code></td><td>Pill-style segmented control with animated sliding indicator (Framer Motion layoutId)</td></tr>
+            <tr><td><code>TabPanel</code></td><td>Fade-in animation wrapper for tab content</td></tr>
+            <tr><td><code>Dropdown</code></td><td>Left/center/right aligned, click-outside close, MenuItem with icon/description/danger/divider support</td></tr>
+            <tr><td><code>Timeline</code></td><td>Vertical timeline with colored type icons, user avatars, and relative time formatting</td></tr>
+            <tr><td><code>EmptyState</code></td><td>Friendly placeholder with icon, title, description, and optional action button</td></tr>
+            <tr><td><code>StatusDot</code></td><td>Online/away/offline indicator with animated pulse for online status</td></tr>
+          </tbody>
+        </table>
+
+        <p>Layout components are in <code>src/components/layout/</code>:</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Component</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>AppShell</code></td><td>Main layout wrapper: sidebar + header + scrollable main area</td></tr>
+            <tr><td><code>Sidebar</code></td><td>Collapsible navigation (full-width / icon-only / mobile drawer), 4 nav sections, active state highlighting</td></tr>
+            <tr><td><code>Header</code></td><td>Top bar: global search overlay, theme switcher, notifications dropdown, user profile dropdown, breadcrumbs</td></tr>
+            <tr><td><code>PageHeader</code></td><td>Reusable page header with breadcrumbs, title, subtitle, actions slot, and tabs slot</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="data">
+        <h2>Mock Data</h2>
+        <p>All mock data lives in <code>src/data/mockData.ts</code> with TypeScript interfaces:</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Entity</th>
+              <th>Records</th>
+              <th>Content</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>leads</code></td><td>12</td><td>Full contact info, company, source, status (7 values), priority, budget, estimated value, score (0-100), last activity, next follow-up, tags, notes</td></tr>
+            <tr><td><code>deals</code></td><td>10</td><td>Across all 7 pipeline stages, with amount, probability, expected close date, next step, owner, notes</td></tr>
+            <tr><td><code>contacts</code></td><td>10</td><td>Name, email, phone, role, company, assigned to, tags, last contact, lead status, source, notes</td></tr>
+            <tr><td><code>companies</code></td><td>8</td><td>Industry, size, owner, linked contacts, open deals, estimated value, last interaction, health status, address, LinkedIn, tags, notes</td></tr>
+            <tr><td><code>tasks</code></td><td>14</td><td>Priority (urgent/high/medium/low), due dates, overdue grouping, assigned to, type, related lead/contact, completed timestamp</td></tr>
+            <tr><td><code>meetings</code></td><td>9</td><td>Video/phone/in-person types, date/time/duration, lead and contact associations, agenda, attendees, join URL</td></tr>
+            <tr><td><code>activities</code></td><td>15</td><td>9 types (email, call, meeting, note, deal_won, deal_lost, status_change, task, follow_up), typed icons, timestamps, user references</td></tr>
+            <tr><td><code>teamMembers</code></td><td>5</td><td>Name, email, role, initials, online/away/offline status, avatar, leads assigned, closed deals, meetings scheduled, activity score, bio</td></tr>
+            <tr><td><code>notifications</code></td><td>5</td><td>Type, title, description, relative time, read/unread</td></tr>
+            <tr><td><code>kpiCards</code></td><td>6</td><td>Dashboard stat cards with label, value, change percentage, trend direction, icon, and color</td></tr>
+            <tr><td><code>reportData</code></td><td>aggregated</td><td>Overview KPIs, 6-month trends, 7 lead sources with conversions and values, win/loss ratio, team performance array</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="theme">
+        <h2>Theme &amp; Branding</h2>
+        <p>All theme and branding values are centralized in two files: <code>src/config/branding.ts</code> and <code>src/config/theme.ts</code>.</p>
+
+        <h3>branding.ts</h3>
+        <p>Edit this file to rebrand the entire template:</p>
+        <pre>export const branding = {
+  app: {
+    name: 'Your CRM Name',
+    tagline: 'Your tagline',
+    version: '1.0.0',
+    logoText: 'CRM',
+    logoIcon: null,
+  },
+  agency: {
+    name: 'Your Agency',
+    email: 'agency@example.com',
+    phone: '+1 555 000 0000',
+    website: 'https://example.com',
+    address: '123 Main St, City, State',
+  },
+  user: {
+    name: 'Jane Smith',
+    email: 'jane@example.com',
+    role: 'Sales Manager',
+    initials: 'JS',
+  },
+  defaultTheme: 'theme1', // 'theme1' | 'theme2' | 'theme3'
+  primaryColor: '#3b82f6',
+  supportUrl: '#',
+  docsUrl: '#',
+};</pre>
+
+        <h3>theme.ts</h3>
+        <p>Contains theme token definitions, CSS variable names, nav items, and data arrays (lead statuses, deal stages, lead sources, task priorities, industries):</p>
+        <pre>export const themes = {
+  theme1: 'Light',
+  theme2: 'Professional', // dark sidebar + light content
+  theme3: 'Dark',         // full dark
+};
+
+export const sidebarNavItems = [
+  { section: 'Main', items: [...] },
+  { section: 'Activity', items: [...] },
+  { section: 'Insights', items: [...] },
+  { section: 'System', items: [...] },
+];</pre>
+
+        <h3>CSS Variables (global.css)</h3>
+        <p>The <code>src/global.css</code> file defines all CSS custom properties that respond to the active theme class (<code>theme-theme1</code>, <code>theme-theme2</code>, <code>theme-theme3</code>) applied to the <code>&lt;html&gt;</code> element. Variables include: background, surface, text colors, sidebar colors, primary/success/warning/danger/info palette, shadows (5 levels), border radius tokens, and Recharts overrides. No other files need editing to rebrand.</p>
+      </section>
+
+      <section id="folder-structure">
+        <h2>Folder Structure</h2>
+        <pre>src/
+  config/
+    branding.ts      — App name, logo, agency info, user profile, primary color
+    theme.ts         — Theme IDs, nav items, CSS var names, status/source arrays
+  context/
+    ThemeContext.tsx    — Light / Professional / Dark theme provider
+    SidebarContext.tsx  — Collapse and mobile drawer state
+  data/
+    mockData.ts      — All entities: leads, deals, contacts, companies, tasks,
+                       meetings, activities, team, notifications, KPIs, reports
+  hooks/
+    usePageAnimation.ts — useSearch, useSelect, usePagination, useFilters
+  utils/
+    formatters.ts    — formatCurrency, formatDate, formatRelativeDate,
+                       getInitials, isOverdue, getDaysUntil
+  components/
+    layout/
+      AppShell.tsx      — Sidebar + Header + scrollable main
+      Sidebar.tsx       — Collapsible sidebar with nav, mobile drawer
+      Header.tsx        — Search, theme switcher, notifications, user menu
+      PageHeader.tsx    — Breadcrumbs, title, subtitle, actions, tabs
+    ui/                 — 19 reusable components (Avatar, Badge, Button,
+                       Card, GlassCard, StatCard, Modal, Drawer, Input,
+                       Textarea, Select, Table, Pagination, Tabs, TabPanel,
+                       Dropdown, Timeline, EmptyState, StatusDot)
+  pages/
+    Login.tsx         — Split-panel branded login with stats preview
+    Dashboard.tsx     — KPIs, charts, deals, meetings, tasks, activity
+    Leads.tsx         — Searchable table, filters, add lead modal
+    LeadDetails.tsx   — 4-tab detail view, edit drawer, quick actions
+    Pipeline.tsx      — 7-column Kanban board with stats bar
+    Contacts.tsx      — List/grid view with profile preview panel
+    Companies.tsx     — Card grid with health indicators
+    Activities.tsx    — Date-grouped timeline with typed icons
+    Tasks.tsx         — Pending/Completed/All tabs, overdue grouping
+    Meetings.tsx      — Upcoming/Past cards with agenda panel
+    Reports.tsx       — Analytics charts and team performance table
+    Team.tsx          — Member cards with detail panel
+    Settings.tsx      — 7-section settings with sidebar nav
+  routes/
+    index.tsx         — React Router with lazy-loaded pages + PageLoader
+  App.tsx             — Root component, providers
+  main.tsx            — Entry point
+  global.css          — Tailwind + CSS variables + theme classes</pre>
+      </section>
+
+      <section id="customization">
+        <h2>Customization</h2>
+
+        <h3>Adding a New Page</h3>
+        <p>Create the page component in <code>src/pages/</code>, then add the route in <code>src/routes/index.tsx</code>. If the page should appear in the sidebar, add it to the <code>sidebarNavItems</code> array in <code>src/config/theme.ts</code>.</p>
+        <pre>// src/routes/index.tsx
+import NewPage from '../pages/NewPage';
+
+&lt;Route path="/new-page" element={&lt;NewPage />} /&gt;</pre>
+
+        <h3>Adding Recharts Charts</h3>
+        <p>All charts use Recharts and are themed via CSS variables. Import chart components directly into any page and wrap in a container that applies the correct CSS class for the active theme:</p>
+        <pre>&lt;div className="dark-recharts"&gt;
+  &lt;AreaChart data={data} ... /&gt;
+&lt;/div&gt;</pre>
+
+        <h3>Changing Colors</h3>
+        <p>Update the <code>primaryColor</code> value in <code>src/config/branding.ts</code>. For deeper palette changes (success, warning, danger, info), edit the corresponding CSS variables in <code>src/global.css</code>.</p>
+
+        <h3>Theme Switcher</h3>
+        <p>The <code>ThemeContext</code> in <code>src/context/ThemeContext.tsx</code> exposes <code>currentTheme</code> and <code>setTheme</code>. Call <code>setTheme('theme1' | 'theme2' | 'theme3')</code> from any component to switch. The header theme switcher in <code>Header.tsx</code> uses this context directly.</p>
+      </section>
 
       <section id="requirements">
         <h2>Requirements</h2>
         <ul>
           <li><a href="https://nodejs.org/" target="_blank">Node.js</a> (v18 or higher)</li>
+          <li>pnpm (recommended) or npm</li>
         </ul>
       </section>
 
@@ -245,12 +527,12 @@
         <p>or</p>
         <pre>npm run dev</pre>
         <div class="note">
-          Open the URL shown in the terminal (e.g., <code>http://localhost:5173</code>) in your browser to view the app.
+          Open the URL shown in the terminal (e.g., <code>http://localhost:5173</code>) in your browser. The app opens on <code>/login</code> by default. Use the demo credentials pre-filled on the login page, or click Sign In directly.
         </div>
       </section>
 
       <footer>
-        <p>&copy; 2026 [PROJECT_NAME]. All rights reserved.</p>
+        <p>&copy; 2026 Leads CRM for Agencies. All rights reserved.</p>
       </footer>
     </main>
   </body>
