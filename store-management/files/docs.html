@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StoreFlow — Documentation</title>
+    <style>
+      :root {
+        --primary-color: #2563eb;
+        --text-color: #333;
+        --bg-color: #f9f9f9;
+        --sidebar-width: 280px;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        background-color: var(--bg-color);
+        color: var(--text-color);
+        line-height: 1.6;
+      }
+
+      nav {
+        width: var(--sidebar-width);
+        background: var(--primary-color);
+        height: 100vh;
+        position: fixed;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        box-sizing: border-box;
+      }
+
+      .nav-content {
+        padding: 20px;
+        flex: 1;
+        overflow-y: auto;
+      }
+
+      nav h1 {
+        color: #fff;
+        margin-top: 0;
+        font-size: 1.5rem;
+        text-align: center;
+      }
+
+      nav ul {
+        list-style: none;
+        padding: 0;
+      }
+
+      nav ul li {
+        margin-bottom: 10px;
+      }
+
+      nav ul li a {
+        text-decoration: none;
+        color: #fff;
+        display: block;
+        padding: 8px 12px;
+        border-radius: 6px;
+        transition: all 0.3s ease;
+      }
+
+      nav ul li a:hover,
+      nav ul li a.active {
+        background-color: rgba(255, 255, 255, 0.2);
+        font-weight: bold;
+      }
+
+      .sidebar-footer {
+        padding: 16px;
+        font-size: 0.75rem;
+        color: rgba(255, 255, 255, 0.8);
+        border-top: 1px solid rgba(255, 255, 255, 0.2);
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .sidebar-footer .agency-name {
+        font-weight: 700;
+        color: #fff;
+        font-size: 0.85rem;
+        margin-bottom: 6px;
+      }
+
+      .sidebar-footer .agency-desc {
+        color: rgba(255, 255, 255, 0.75);
+        line-height: 1.5;
+        margin: 0 0 8px;
+        font-size: 0.7rem;
+      }
+
+      .sidebar-footer .agency-link {
+        color: #fff;
+        text-decoration: none;
+        font-size: 0.75rem;
+      }
+
+      .sidebar-footer a {
+        color: #fff;
+        text-decoration: none;
+      }
+
+      .sidebar-footer a:hover {
+        text-decoration: underline;
+      }
+
+      main {
+        margin-left: var(--sidebar-width);
+        padding: 40px;
+        flex: 1;
+        max-width: 1000px;
+      }
+
+      header {
+        margin-bottom: 40px;
+        padding-bottom: 20px;
+        border-bottom: 2px solid var(--primary-color);
+      }
+
+      h1, h2, h3 {
+        color: #222;
+      }
+
+      h2 {
+        margin-top: 40px;
+        color: var(--primary-color);
+        border-bottom: 1px solid #eee;
+        padding-bottom: 10px;
+      }
+
+      p, li {
+        font-size: 1rem;
+      }
+
+      code {
+        background: #eee;
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-family: Consolas, monospace;
+        color: #d63384;
+      }
+
+      pre {
+        background: #2d2d2d;
+        color: #f8f8f2;
+        padding: 15px;
+        border-radius: 8px;
+        overflow-x: auto;
+        font-family: Consolas, monospace;
+      }
+
+      .note {
+        background-color: #e7f3fe;
+        border-left: 6px solid var(--primary-color);
+        padding: 15px;
+        margin: 20px 0;
+      }
+
+      footer {
+        margin-top: 60px;
+        padding-top: 20px;
+        border-top: 1px solid #ddd;
+        text-align: center;
+        color: #777;
+        font-size: 0.9rem;
+      }
+
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        margin: 16px 0;
+      }
+
+      table th, table td {
+        border: 1px solid #ddd;
+        padding: 10px 14px;
+        text-align: left;
+        font-size: 0.9rem;
+      }
+
+      table th {
+        background-color: #eff6ff;
+        font-weight: 600;
+        color: var(--primary-color);
+      }
+
+      table tr:nth-child(even) {
+        background-color: #fafafa;
+      }
+
+      @media (max-width: 768px) {
+        body {
+          flex-direction: column;
+        }
+        nav {
+          width: 100%;
+          height: auto;
+          position: relative;
+        }
+        main {
+          margin-left: 0;
+          padding: 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <div class="nav-content">
+        <div style="text-align: center; padding: 20px 0">
+          <h1 style="margin: 0; font-size: 24px">StoreFlow</h1>
+          <p style="margin: 4px 0 0; font-size: 0.8rem; color: rgba(255,255,255,0.7)">Documentation</p>
+        </div>
+
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#pages">Pages</a></li>
+          <li><a href="#components">Components</a></li>
+          <li><a href="#data">Mock Data</a></li>
+          <li><a href="#theme">Theme & Branding</a></li>
+          <li><a href="#folder-structure">Folder Structure</a></li>
+          <li><a href="#customization">Customization</a></li>
+          <li><a href="#requirements">Requirements</a></li>
+          <li><a href="#install">Installation</a></li>
+          <li><a href="#run">Run the App</a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-footer">
+        <span class="agency-name">BlueTouch</span>
+        <p class="agency-desc">
+          A software development agency building custom mobile and web applications. Trusted by 70+ clients with a 99%
+          success rate, we build scalable apps using Flutter, React, and NodeJS. Full source code ownership included.
+        </p>
+        <a href="https://bluetouch.dev/" target="_blank" class="agency-link">Visit bluetouch.dev &rarr;</a>
+      </div>
+    </nav>
+
+    <main>
+      <header id="about">
+        <h1>Documentation</h1>
+        <p>
+          <strong>StoreFlow — Orders & Inventory Panel</strong> is a premium, marketplace-ready React + Vite admin panel UI template
+          built for small to medium e-commerce businesses. Everything is UI-only: no backend, no database, no API calls.
+          All interactions use local React state with rich, realistic mock data.
+        </p>
+        <p>
+          The demo store is pre-configured as <strong>StoreFlow</strong> (Premium lifestyle essentials).
+          The entire template can be rebranded by editing a single centralized config file.
+          Includes <strong>11 fully designed pages</strong>, <strong>29 reusable components</strong>,
+          <strong>3 theme modes</strong>, and <strong>5 chart components</strong>.
+        </p>
+        <p>
+          Initial route is <code>/</code> (login/signup). After signing in, routes to <code>/dashboard</code>.
+          The theme switcher is in the top-right header area and switches between sidebar-dark, sidebar-light,
+          and full dark modes instantly.
+        </p>
+      </header>
+
+      <section id="pages">
+        <h2>Pages</h2>
+
+        <h3>Login / Signup <code>/</code></h3>
+        <p>Split-panel layout with a branded decorative left side and a form on the right. Tab toggle between Login and Signup. Password visibility toggle and strength indicator on signup. Form validation with error states. Clicking Sign In routes to the dashboard.</p>
+
+        <h3>Dashboard <code>/dashboard</code></h3>
+        <p>Operations home screen with 4 KPI stat cards (Total Revenue, Orders, Avg Order Value, Pending Shipments), revenue area chart with gradient fill, orders trend bar chart, sales-by-category donut chart, low-stock alert banner, recent orders table with status badges, activity feed with typed icons, and a quick actions panel. All charts use Recharts and respond to the active theme.</p>
+
+        <h3>Orders <code>/orders</code></h3>
+        <p>48 orders in a searchable, filterable table with status tabs (All / Pending / Processing / Shipped / Delivered / Cancelled). Multi-filter bar with search, date range, payment method, and fulfillment status dropdowns. Bulk selection checkboxes with bulk status-update bar. CSV export button. "New Order" modal with customer selection, product picker, address fields, and payment details. Pagination at 10 rows per page.</p>
+
+        <h3>Order Details <code>/orders/:orderId</code></h3>
+        <p>Rich detail page with shipment progress stepper (Ordered &rarr; Processing &rarr; Shipped &rarr; Delivered), order items table with product images, order summary card (subtotal, shipping, tax, discount, total), activity timeline with typed icons, customer info card, billing and shipping address blocks, payment details, and tracking number. Notes section with add-note form.</p>
+
+        <h3>Products <code>/products</code></h3>
+        <p>18 products with grid/list view toggle. Category pill filters and status filter. 4 stat cards: Total Products, Active, Low Stock, Out of Stock. "Add Product" button opens a modal with name, category, price, SKU, stock, and status fields. Each product row/card shows image, name, SKU, category, price, stock, status badge, and action menu. Archive confirmation modal.</p>
+
+        <h3>Product Details <code>/products/:productId</code></h3>
+        <p>Full product editor with 4 tabs: Details (name, description, SKU, tags, category), Inventory (stock level, variants table with color/size/price), Shipping (shipping class, weight, dimensions), SEO (meta title, meta description, URL slug with live preview). Image gallery with main image and thumbnail strip. Right sidebar with summary: status, stock, price, category, sales count. Save as Draft and Publish action bar.</p>
+
+        <h3>Inventory <code>/inventory</code></h3>
+        <p>Dedicated inventory management page with 3 warehouses (Main Warehouse, East Coast Fulfillment, West Coast Fulfillment) and a warehouse selector. 18 SKUs displayed in a table with stock level progress bars (green/amber/red based on threshold). Stock movement line chart showing inbound vs outbound over time. Low-stock and out-of-stock alert banners. "Restock" modal (quantity, supplier, expected date) and "Adjust Stock" modal (reason dropdown: received, damaged, returned, correction). Movement history table. CSV export.</p>
+
+        <h3>Customers <code>/customers</code></h3>
+        <p>15 customers in a searchable table with status filter (All / Active / At Risk) and loyalty tier filter (All / Bronze / Silver / Gold / Platinum). 4 stat cards: Total Customers, Active, At Risk, Avg Lifetime Value. Clicking a customer opens a slide-over drawer with contact info, lifetime spend, order count, avg order value, last order date, loyalty tier badge, tags, and notes. "Add Customer" modal with full form. CSV export.</p>
+
+        <h3>Promotions <code>/promotions</code></h3>
+        <p>Two tabs: Coupons and Banners. Coupons tab: 8 coupons displayed as rows with type icon (percent/fixed/free-shipping), code with copy button, value, min order amount, usage progress bar (used/limit), status badge, and action menu. CRUD modals for create/edit. Pause/activate toggle. Banners tab: 3 banner promotions with name, type, impressions, clicks, CTR percentage, and a preview card.</p>
+
+        <h3>Reports <code>/reports</code></h3>
+        <p>Analytics dashboard with date range selector (7d/30d/90d/1y/custom) and Export Report button. 4 KPI cards: Total Revenue, Total Orders, Conversion Rate, Avg Order Value with % change indicators. Revenue trend area chart. Sales by channel horizontal bar chart. Category breakdown with percentage fill bars. Refund rate donut ring. Inventory turnover table by category. Top products ranked table with units sold and revenue. All charts themed for the active mode.</p>
+
+        <h3>Settings <code>/settings</code></h3>
+        <p>8 configuration sections in a left sidebar nav: Store Profile (name, address, currency, timezone), Branding &amp; Colors (primary color picker, tagline input), Notification Preferences (6 email toggle switches: new orders, low stock, customer signups, refunds, promotions, reports), Shipping Rates (free ship threshold, per-item rates table), Payment Methods (4 methods with enable/disable toggles: Credit Card, PayPal, Bank Transfer, Cash on Delivery), Team Members (3 members with roles, invite modal), Security (password change form, 2FA toggle), Integrations (5 services: Stripe, Mailchimp, Google Analytics, Meta Pixel, Zapier — shown as connected or available).</p>
+      </section>
+
+      <section id="components">
+        <h2>Reusable Components</h2>
+        <p>All UI components are in <code>src/components/ui/</code>:</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Component</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>Avatar</code></td><td>User avatar with image or initials fallback; deterministic color hashing across 8 colors</td></tr>
+            <tr><td><code>Badge</code></td><td>Status indicator pills with 18 variants: order status (5), payment status (4), coupon status (4), loyalty tiers (4), product status (3), plus dot indicator option</td></tr>
+            <tr><td><code>Breadcrumbs</code></td><td>Home icon + chevron-separated path with active link styling</td></tr>
+            <tr><td><code>Button</code></td><td>6 variants (primary, secondary, outline, ghost, danger, success) × 4 sizes (sm, md, lg, icon); loading spinner, left/right icon slots</td></tr>
+            <tr><td><code>Card</code></td><td>Surface container with 4 padding sizes, optional hover shadow transition</td></tr>
+            <tr><td><code>Dropdown</code></td><td>Click-outside-closes dropdown with icons, dividers, danger styling</td></tr>
+            <tr><td><code>FilterBar</code></td><td>Active filter chip display with remove individual or clear-all; reusable filter chip</td></tr>
+            <tr><td><code>Input</code></td><td>Label, error, hint, leftIcon/rightIcon slots; text, email, number, password, date types</td></tr>
+            <tr><td><code>Select</code></td><td>Custom dropdown with SVG chevron, label, full styling control</td></tr>
+            <tr><td><code>Textarea</code></td><td>Multi-line input with label, error, and resize-none option</td></tr>
+            <tr><td><code>SearchInput</code></td><td>Input with integrated search icon, clear button, debounced onChange</td></tr>
+            <tr><td><code>Modal</code></td><td>Dialog overlay in 4 sizes (sm/md/lg/xl) with header/body/footer slots, Escape key close, backdrop click close, body scroll lock</td></tr>
+            <tr><td><code>Pagination</code></td><td>First/prev/next/last buttons, ellipsis logic, active page highlight, page info display</td></tr>
+            <tr><td><code>StatCard</code></td><td>KPI tile with label, large formatted value, TrendingUp/Down icon with % change</td></tr>
+            <tr><td><code>Table</code></td><td>Generic typed table with checkbox row selection, custom cell renderers, onRowClick, sortable columns, loading skeleton</td></tr>
+            <tr><td><code>Tabs</code></td><td>3 variants: default, pills, underline; optional count badges per tab</td></tr>
+            <tr><td><code>Toggle</code></td><td>Accessible switch with pill style; ProgressBar with color variants (blue/green/amber/red)</td></tr>
+            <tr><td><code>Toast</code></td><td>Fixed bottom-right stack, 3 types (success/error/warning), 3.5s auto-dismiss, stacked positioning</td></tr>
+          </tbody>
+        </table>
+
+        <p>Layout components are in <code>src/components/layout/</code>:</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Component</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>AppLayout</code></td><td>Main layout wrapper: sidebar + header + React Router Outlet</td></tr>
+            <tr><td><code>Sidebar</code></td><td>Collapsible navigation (256px full / 72px icon-only), dark slate sidebar, active state highlighting, badge counts, collapse toggle button, mobile overlay drawer</td></tr>
+            <tr><td><code>Header</code></td><td>Top bar: global search overlay, notifications dropdown (5 recent items), theme switcher dropdown, user profile dropdown (Profile, Account Settings, Help, Sign out)</td></tr>
+          </tbody>
+        </table>
+
+        <p>Chart components are in <code>src/components/charts/</code>:</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Component</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>RevenueChart</code></td><td>Area chart with gradient fill, responsive container, currency formatter</td></tr>
+            <tr><td><code>OrdersTrendChart</code></td><td>Bar chart for daily order volume with tooltip</td></tr>
+            <tr><td><code>CategoryChart</code></td><td>Donut/pie chart with legend for sales by category</td></tr>
+            <tr><td><code>ChannelChart</code></td><td>Horizontal bar chart for sales by channel with labels</td></tr>
+            <tr><td><code>LineTrend</code></td><td>Multi-line chart for stock movement (inbound vs outbound)</td></tr>
+          </tbody>
+        </table>
+
+        <p>Theme components are in <code>src/components/theme/</code>:</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Component</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>ThemeContext</code></td><td>Provides <code>theme</code> (sidebar-dark / sidebar-light / dark) and <code>setTheme</code></td></tr>
+            <tr><td><code>useThemeAttribute</code></td><td>Side effect hook: writes <code>data-theme</code> attribute to <code>&lt;html&gt;</code></td></tr>
+            <tr><td><code>ThemeToggle</code></td><td>Dropdown with visual mini-previews of each theme mode</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="data">
+        <h2>Mock Data</h2>
+        <p>All mock data lives in <code>src/data/</code>:</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Entity</th>
+              <th>Records</th>
+              <th>Content</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>products.ts</code></td><td>18</td><td>Full product schema: name, SKU, description, price, salePrice, cost, category, subcategory, tags, stock, lowStockThreshold, variants (color/size/price), weight, dimensions, shippingClass, seo (title, description, slug), salesCount, viewsCount, rating, reviewCount</td></tr>
+            <tr><td><code>orders.ts</code></td><td>48</td><td>id, orderNumber, customer, date, status (5 values), paymentStatus (4 values), paymentMethod (4 types), items (product, qty, price, image), subtotal/shipping/tax/discount/total, addresses, trackingNumber, timeline events (type, label, timestamp, user)</td></tr>
+            <tr><td><code>customers.ts</code></td><td>15</td><td>id, name, email, phone, avatar, totalSpend, orderCount, avgOrderValue, joinDate, lastOrderDate, status (active/at-risk), tags, notes, address, loyaltyTier (bronze/silver/gold/platinum)</td></tr>
+            <tr><td><code>inventory.ts</code></td><td>18 + 12 movements</td><td>InventoryItem (sku, name, warehouse, stock, lowStockThreshold, outOfStockThreshold, incoming, cost, retailPrice, supplier, location) + StockMovement (id, date, type: in/out/adjustment/return, quantity, reason, reference) + 3 warehouses</td></tr>
+            <tr><td><code>coupons.ts</code></td><td>8 + 3 promotions</td><td>Coupon: code, type (percent/fixed/free_shipping), value, minOrderAmount, maxDiscount, usageLimit, usedCount, status (active/scheduled/expired/paused), validFrom, validUntil; Banner: type, name, impressions, clicks</td></tr>
+            <tr><td><code>analytics.ts</code></td><td>aggregated</td><td>30-day revenue array, 30-day orders array, sales by category (6), sales by channel (4), top 5 products, customer metrics (new/returning/retention/churn), inventory turnover by category, refund rate, 4 KPIs with change %, recentActivity feed (10 events)</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="theme">
+        <h2>Theme &amp; Branding</h2>
+        <p>All theme and branding values are centralized in a single file: <code>src/config/theme.ts</code>.</p>
+
+        <h3>Rebranding the Template</h3>
+        <p>Edit <code>src/config/theme.ts</code> to change the app name, logo, demo store identity, color palette, and navigation. No other files need editing to rebrand.</p>
+        <pre>// src/config/theme.ts — key exports
+export const branding = {
+  app: {
+    name: 'StoreFlow',
+    logoText: 'SF',
+    description: 'Orders & Inventory Panel',
+  },
+  store: {
+    name: 'StoreFlow',
+    tagline: 'Premium lifestyle essentials',
+    address: '2847 Harbor Blvd, Suite 400, San Francisco, CA 94102',
+    email: 'ops@apexgoods.co',
+    phone: '+1 (415) 555-0193',
+    currency: 'USD',
+    timezone: 'America/Los_Angeles',
+  },
+  primaryColor: '#2563eb',
+  defaultTheme: 'sidebar-dark', // 'sidebar-dark' | 'sidebar-light' | 'dark'
+};</pre>
+
+        <h3>3 Theme Modes</h3>
+        <p>Themes are controlled by the <code>data-theme</code> attribute on <code>&lt;html&gt;</code>:</p>
+        <ul>
+          <li><strong>sidebar-dark</strong> — Dark slate sidebar (#0f172a) + light content pages (default)</li>
+          <li><strong>sidebar-light</strong> — White sidebar + light content pages</li>
+          <li><strong>dark</strong> — Dark sidebar + dark content pages (full dark mode)</li>
+        </ul>
+
+        <h3>CSS Variables (global.css)</h3>
+        <p>The <code>src/global.css</code> file defines all CSS custom properties under Tailwind v4's <code>@theme</code> block. Variables include: background, surface, text colors, sidebar colors, primary/success/warning/danger/info palette, shadows, border radius tokens, and Recharts overrides. All components reference these variables, so changing them updates the entire UI.</p>
+      </section>
+
+      <section id="folder-structure">
+        <h2>Folder Structure</h2>
+        <pre>src/
+  config/
+    theme.ts         — App name, logo, store identity, colors, themes, nav items
+  data/
+    products.ts      — 18 products across 6 categories
+    orders.ts        — 48 orders with full lifecycle data
+    customers.ts     — 15 customers with loyalty tiers
+    inventory.ts     — 18 SKUs + 12 movements + 3 warehouses
+    coupons.ts       — 8 coupons + 3 banner promotions
+    analytics.ts     — 30-day KPIs, charts, activity feed
+  utils/
+    export.ts        — Browser-native CSV export (Blob + createObjectURL)
+  components/
+    charts/           — 5 Recharts components (Revenue, OrdersTrend, Category,
+                        Channel, LineTrend)
+    layout/
+      AppLayout.tsx   — Sidebar + Header + Outlet wrapper
+      Sidebar.tsx      — Collapsible sidebar (256px/72px), dark nav, mobile drawer
+      Header.tsx       — Search, notifications, theme switcher, profile menu
+    theme/
+      ThemeContext.tsx     — Theme provider (sidebar-dark/light/dark)
+      useThemeAttribute.ts — Applies data-theme to &lt;html&gt;
+      ThemeToggle.tsx      — Dropdown with visual theme previews
+    ui/                  — 18 reusable UI components (Avatar, Badge,
+                        Breadcrumbs, Button, Card, Dropdown, FilterBar,
+                        Input, Select, Textarea, SearchInput, Modal,
+                        Pagination, StatCard, Table, Tabs, Toggle, Toast)
+  pages/
+    Auth.tsx          — Login / Signup with tab toggle
+    Dashboard.tsx     — KPIs, charts, recent orders, activity, quick actions
+    Orders.tsx         — Order list with filters, bulk actions, export
+    OrderDetails.tsx   — Order detail with timeline, shipment, notes
+    Products.tsx       — Product grid/list with category filters
+    ProductDetails.tsx  — 4-tab product editor (Details/Inventory/Shipping/SEO)
+    Inventory.tsx      — Stock levels, movements, restock/adjustment modals
+    Customers.tsx      — Customer list with detail drawer
+    Promotions.tsx      — Coupons and banner promotions tabs
+    Reports.tsx         — Analytics dashboard with date range and export
+    Settings.tsx        — 8-section settings panel
+  routes/
+    index.tsx         — React Router with lazy-loaded pages + PageLoader
+  App.tsx             — Root: ThemeProvider, ErrorBoundary, ToastProvider, Suspense
+  main.tsx            — Entry: QueryClient, BrowserRouter, StrictMode
+  global.css           — Tailwind v4 @theme block + dark mode CSS variables</pre>
+      </section>
+
+      <section id="customization">
+        <h2>Customization</h2>
+
+        <h3>Adding a New Page</h3>
+        <p>Create the page component in <code>src/pages/</code>, then add the route in <code>src/routes/index.tsx</code> using the same lazy pattern as existing pages. If the page should appear in the sidebar, add it to the <code>sidebarNavItems</code> array in <code>src/config/theme.ts</code>.</p>
+        <pre>// src/routes/index.tsx
+const NewPage = lazy(() => import('../pages/NewPage'));
+
+&lt;Route path="/new-page" element={&lt;NewPage />} /&gt;</pre>
+
+        <h3>Adding Charts</h3>
+        <p>All charts use Recharts and are themed via CSS variables in <code>src/global.css</code>. Import chart components from <code>src/components/charts/</code> and place them inside a responsive container. The Recharts components (<code>AreaChart</code>, <code>BarChart</code>, <code>PieChart</code>, <code>LineChart</code>) respond to the active theme through CSS variable overrides.</p>
+
+        <h3>Changing Colors</h3>
+        <p>Update the <code>primaryColor</code> value in <code>src/config/theme.ts</code>. For deeper palette changes (success, warning, danger, info), edit the corresponding CSS custom property values in <code>src/global.css</code>.</p>
+
+        <h3>Theme Switcher</h3>
+        <p>The <code>ThemeContext</code> in <code>src/components/theme/ThemeContext.tsx</code> exposes <code>theme</code> and <code>setTheme</code>. Call <code>setTheme('sidebar-dark' | 'sidebar-light' | 'dark')</code> from any component to switch themes. The header's <code>ThemeToggle</code> component uses this context directly.</p>
+      </section>
+
+      <section id="requirements">
+        <h2>Requirements</h2>
+        <ul>
+          <li><a href="https://nodejs.org/" target="_blank">Node.js</a> (v18 or higher)</li>
+          <li>pnpm (recommended) or npm</li>
+        </ul>
+      </section>
+
+      <section id="install">
+        <h2>Installation</h2>
+        <p>Install dependencies using pnpm or npm:</p>
+        <pre>pnpm i</pre>
+        <p>or</p>
+        <pre>npm i</pre>
+      </section>
+
+      <section id="run">
+        <h2>Run the App</h2>
+        <p>Start the development server:</p>
+        <pre>pnpm run dev</pre>
+        <p>or</p>
+        <pre>npm run dev</pre>
+        <div class="note">
+          Open the URL shown in the terminal (e.g., <code>http://localhost:5173</code>) in your browser. The app opens on <code>/</code> (login page). Click Sign In to proceed to the dashboard. Use the theme switcher in the top-right header to toggle between sidebar-dark, sidebar-light, and dark modes.
+        </div>
+      </section>
+
+      <footer>
+        <p>&copy; 2026 StoreFlow — Orders & Inventory Panel. All rights reserved.</p>
+      </footer>
+    </main>
+  </body>
+</html>

@@ -89,7 +89,7 @@ export function LoginPage() {
 
 					{/* Footer */}
 					<div className="flex items-center gap-6">
-						<p className="text-white/40 text-xs">© 2026 Horizon Digital Agency</p>
+						<p className="text-white/40 text-xs">© 2026 BlueTouch</p>
 						<p className="text-white/40 text-xs">Trusted by 500+ agencies</p>
 					</div>
 				</div>

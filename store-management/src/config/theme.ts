@@ -50,7 +50,7 @@ export const themeConfig: ThemeConfig = {
     description: 'Orders & Inventory Panel',
   },
   store: {
-    name: 'Apex Goods Co.',
+    name: 'StoreFlow',
     tagline: 'Premium lifestyle essentials',
     address: '2847 Harbor Boulevard, Suite 400, San Francisco, CA 94102',
     email: 'ops@apexgoods.co',

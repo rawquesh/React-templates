@@ -15,7 +15,7 @@ export const branding = {
 
 	// Demo agency info (shown throughout the app)
 	agency: {
-		name: "Horizon Digital Agency",
+		name: "BlueTouch",
 		logo: null as string | null,
 		email: "hello@horizondigital.co",
 		phone: "+1 (415) 555-0192",

@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>[PROJECT_NAME] - Documentation</title>
+    <title>ServaTable — Documentation</title>
     <style>
       :root {
-        --primary-color: #2563eb;
+        --primary-color: #3b82f6;
         --text-color: #333;
         --bg-color: #f9f9f9;
         --sidebar-width: 280px;
@@ -122,9 +122,7 @@
         border-bottom: 2px solid var(--primary-color);
       }
 
-      h1,
-      h2,
-      h3 {
+      h1, h2, h3 {
         color: #222;
       }
 
@@ -135,8 +133,7 @@
         padding-bottom: 10px;
       }
 
-      p,
-      li {
+      p, li {
         font-size: 1rem;
       }
 
@@ -173,6 +170,29 @@
         font-size: 0.9rem;
       }
 
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        margin: 16px 0;
+      }
+
+      table th, table td {
+        border: 1px solid #ddd;
+        padding: 10px 14px;
+        text-align: left;
+        font-size: 0.9rem;
+      }
+
+      table th {
+        background-color: #eff6ff;
+        font-weight: 600;
+        color: var(--primary-color);
+      }
+
+      table tr:nth-child(even) {
+        background-color: #fafafa;
+      }
+
       @media (max-width: 768px) {
         body {
           flex-direction: column;
@@ -193,11 +213,18 @@
     <nav>
       <div class="nav-content">
         <div style="text-align: center; padding: 20px 0">
-          <h1 style="margin: 0; font-size: 24px">[PROJECT_NAME]</h1>
+          <h1 style="margin: 0; font-size: 24px">ServaTable</h1>
           <p style="margin: 4px 0 0; font-size: 0.8rem; color: rgba(255,255,255,0.7)">Documentation</p>
         </div>
 
         <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#pages">Pages</a></li>
+          <li><a href="#theme">Theme System</a></li>
+          <li><a href="#components">Components</a></li>
+          <li><a href="#data">Mock Data</a></li>
+          <li><a href="#folder-structure">Folder Structure</a></li>
+          <li><a href="#customization">Customization</a></li>
           <li><a href="#requirements">Requirements</a></li>
           <li><a href="#install">Installation</a></li>
           <li><a href="#run">Run the App</a></li>
@@ -205,7 +232,7 @@
       </div>
 
       <div class="sidebar-footer">
-        <span class="agency-name">Blue Touch</span>
+        <span class="agency-name">BlueTouch</span>
         <p class="agency-desc">
           A software development agency building custom mobile and web applications. Trusted by 70+ clients with a 99%
           success rate, we build scalable apps using Flutter, React, and NodeJS. Full source code ownership included.
@@ -218,15 +245,270 @@
       <header id="about">
         <h1>Documentation</h1>
         <p>
-          <strong>[PROJECT_NAME]</strong> is a production-ready web application built with <strong>React / Vite</strong>.
-          [PROJECT_DESCRIPTION — Add a detailed description of your project here. Include what the app does, who it's for, and what makes it stand out.]
+          <strong>ServaTable</strong> is a premium, marketplace-ready React + Vite restaurant operations dashboard UI template built for restaurants, cafes, cloud kitchens, lounges, and hospitality businesses. Everything is UI-only: no backend, no database, no API calls. All interactions use local React state with rich, realistic mock data.
+        </p>
+        <p>
+          The product name is <strong>ServaTable</strong> with the tagline <em>"Restaurant Operations, Simplified."</em> The entire template can be rebranded in minutes by editing two centralized configuration files. Includes <strong>13 fully designed pages</strong>, <strong>16+ reusable components</strong>, <strong>3 switchable themes</strong>, <strong>Framer Motion animations</strong>, <strong>Recharts charts</strong>, and a <strong>Radix UI primitive</strong> component system — all styled with Tailwind CSS v4 using a centralized CSS variable architecture.
+        </p>
+        <p>
+          Initial route is <code>/login</code>. Clicking Sign In routes to the main dashboard. The theme switcher is in the top-right header area and switches between Classic Light, Executive (dark sidebar + white content), and Night Mode (fully dark) instantly.
         </p>
       </header>
+
+      <section id="pages">
+        <h2>Pages</h2>
+
+        <h3>Login <code>/login</code></h3>
+        <p>Split-panel layout with a decorative branded left side (dark gradient, decorative circles, feature checklist, live stats) and a form on the right. Pre-filled demo credentials. Live stats preview showing order volume and branch performance. Glassmorphism panel elements. Framer Motion staggered entrance animations. Social login buttons (Google, Facebook, GitHub). Simulated async login with 1.2s delay, then navigates to <code>/dashboard</code>.</p>
+
+        <h3>Dashboard <code>/dashboard</code></h3>
+        <p>Operations home screen with 10 KPI stat cards (Today's Revenue, Total Orders, Active Tables, Pending Orders, Avg Order Value, Completion Rate, Avg Prep Time, Total Staff, Busy Hour, Customer Rating). Sales trend area chart with 7d/30d/90d toggle. Category mix donut chart. Busy hours bar chart. Live kitchen ticket preview (top 3). Live order activity feed. Busy tables panel. Quick actions row.</p>
+
+        <h3>Menu <code>/menu</code></h3>
+        <p>Premium menu management UI with category filter tabs, grid/list view toggle, and search by name. Menu item cards show image, name, price, tags, dietary indicators, availability, and bestseller marker. Add/Edit item modal with full form: name, description, price, category, tags, prep time, calories, availability. Option groups/addons UI. QR menu preview card showing how the item appears in the guest-facing QR menu.</p>
+
+        <h3>Categories <code>/categories</code></h3>
+        <p>Category cards with emoji icon, color marker, item count, and description. Drag-reorder visual language with drag handles. Visibility toggle (active/inactive). Sort order controls. QR Menu — Category Navigation Preview panel showing category pills with emoji icons, colors, and item counts. Add/Edit category modal. Categories include: Starters, Mains, Pizza, Burgers, Beverages, Desserts, Chef Specials, Sides.</p>
+
+        <h3>Orders <code>/orders</code></h3>
+        <p>Full-featured order table with columns: Order ID, Table, Branch, Status, Source, Total, Payment, Waiter, Time. Multi-filter bar with Status, Branch, Payment Method, Date Range, and Waiter dropdowns. Search by order ID or table. Order detail drawer with: order timeline (new → confirmed → preparing → ready → served → completed), line items list, bill summary (subtotal, tax, total), payment status chip, order source badge (QR/Waiter/Counter). Action menu for all status transitions. Pagination at 10 rows per page.</p>
+
+        <h3>Tables <code>/tables</code></h3>
+        <p>Floor/table cards grid showing table number, capacity, and seat count. Status indicators: Available (green), Occupied (blue), Reserved (amber), Cleaning (purple). Active bill amount for occupied tables. Server/waiter assigned. Visual table layout blocks. Booking/reservation indicators. Quick actions for opening/closing tables. Table detail drawer with full information. 10 tables across 4 branches.</p>
+
+        <h3>Kitchen <code>/kitchen</code></h3>
+        <p>4-column Kanban board: New (cyan) / Preparing (amber) / Ready (green) / Served (purple). Kitchen ticket cards with order ID, table number, elapsed timer, priority border (urgent=red, high=amber), station badge, and item list. Advance ticket button to move through statuses. Prep load summary (count per column). High-volume alert banner (>3 new tickets). Sound/Pause toggle controls. <code>layout</code> Framer Motion animation on ticket cards for smooth Kanban transitions.</p>
+
+        <h3>Staff <code>/staff</code></h3>
+        <p>Staff grid cards with avatar (initials), role badge, and shift indicator (Morning/Evening/Night). Assigned tables row. Performance progress bar (Radix Progress). 4-stat performance row: Orders Today, Weekly Orders, Rating, Revenue. Status badges (Active/Away/Off). Staff detail modal with bio, contact info, and stats. Role types: Waiter, Cashier, Kitchen Staff, Manager. "Invite Staff" button in page header.</p>
+
+        <h3>Promotions <code>/promotions</code></h3>
+        <p>Promo cards with gradient banner, name, description, and coupon code badge. Status: Active / Scheduled / Expired / Draft. Promotion type and discount value. Dates and usage stats. Performance mini stats: Total Used, Total Discount Given. Target audience tags (All Guests, Table Orders, QR Orders). Create/Edit promotion modal with full form fields.</p>
+
+        <h3>Payments <code>/payments</code></h3>
+        <p>Revenue summary cards: Total Revenue, Pending, Refunded, Processed. Transaction table with columns: Transaction ID, Order ID, Amount, Method (Cash/Card/UPI/Wallet), Status (Completed/Pending/Refunded), Branch, Time. Filters by Method, Status, Branch, and Date. Payment method split donut chart. Daily volume bar chart. Transaction details modal with receipt preview card.</p>
+
+        <h3>Reports <code>/reports</code></h3>
+        <p>Analytics dashboard with date range selector: 7d / 30d / 90d / 12m and an Export Report button. KPI row: Total Revenue, Total Orders, Avg Order Value, Completion Rate. Revenue trend area chart (gradient fill). Order volume line chart. Top selling dishes bar chart. Item popularity horizontal bar chart. Branch performance comparison table with revenue, orders, avg order value. Cancellation rate metric.</p>
+
+        <h3>Branches <code>/branches</code></h3>
+        <p>Branch cards with cover image, name, address, phone, and manager info. Operating hours display. Performance stats: Today's Revenue, Today's Orders, Rating. Branch comparison bar chart. Map placeholder card with location. Status badges (Active/Closed). Staff count and table count per branch. 4 branches: City Center, Riverside Bistro, Urban Table House, Midtown Kitchen.</p>
+
+        <h3>Announcements <code>/announcements</code></h3>
+        <p>Pinned notices section at top. Announcement cards with category icon, title, content preview, status, audience tags, and date. Status: Published / Scheduled / Draft. Categories: General, Order Update, Staff Update, Promotion, Maintenance. Audience tags: All Staff, Kitchen Team, Front of House, Branch-specific. Compose modal with rich form. Filters by status and category.</p>
+
+        <h3>Settings <code>/settings</code></h3>
+        <p>10 configuration sections in a left sidebar nav: General (restaurant name, timezone, currency, language), Brand Profile (logo, primary color, cover image), QR Menu Settings (Enable QR Menu, Allow Reordering, Show Item Images, Enable Guest Checkout, Auto-print Kitchen Tickets), Order Rules (max items, service charge, tipping), Taxes &amp; Billing (tax rate, invoice prefix, receipt footer), Notifications (email/SMS/push toggles), Team &amp; Roles (role cards for Manager, Head Chef, Supervisor, Waiter, Cashier), Branches (branch list), Appearance (3-theme selector with visual preview cards), Integrations (POS, Printing, Delivery platforms shown as available).</p>
+      </section>
+
+      <section id="theme">
+        <h2>Theme System</h2>
+        <p>ServaTable ships with three switchable themes implemented via CSS class-based switching on the root element. All colors are CSS custom properties scoped under the theme class.</p>
+
+        <h3>The Three Themes</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Theme</th>
+              <th>Class</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Classic Light</strong></td><td><code>.theme-theme1</code></td><td>Light sidebar with soft tinted panels + light page backgrounds</td></tr>
+            <tr><td><strong>Executive</strong> (default)</td><td><code>.theme-theme2</code></td><td>Rich dark charcoal sidebar + crisp white content area with strong contrast</td></tr>
+            <tr><td><strong>Night Mode</strong></td><td><code>.theme-theme3</code></td><td>Fully dark immersive with layered dark glass surfaces and excellent text contrast</td></tr>
+          </tbody>
+        </table>
+
+        <h3>CSS Variable Architecture</h3>
+        <p>All colors are defined as CSS custom properties in <code>src/global.css</code> under <code>@theme</code> and theme class selectors. Variables include:</p>
+        <ul>
+          <li><strong>Backgrounds:</strong> <code>--color-bg</code>, <code>--color-bg-secondary</code>, <code>--color-bg-tertiary</code>, <code>--color-bg-glass</code></li>
+          <li><strong>Surfaces:</strong> <code>--color-surface</code>, <code>--color-surface-raised</code></li>
+          <li><strong>Borders:</strong> <code>--color-border</code>, <code>--color-border-subtle</code></li>
+          <li><strong>Text:</strong> <code>--color-text-primary</code>, <code>--color-text-secondary</code>, <code>--color-text-muted</code>, <code>--color-text-inverse</code></li>
+          <li><strong>Sidebar:</strong> <code>--color-sidebar-bg</code>, <code>--color-sidebar-text</code>, <code>--color-sidebar-bg-active</code></li>
+          <li><strong>Primary:</strong> <code>--color-primary</code> (#3b82f6), <code>--color-primary-hover</code>, <code>--color-primary-soft</code></li>
+          <li><strong>Semantic:</strong> <code>--color-success</code> (#10b981), <code>--color-warning</code> (#f59e0b), <code>--color-danger</code> (#ef4444), <code>--color-info</code> (#6366f1), <code>--color-purple</code> (#8b5cf6)</li>
+          <li><strong>Inputs:</strong> <code>--color-input-bg</code>, <code>--color-input-border</code>, <code>--color-input-text</code></li>
+          <li><strong>Shadows:</strong> 5 levels including <code>--shadow-glass</code> (with backdrop blur)</li>
+        </ul>
+
+        <h3>Theme Switching Implementation</h3>
+        <p>Theme state is managed in <code>App.tsx</code> via <code>useState&lt;ThemeName&gt;('theme2')</code> and passed to <code>AppShell</code>. The root div receives the theme class. The <code>ThemeSwitcher.tsx</code> component renders a Radix Popover with 3 clickable theme cards showing sidebar/page preview colors.</p>
+        <p>No Tailwind <code>dark:</code> variants are used anywhere. All color decisions flow through CSS variables, making theme switching instantaneous and smooth with a 0.2s CSS transition on body.</p>
+
+        <h3>Branding Configuration</h3>
+        <p>Edit <code>src/config/appConfig.ts</code> to rebrand the entire template:</p>
+        <pre>export const APP_CONFIG = {
+  app: {
+    name: 'ServaTable',
+    tagline: 'Restaurant Operations, Simplified.',
+    version: '2.4.1',
+  },
+  primaryColor: '#3b82f6',
+  user: { name: 'Alex Morgan', email: 'alex@servatable.com', role: 'Manager', initials: 'AM' },
+  defaultTheme: 'theme2',
+};</pre>
+      </section>
+
+      <section id="components">
+        <h2>Reusable Components</h2>
+        <p>All components are in <code>src/components/ui/</code>:</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Component</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>Avatar</code></td><td>Radix Avatar with image or initials fallback; used throughout for staff, profile, notifications</td></tr>
+            <tr><td><code>Badge</code></td><td>Status indicator pills with 7 variant styles (primary, success, warning, danger, info, purple, muted)</td></tr>
+            <tr><td><code>Button</code></td><td>5 variants (primary, secondary, ghost, outline, danger) × 4 sizes; icon left/right slots, loading spinner, <code>whileTap</code> scale animation</td></tr>
+            <tr><td><code>Card</code></td><td>Surface container with Card/CardHeader/CardTitle; glass and surface variants with hoverable state</td></tr>
+            <tr><td><code>Dropdown</code></td><td>Radix DropdownMenu with icon/description/danger/divider support, click-outside close</td></tr>
+            <tr><td><code>Input</code></td><td>Label, error, hint, leftIcon/rightIcon slots; text, email, number, password, search, color types</td></tr>
+            <tr><td><code>Modal</code></td><td>Radix Dialog overlay in 4 sizes (sm/md/lg/xl) with header/body/footer slots, AnimatePresence scale-in animation</td></tr>
+            <tr><td><code>Drawer</code></td><td>Slide-in right panel with backdrop, configurable width, Escape close, body scroll lock</td></tr>
+            <tr><td><code>Progress</code></td><td>Radix Progress bar with colored fill and label</td></tr>
+            <tr><td><code>Select</code></td><td>Radix Select with custom styled trigger and arrow</td></tr>
+            <tr><td><code>StatCard</code></td><td>KPI card with label, large formatted value, trend arrow, change percentage, colored icon background</td></tr>
+            <tr><td><code>Table</code></td><td>Generic table with sorting, row selection, custom cell renderers, empty state, pagination</td></tr>
+            <tr><td><code>Tabs</code></td><td>Radix Tabs with default/pill/underline variants and animated sliding indicator</td></tr>
+            <tr><td><code>ThemeSwitcher</code></td><td>3-theme popover with sidebar/page color preview cards; animated active indicator</td></tr>
+          </tbody>
+        </table>
+
+        <p>Layout components are in <code>src/components/layout/</code>:</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Component</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>AppShell</code></td><td>Main layout wrapper: sidebar + header + scrollable main area, receives theme class</td></tr>
+            <tr><td><code>Sidebar</code></td><td>Collapsible navigation (260px / 72px icon-only / mobile drawer), 5 nav groups, animated active indicator with <code>layoutId</code></td></tr>
+            <tr><td><code>Header</code></td><td>Top bar: breadcrumbs, glass search input, quick add button, theme switcher, notifications dropdown with unread badge, profile dropdown</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="data">
+        <h2>Mock Data</h2>
+        <p>All mock data lives in <code>src/data/mockData.ts</code>:</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Entity</th>
+              <th>Records</th>
+              <th>Content</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>categories</code></td><td>8</td><td>Starters, Mains, Pizza, Burgers, Beverages, Desserts, Chef Specials, Sides — each with emoji icon, color, description, itemCount, sortOrder, isActive</td></tr>
+            <tr><td><code>menuItems</code></td><td>20</td><td>Real dish names (Truffle Pasta, Smoky BBQ Burger, Margherita Pizza, etc.), prices, Unsplash images, tags, dietary indicators, availability, bestseller marker, prepTime, calories</td></tr>
+            <tr><td><code>tables</code></td><td>10</td><td>Table 1-10, capacity, status (Available/Occupied/Reserved/Cleaning), branchId, currentOrder, server, startTime, bill</td></tr>
+            <tr><td><code>staff</code></td><td>8</td><td>Name, role (Waiter/Cashier/Kitchen Staff/Manager), shift (Morning/Evening/Night), avatar, status, assigned tables, ordersToday, performance score, rating, revenue</td></tr>
+            <tr><td><code>orders</code></td><td>11</td><td>Full order lifecycle: id, table, branchId, status (New/Confirmed/Preparing/Ready/Served/Completed/Cancelled), source (QR/Waiter/Counter), items, subtotal, tax, total, paymentStatus, paymentMethod, waiter, timestamps</td></tr>
+            <tr><td><code>kitchenTickets</code></td><td>5</td><td>Ticket cards across statuses, with orderId, items, priority (Normal/High/Urgent), station, elapsed time, timestamps</td></tr>
+            <tr><td><code>payments</code></td><td>8</td><td>Transaction records across Cash/Card/UPI/Wallet with Completed/Pending/Refunded status, amount, cardLast4, processedAt</td></tr>
+            <tr><td><code>promotions</code></td><td>6</td><td>Active/Scheduled/Expired/Draft promos with code, type, value, minOrder, maxDiscount, dates, usageCount, totalDiscount, targetAudience</td></tr>
+            <tr><td><code>branches</code></td><td>4</td><td>City Center, Riverside Bistro, Urban Table House, Midtown Kitchen — with address, phone, manager, tables, staff, status, todayRevenue, todayOrders, rating, coordinates</td></tr>
+            <tr><td><code>announcements</code></td><td>5</td><td>Title, content, category (General/Order Update/Staff Update/Promotion/Maintenance), status, audience, branchIds, isPinned, timestamps</td></tr>
+            <tr><td><code>activityFeed</code></td><td>10</td><td>Real-time events: orders placed, payments received, tables opened, items delivered — with type, message, time, icon</td></tr>
+            <tr><td><code>dashboardStats</code></td><td>object</td><td>todayRevenue, todayOrders, activeTables, pendingOrders, avgOrderValue, completionRate, avgPrepTime, totalStaff, busyHour, customerRating</td></tr>
+            <tr><td><code>chartData</code></td><td>various</td><td>salesTrendData (30d), hourlyData, categorySalesData, paymentMethodData, weeklyRevenueData, itemPopularityData, branchComparisonData</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="folder-structure">
+        <h2>Folder Structure</h2>
+        <pre>src/
+  config/
+    appConfig.ts       — App name, tagline, version, user profile, primary color,
+                         branch list, nav groups, order statuses, payment methods
+  theme/
+    themes.ts          — ThemeName type + 3 theme definitions
+  data/
+    mockData.ts        — All entities: categories, menuItems, orders, tables, staff,
+                         kitchenTickets, payments, promotions, branches, announcements,
+                         activityFeed, dashboardStats, chart datasets
+  lib/
+    cn.ts              — clsx + tailwind-merge utility (className merger)
+    utils.ts           — formatCurrency, formatTime, formatDateTime, getStatusColor
+  components/
+    layout/
+      AppShell.tsx     — Main layout: sidebar + header + scrollable main, theme class on root
+      Sidebar.tsx      — Collapsible sidebar (full / icon-only / mobile drawer),
+                         5 nav groups, Framer Motion active indicator
+      Header.tsx       — Top bar: breadcrumbs, search, quick add, theme switcher,
+                         notifications dropdown, profile dropdown
+    ui/                — 14 reusable components
+                         Avatar, Badge, Button, Card, Dropdown, Input, Modal,
+                         Drawer, Progress, Select, StatCard, Table, Tabs, ThemeSwitcher
+  pages/
+    Login.tsx          — Split-panel branded login with Framer Motion entrance
+    Dashboard.tsx      — KPI cards, charts, live feed, kitchen preview
+    Menu.tsx           — Menu item grid/list, add/edit modal, QR preview
+    Categories.tsx     — Category cards, reorder, QR menu preview
+    Orders.tsx         — Order table, filters, detail drawer with timeline
+    Tables.tsx         — Floor plan grid, status badges, table detail
+    Kitchen.tsx        — 4-column Kanban, ticket cards, alerts
+    Staff.tsx          — Staff cards, performance, detail modal
+    Promotions.tsx     — Promo cards with stats, create modal
+    Payments.tsx       — Transaction table, revenue cards, charts
+    Reports.tsx        — Analytics charts, export, branch comparison
+    Branches.tsx       — Branch cards, map placeholder, comparison
+    Announcements.tsx  — Pinned notices, compose modal, filters
+    Settings.tsx       — 10-tab settings with sidebar nav
+  App.tsx              — Root: router, theme state, layout
+  main.tsx             — Entry point
+  global.css           — Tailwind + @theme CSS variables + .theme-* classes</pre>
+      </section>
+
+      <section id="customization">
+        <h2>Customization</h2>
+
+        <h3>Adding a New Page</h3>
+        <p>Create the page component in <code>src/pages/</code>. Then add the route in <code>src/App.tsx</code> using React Router. If the page should appear in the sidebar, add it to the nav groups in <code>src/config/appConfig.ts</code> under <code>navGroups</code>.</p>
+        <pre>// src/App.tsx
+import NewPage from './pages/NewPage';
+// Add route inside the &lt;Routes&gt; block:
+&lt;Route path="/new-page" element={&lt;NewPage />} /&gt;</pre>
+
+        <h3>Adding Recharts Charts</h3>
+        <p>All charts use Recharts and are themed via CSS overrides. Import chart components directly into any page and wrap in a container with glass styling. Charts available: <code>AreaChart</code>, <code>BarChart</code>, <code>PieChart</code>, <code>LineChart</code> — all with <code>ResponsiveContainer</code>, custom glass <code>Tooltip</code>, and theme-aware grid colors.</p>
+        <pre>&lt;ResponsiveContainer width="100%" height={300}&gt;
+  &lt;AreaChart data={data}&gt;
+    &lt;defs&gt;
+      &lt;linearGradient id="colorRevenue" x1="0" y1="0" x2="0" y2="1"&gt;
+        &lt;stop offset="5%" stopColor="var(--color-primary)" stopOpacity={0.3}/&gt;
+        &lt;stop offset="95%" stopColor="var(--color-primary)" stopOpacity={0}/&gt;
+      &lt;/linearGradient&gt;
+    &lt;/defs&gt;
+    &lt;XAxis dataKey="name" stroke="var(--color-text-muted)" /&gt;
+    &lt;YAxis stroke="var(--color-text-muted)" /&gt;
+    &lt;Area type="monotone" dataKey="value" stroke="var(--color-primary)" fill="url(#colorRevenue)" /&gt;
+  &lt;/AreaChart&gt;
+&lt;/ResponsiveContainer&gt;</pre>
+
+        <h3>Changing Colors</h3>
+        <p>Update the <code>primaryColor</code> value in <code>src/config/appConfig.ts</code>. For deeper palette changes (success, warning, danger, info), edit the corresponding CSS variables in <code>src/global.css</code>. The theme CSS variable definitions are found in the <code>@theme</code> block and inside each <code>.theme-theme1</code>, <code>.theme-theme2</code>, <code>.theme-theme3</code> selector block.</p>
+
+        <h3>Theme Switcher</h3>
+        <p>The theme state lives in <code>App.tsx</code> as <code>useState&lt;ThemeName&gt;('theme2')</code>. Call <code>setTheme('theme1' | 'theme2' | 'theme3')</code> from any component to switch. The header theme switcher in <code>Header.tsx</code> uses this state via the <code>ThemeSwitcher.tsx</code> component, which renders a Radix Popover with 3 theme preview cards.</p>
+      </section>
 
       <section id="requirements">
         <h2>Requirements</h2>
         <ul>
           <li><a href="https://nodejs.org/" target="_blank">Node.js</a> (v18 or higher)</li>
+          <li>pnpm (recommended) or npm</li>
         </ul>
       </section>
 
@@ -245,12 +527,12 @@
         <p>or</p>
         <pre>npm run dev</pre>
         <div class="note">
-          Open the URL shown in the terminal (e.g., <code>http://localhost:5173</code>) in your browser to view the app.
+          Open the URL shown in the terminal (e.g., <code>http://localhost:5173</code>) in your browser. The app opens on <code>/login</code> by default. Use the demo credentials pre-filled on the login page, or click Sign In directly.
         </div>
       </section>
 
       <footer>
-        <p>&copy; 2026 [PROJECT_NAME]. All rights reserved.</p>
+        <p>&copy; 2026 ServaTable — Restaurant Operations Platform. All rights reserved.</p>
       </footer>
     </main>
   </body>

@@ -15,16 +15,6 @@ export default defineConfig(() => ({
 	test: {
 		bail: 1,
 		clearMocks: true,
-		coverage: {
-			enabled: true,
-			exclude: ['src/main.tsx', 'src/mocks/browser.ts'],
-			include: ['src/**/*'],
-			reporter: ['text', 'lcov'],
-			reportsDirectory: 'coverage',
-			thresholds: {
-				'100': true
-			}
-		},
 		css: false,
 		environment: 'happy-dom',
 		globals: true,

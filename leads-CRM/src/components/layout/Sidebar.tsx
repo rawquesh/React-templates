@@ -64,7 +64,7 @@ export function Sidebar() {
 							transition={{ duration: 0.2 }}
 							className="overflow-hidden"
 						>
-							<span className="font-bold text-base whitespace-nowrap" style={{ color: "var(--color-text-primary)" }}>
+							<span className="font-bold text-base whitespace-nowrap" style={{ color: "var(--color-sidebar-logo-text)" }}>
 								{branding.logoText}
 							</span>
 						</motion.div>
