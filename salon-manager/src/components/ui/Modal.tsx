@@ -44,8 +44,8 @@ export function Modal({ open, onOpenChange, title, description, children, size =
 								className={cn(
 									'fixed left-1/2 top-1/2 z-50 -translate-x-1/2 -translate-y-1/2',
 									'w-full rounded-2xl border shadow-2xl',
-									'bg-white dark:bg-slate-900',
-									'border-slate-200 dark:border-slate-700',
+									'bg-surface',
+									'border-default',
 									'p-6 max-h-[90vh] overflow-y-auto',
 									sizeMap[size]
 								)}
@@ -53,17 +53,17 @@ export function Modal({ open, onOpenChange, title, description, children, size =
 								<div className="flex items-start justify-between mb-4">
 									<div>
 										{title && (
-											<Dialog.Title className="text-lg font-semibold text-slate-900 dark:text-slate-100">
+											<Dialog.Title className="text-lg font-semibold text-default-primary">
 												{title}
 											</Dialog.Title>
 										)}
 										{description && (
-											<Dialog.Description className="text-sm text-slate-500 mt-1">
+											<Dialog.Description className="text-sm text-default-muted mt-1">
 												{description}
 											</Dialog.Description>
 										)}
 									</div>
-									<Dialog.Close className="rounded-lg p-1.5 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors">
+									<Dialog.Close className="rounded-lg p-1.5 hover:bg-default-tertiary text-default-muted hover:text-default-secondary transition-colors">
 										<X className="w-4 h-4" />
 									</Dialog.Close>
 								</div>

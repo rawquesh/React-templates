@@ -27,12 +27,12 @@ export function Table<T extends { id: string | number }>({
 		<div className={cn('overflow-x-auto', className)}>
 			<table className="w-full">
 				<thead>
-					<tr className="border-b border-slate-200/80 dark:border-slate-700/80">
+					<tr className="border-b border-default">
 						{columns.map(col => (
 							<th
 								key={String(col.key)}
 								className={cn(
-									'px-4 py-3 text-left text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider',
+									'px-4 py-3 text-left text-xs font-medium text-default-muted uppercase tracking-wider',
 									'first:rounded-l-lg last:rounded-r-lg',
 									col.className
 								)}
@@ -43,10 +43,10 @@ export function Table<T extends { id: string | number }>({
 						))}
 					</tr>
 				</thead>
-				<tbody className="divide-y divide-slate-100 dark:divide-slate-800/60">
+				<tbody className="divide-y divide-default-subtle">
 					{data.length === 0 ? (
 						<tr>
-							<td colSpan={columns.length} className="px-4 py-12 text-center text-sm text-slate-400">
+							<td colSpan={columns.length} className="px-4 py-12 text-center text-sm text-default-muted">
 								{emptyMessage}
 							</td>
 						</tr>
@@ -57,7 +57,7 @@ export function Table<T extends { id: string | number }>({
 								onClick={() => onRowClick?.(item)}
 								className={cn(
 									'transition-colors duration-100',
-									'hover:bg-slate-50 dark:hover:bg-slate-800/40',
+									'hover:bg-default-tertiary',
 									onRowClick && 'cursor-pointer'
 								)}
 								style={{ animationDelay: `${idx * 30}ms` }}
@@ -66,7 +66,7 @@ export function Table<T extends { id: string | number }>({
 									<td
 										key={String(col.key)}
 										className={cn(
-											'px-4 py-3 text-sm text-slate-700 dark:text-slate-300',
+											'px-4 py-3 text-sm text-default-secondary',
 											col.className
 										)}
 									>

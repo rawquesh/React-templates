@@ -58,7 +58,7 @@ export function AppointmentsPage() {
 			render: (a: typeof appointments[0]) => (
 				<div className="flex items-center gap-3">
 					<Avatar name={a.customerName} avatar={a.customerAvatar} color={a.customerAvatarColor} size="sm" />
-					<span className="font-medium text-slate-900 dark:text-slate-100">{a.customerName}</span>
+					<span className="font-medium text-default-primary">{a.customerName}</span>
 				</div>
 			)
 		},
@@ -68,7 +68,7 @@ export function AppointmentsPage() {
 		{ key: 'time', header: 'Time', render: (a: typeof appointments[0]) => (
 			<span className="text-slate-500 font-mono text-xs">{a.startTime} – {a.endTime}</span>
 		)},
-		{ key: 'price', header: 'Amount', render: (a: typeof appointments[0]) => <span className="font-semibold text-slate-900 dark:text-slate-100">{formatCurrency(a.price)}</span> },
+		{ key: 'price', header: 'Amount', render: (a: typeof appointments[0]) => <span className="font-semibold text-default-primary">{formatCurrency(a.price)}</span> },
 		{
 			key: 'status', header: 'Status',
 			render: (a: typeof appointments[0]) => (
@@ -81,7 +81,7 @@ export function AppointmentsPage() {
 		{
 			key: 'actions', header: '',
 			render: (a: typeof appointments[0]) => (
-				<button onClick={() => setSelectedAppt(a)} className="p-1 rounded hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400">
+				<button onClick={() => setSelectedAppt(a)} className="p-1 rounded hover:bg-default-tertiary text-slate-400">
 					<MoreHorizontal className="w-4 h-4" />
 				</button>
 			)
@@ -99,7 +99,7 @@ export function AppointmentsPage() {
 						placeholder="Search customers or services..."
 						value={searchQuery}
 						onChange={e => setSearchQuery(e.target.value)}
-						className="w-full h-10 pl-10 pr-4 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500"
+						className="w-full h-10 pl-10 pr-4 rounded-lg border border-default bg-default text-sm placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500"
 					/>
 				</div>
 				<Select value={filterStatus} onValueChange={setFilterStatus}
@@ -123,8 +123,8 @@ export function AppointmentsPage() {
 				].map((s, i) => (
 					<Card key={i} className="p-4">
 						<p className="text-xs font-medium text-slate-500 mb-1">{s.label}</p>
-						<p className="text-2xl font-bold text-slate-900 dark:text-slate-100">{s.count}</p>
-						<div className="mt-2 h-1 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+						<p className="text-2xl font-bold text-default-primary">{s.count}</p>
+						<div className="mt-2 h-1 rounded-full bg-default-tertiary overflow-hidden">
 							<div className="h-full rounded-full" style={{ width: `${Math.min(100, (s.count / 20) * 100)}%`, backgroundColor: s.color }} />
 						</div>
 					</Card>
@@ -159,7 +159,7 @@ export function AppointmentsPage() {
 						<Input label="Date" type="date" />
 						<Input label="Time" type="time" />
 					</div>
-					<div className="flex justify-end gap-3 pt-4 border-t border-slate-100 dark:border-slate-800">
+					<div className="flex justify-end gap-3 pt-4 border-t border-default-subtle">
 						<Button variant="secondary" onClick={() => setShowCreate(false)}>Cancel</Button>
 						<Button onClick={() => setShowCreate(false)}>Create Appointment</Button>
 					</div>
@@ -170,10 +170,10 @@ export function AppointmentsPage() {
 			<Modal open={!!selectedAppt} onOpenChange={() => setSelectedAppt(null)} title="Appointment Details" size="lg">
 				{selectedAppt && (
 					<div className="space-y-5 mt-2">
-						<div className="flex items-center gap-4 p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50">
+						<div className="flex items-center gap-4 p-4 rounded-xl bg-default-tertiary">
 							<Avatar name={selectedAppt.customerName} avatar={selectedAppt.customerAvatar} color={selectedAppt.customerAvatarColor} size="lg" />
 							<div>
-								<p className="text-lg font-semibold text-slate-900 dark:text-slate-100">{selectedAppt.customerName}</p>
+								<p className="text-lg font-semibold text-default-primary">{selectedAppt.customerName}</p>
 								<Badge status={selectedAppt.status} className="mt-1">{selectedAppt.status}</Badge>
 							</div>
 						</div>
@@ -186,7 +186,7 @@ export function AppointmentsPage() {
 								].map(item => (
 									<div key={item.label}>
 										<p className="text-xs text-slate-400 mb-0.5">{item.label}</p>
-										<p className="text-sm font-medium text-slate-900 dark:text-slate-100">{item.value}</p>
+										<p className="text-sm font-medium text-default-primary">{item.value}</p>
 									</div>
 								))}
 							</div>
@@ -198,12 +198,12 @@ export function AppointmentsPage() {
 								].map(item => (
 									<div key={item.label}>
 										<p className="text-xs text-slate-400 mb-0.5">{item.label}</p>
-										<p className="text-sm font-medium text-slate-900 dark:text-slate-100">{item.value}</p>
+										<p className="text-sm font-medium text-default-primary">{item.value}</p>
 									</div>
 								))}
 							</div>
 						</div>
-						<div className="flex justify-end gap-3 pt-4 border-t border-slate-100 dark:border-slate-800">
+						<div className="flex justify-end gap-3 pt-4 border-t border-default-subtle">
 							<Button variant="danger">Cancel Appointment</Button>
 							<Button variant="secondary">Reschedule</Button>
 							<Button>Confirm</Button>

@@ -21,9 +21,9 @@ export function Card({ className, hover = false, padding = 'md', children, ...pr
 			transition={{ duration: 0.2 }}
 			className={cn(
 				'rounded-xl border backdrop-blur-xl transition-all duration-200',
-				'bg-white/90 dark:bg-slate-900/90',
-				'border-slate-200/80 dark:border-slate-700/80',
-				'shadow-sm',
+				'bg-surface',
+				'border-default',
+				'shadow-default-sm',
 				paddingMap[padding],
 				className
 			)}
@@ -44,7 +44,7 @@ export function CardHeader({ className, children, ...props }: HTMLAttributes<HTM
 
 export function CardTitle({ className, children, ...props }: HTMLAttributes<HTMLHeadingElement>) {
 	return (
-		<h3 className={cn('text-sm font-semibold text-slate-900 dark:text-slate-100', className)} {...props}>
+		<h3 className={cn('text-sm font-semibold text-default-primary', className)} {...props}>
 			{children}
 		</h3>
 	)

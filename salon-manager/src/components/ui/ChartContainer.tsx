@@ -17,16 +17,16 @@ export function ChartContainer({ title, subtitle, action, children, className }:
 			transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
 			className={cn(
 				'rounded-xl border backdrop-blur-xl overflow-hidden',
-				'bg-white/90 dark:bg-slate-900/90',
-				'border-slate-200/80 dark:border-slate-700/80',
-				'shadow-sm',
+				'bg-surface',
+				'border-default',
+				'shadow-default-sm',
 				className
 			)}
 		>
-			<div className="flex items-center justify-between px-5 py-4 border-b border-slate-100 dark:border-slate-800/60">
+			<div className="flex items-center justify-between px-5 py-4 border-b border-default-subtle">
 				<div>
-					<h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">{title}</h3>
-					{subtitle && <p className="text-xs text-slate-400 mt-0.5">{subtitle}</p>}
+					<h3 className="text-sm font-semibold text-default-primary">{title}</h3>
+					{subtitle && <p className="text-xs text-default-muted mt-0.5">{subtitle}</p>}
 				</div>
 				{action}
 			</div>

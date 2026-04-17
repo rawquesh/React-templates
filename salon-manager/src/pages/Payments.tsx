@@ -56,8 +56,8 @@ export function PaymentsPage() {
 
 	const columns = [
 		{ key: 'invoice', header: 'Invoice', render: (p: typeof payments[0]) => <span className="font-mono text-xs text-slate-500">{p.invoice}</span> },
-		{ key: 'customerName', header: 'Customer', render: (p: typeof payments[0]) => <span className="font-medium text-slate-900 dark:text-slate-100">{p.customerName}</span> },
-		{ key: 'amount', header: 'Amount', render: (p: typeof payments[0]) => <span className="font-semibold text-slate-900 dark:text-slate-100">{formatCurrency(p.amount)}</span> },
+		{ key: 'customerName', header: 'Customer', render: (p: typeof payments[0]) => <span className="font-medium text-default-primary">{p.customerName}</span> },
+		{ key: 'amount', header: 'Amount', render: (p: typeof payments[0]) => <span className="font-semibold text-default-primary">{formatCurrency(p.amount)}</span> },
 		{ key: 'method', header: 'Method', render: (p: typeof payments[0]) => (
 			<div className="flex items-center gap-1.5">{methodIcons[p.method]}<span className="text-slate-600 capitalize">{p.method}</span></div>
 		)},
@@ -67,7 +67,7 @@ export function PaymentsPage() {
 			<div className="flex items-center gap-1.5">{statusIcons[p.status]}<Badge status={p.status}>{p.status}</Badge></div>
 		)},
 		{ key: 'actions', header: '', render: (p: typeof payments[0]) => (
-			<button onClick={() => setSelected(p)} className="p-1 rounded hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400"><MoreHorizontal className="w-4 h-4" /></button>
+			<button onClick={() => setSelected(p)} className="p-1 rounded hover:bg-default-tertiary text-slate-400"><MoreHorizontal className="w-4 h-4" /></button>
 		)},
 	]
 
@@ -77,7 +77,7 @@ export function PaymentsPage() {
 				<div className="relative flex-1 min-w-[200px] max-w-md">
 					<Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
 					<input type="text" placeholder="Search payments..." value={search} onChange={e => setSearch(e.target.value)}
-						className="w-full h-10 pl-10 pr-4 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/30" />
+						className="w-full h-10 pl-10 pr-4 rounded-lg border border-default bg-default text-sm placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/30" />
 				</div>
 				<Select value={filterStatus} onValueChange={setFilterStatus} options={[{ value: 'all', label: 'All Status' }, { value: 'paid', label: 'Paid' }, { value: 'pending', label: 'Pending' }, { value: 'overdue', label: 'Overdue' }]} />
 				<Select value={filterMethod} onValueChange={setFilterMethod} options={[{ value: 'all', label: 'All Methods' }, { value: 'card', label: 'Card' }, { value: 'cash', label: 'Cash' }]} />
@@ -96,7 +96,7 @@ export function PaymentsPage() {
 							<p className="text-xs font-medium text-slate-500">{s.label}</p>
 							<div className="w-8 h-8 rounded-lg flex items-center justify-center" style={{ backgroundColor: `${s.color}15`, color: s.color }}>{s.icon}</div>
 						</div>
-						<p className="text-2xl font-bold text-slate-900 dark:text-slate-100">{s.value}</p>
+						<p className="text-2xl font-bold text-default-primary">{s.value}</p>
 					</Card>
 				))}
 			</motion.div>
@@ -109,8 +109,8 @@ export function PaymentsPage() {
 							<XAxis dataKey="month" tick={{ fontSize: 11, fill: '#94a3b8' }} axisLine={false} tickLine={false} />
 							<YAxis tick={{ fontSize: 11, fill: '#94a3b8' }} axisLine={false} tickLine={false} tickFormatter={v => `$${v/1000}k`} />
 							<Tooltip content={({ active, payload, label }) => active && payload?.length ? (
-								<div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 shadow-lg text-xs">
-									<p className="font-medium text-slate-900 dark:text-slate-100">{label}</p>
+								<div className="bg-surface border-default rounded-lg px-3 py-2 shadow-lg text-xs">
+									<p className="font-medium text-default-primary">{label}</p>
 									<p className="text-slate-500">Revenue: <span className="font-medium">${payload[0].value?.toLocaleString()}</span></p>
 								</div>
 							) : null} />
@@ -130,9 +130,9 @@ export function PaymentsPage() {
 								<div key={i} className="flex items-center justify-between">
 									<div className="flex items-center gap-2">
 										<div className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: m.color }} />
-										<span className="text-xs text-slate-600 dark:text-slate-400">{m.name}</span>
+										<span className="text-xs text-default-secondary">{m.name}</span>
 									</div>
-									<span className="text-xs font-semibold text-slate-900 dark:text-slate-100">{formatCurrency(m.value)}</span>
+									<span className="text-xs font-semibold text-default-primary">{formatCurrency(m.value)}</span>
 								</div>
 							))}
 						</div>
@@ -149,12 +149,12 @@ export function PaymentsPage() {
 			<Modal open={!!selected} onOpenChange={() => setSelected(null)} title="Transaction Details" size="lg">
 				{selected && (
 					<div className="space-y-5 mt-2">
-						<div className="flex items-center gap-4 p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50">
-							<div className="w-12 h-12 rounded-xl bg-emerald-100 dark:bg-emerald-950/40 flex items-center justify-center">
-								<DollarSign className="w-6 h-6 text-emerald-600 dark:text-emerald-400" />
+						<div className="flex items-center gap-4 p-4 rounded-xl bg-default-tertiary">
+							<div className="w-12 h-12 rounded-xl bg-default-tertiary flex items-center justify-center">
+								<DollarSign className="w-6 h-6 text-emerald-600" />
 							</div>
 							<div>
-								<p className="text-lg font-semibold text-slate-900 dark:text-slate-100">{formatCurrency(selected.amount)}</p>
+								<p className="text-lg font-semibold text-default-primary">{formatCurrency(selected.amount)}</p>
 								<Badge status={selected.status} className="mt-1">{selected.status}</Badge>
 							</div>
 						</div>
@@ -162,7 +162,7 @@ export function PaymentsPage() {
 							{[{ label: 'Invoice', value: selected.invoice }, { label: 'Customer', value: selected.customerName }, { label: 'Branch', value: selected.branch }, { label: 'Method', value: selected.method }, { label: 'Date', value: selected.date }, { label: 'Time', value: selected.time }].map(item => (
 								<div key={item.label}>
 									<p className="text-xs text-slate-400 mb-0.5">{item.label}</p>
-									<p className="text-sm font-medium text-slate-900 dark:text-slate-100">{item.value}</p>
+									<p className="text-sm font-medium text-default-primary">{item.value}</p>
 								</div>
 							))}
 						</div>

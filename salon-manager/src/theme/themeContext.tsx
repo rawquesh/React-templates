@@ -18,13 +18,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 
 	useEffect(() => {
 		const root = document.documentElement
-		// Only 'dark' adds the dark class — 'light-sidebar' and 'dark-sidebar' use
-		// self-contained tokens without dark: variants, so no dark class needed.
-		if (theme === 'dark') {
-			root.classList.add('dark')
-		} else {
-			root.classList.remove('dark')
-		}
+		root.className = `theme-${theme}`
 	}, [theme])
 
 	const setTheme = useCallback((newTheme: ThemeMode) => {

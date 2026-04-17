@@ -14,8 +14,8 @@ const itemVariants = { hidden: { opacity: 0, y: 10 }, show: { opacity: 1, y: 0, 
 const CustomTooltip = ({ active, payload, label }: any) => {
 	if (!active || !payload?.length) return null
 	return (
-		<div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 shadow-lg text-xs">
-			<p className="font-medium text-slate-900 dark:text-slate-100 mb-1">{label}</p>
+		<div className="bg-surface border-default rounded-lg px-3 py-2 shadow-lg text-xs">
+			<p className="font-medium text-default-primary mb-1">{label}</p>
 			{payload.map((p: any, i: number) => (
 				<p key={i} className="text-slate-500"><span style={{ color: p.color }}>{p.name}: </span><span className="font-medium">{p.value?.toLocaleString()}</span></p>
 			))}
@@ -37,10 +37,10 @@ export function ReportsPage() {
 	return (
 		<motion.div variants={containerVariants} initial="hidden" animate="show" className="p-6 space-y-6">
 			<motion.div variants={itemVariants} className="flex flex-wrap items-center justify-between gap-4">
-				<div className="flex gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-lg border border-slate-200 dark:border-slate-700">
+				<div className="flex gap-1 bg-default-tertiary p-1 rounded-lg border border-default">
 					{tabs.map(tab => (
 						<button key={tab.id} onClick={() => setActiveTab(tab.id)}
-							className={cn('px-4 py-2 text-sm font-medium rounded-md transition-all', activeTab === tab.id ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm' : 'text-slate-500 hover:text-slate-700')}>
+							className={cn('px-4 py-2 text-sm font-medium rounded-md transition-all', activeTab === tab.id ? 'bg-default-tertiary text-default-primary shadow-sm' : 'text-slate-500 hover:text-slate-700')}>
 							{tab.label}
 						</button>
 					))}
@@ -61,7 +61,7 @@ export function ReportsPage() {
 							<p className="text-xs font-medium text-slate-500">{s.label}</p>
 							<div className="w-8 h-8 rounded-lg flex items-center justify-center" style={{ backgroundColor: `${s.color}15`, color: s.color }}>{s.icon}</div>
 						</div>
-						<p className="text-2xl font-bold text-slate-900 dark:text-slate-100">{s.value}</p>
+						<p className="text-2xl font-bold text-default-primary">{s.value}</p>
 						<p className={cn('text-xs font-medium mt-1', s.positive ? 'text-emerald-600' : 'text-red-600')}>{s.change} vs last month</p>
 					</Card>
 				))}
@@ -156,7 +156,7 @@ export function ReportsPage() {
 							<div className="w-9 h-9 rounded-lg flex items-center justify-center" style={{ backgroundColor: `${item.color}15`, color: item.color }}>{item.icon}</div>
 							<div>
 								<p className="text-xs text-slate-400">{item.title}</p>
-								<p className="text-2xl font-bold text-slate-900 dark:text-slate-100">{item.value}</p>
+								<p className="text-2xl font-bold text-default-primary">{item.value}</p>
 							</div>
 						</div>
 						<p className="text-xs text-slate-500">{item.desc}</p>

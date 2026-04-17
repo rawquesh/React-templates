@@ -3,15 +3,11 @@ import { motion, AnimatePresence } from 'framer-motion'
 import {
 	LayoutDashboard, CalendarDays, Clock, Users, UserCog, Scissors,
 	CreditCard, Building2, BarChart3, Megaphone, Settings, ChevronLeft,
-	ChevronRight, Sparkles, Menu, X
+	ChevronRight, Sparkles, Menu
 } from 'lucide-react'
-import { useState } from 'react'
-import { cn } from '@/lib/utils'
+import { useSidebar } from '@/hooks/SidebarContext'
 import { appConfig, navItems } from '@/config/appConfig'
-import { useSidebar } from '@/hooks/useMobile'
 import { Avatar } from '@/components/ui/Avatar'
-import { useTheme } from '@/theme/themeContext'
-import * as DropdownMenu from '@radix-ui/react-dropdown-menu'
 
 const iconMap: Record<string, React.ReactNode> = {
 	LayoutDashboard: <LayoutDashboard className="w-4.5 h-4.5" />,
@@ -29,25 +25,30 @@ const iconMap: Record<string, React.ReactNode> = {
 
 export function Sidebar() {
 	const location = useLocation()
-	const { collapsed, setCollapsed, mobileOpen, setMobileOpen, isMobile } = useSidebar()
-	const { tokens } = useTheme()
+	const { isOpen, isMobileOpen, toggle, closeMobile, isMobile } = useSidebar()
 
-	const content = (
-		<div className={cn(
-			'flex flex-col h-full relative',
-			tokens.sidebar.bg,
-			tokens.sidebar.border,
-			!collapsed && 'w-[260px]',
-			collapsed && 'w-[72px]'
-		)}>
+	const sidebarContent = (
+		<div
+			className="flex flex-col h-full"
+			style={{
+				backgroundColor: 'var(--color-sidebar-bg)',
+				borderRight: '1px solid var(--color-sidebar-border)',
+			}}
+		>
 			{/* Logo */}
-			<div className={cn('flex items-center h-16 px-4 border-b', tokens.sidebar.border)}>
+			<div
+				className="flex items-center h-16 px-4 shrink-0"
+				style={{ borderBottom: '1px solid var(--color-sidebar-border)' }}
+			>
 				<div className="flex items-center gap-3 min-w-0">
-					<div className="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-500 to-violet-500 flex items-center justify-center flex-shrink-0 shadow-lg shadow-blue-500/20">
-						<Sparkles className="w-5 h-5 text-white" />
+					<div
+						className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 shadow-lg"
+						style={{ background: 'var(--color-sidebar-logo-bg)' }}
+					>
+						<Sparkles className="w-5 h-5" style={{ color: 'var(--color-sidebar-logo-icon)' }} />
 					</div>
 					<AnimatePresence>
-						{!collapsed && (
+						{isOpen && (
 							<motion.div
 								initial={{ opacity: 0, width: 0 }}
 								animate={{ opacity: 1, width: 'auto' }}
@@ -55,8 +56,18 @@ export function Sidebar() {
 								transition={{ duration: 0.2 }}
 								className="overflow-hidden"
 							>
-								<p className={cn('font-bold text-lg tracking-tight', tokens.sidebar.logoText)}>{appConfig.name}</p>
-								<p className={cn('text-[10px] -mt-0.5 tracking-wider uppercase', tokens.sidebar.logoSubtext)}>{appConfig.fullName.split(' ').slice(1).join(' ')}</p>
+								<p
+									className="font-bold text-lg tracking-tight"
+									style={{ color: 'var(--color-sidebar-logo-text)' }}
+								>
+									{appConfig.name}
+								</p>
+								<p
+									className="text-[10px] -mt-0.5 tracking-wider uppercase"
+									style={{ color: 'var(--color-sidebar-text)' }}
+								>
+									{appConfig.fullName.split(' ').slice(1).join(' ')}
+								</p>
 							</motion.div>
 						)}
 					</AnimatePresence>
@@ -68,12 +79,13 @@ export function Sidebar() {
 				{navItems.map(group => (
 					<div key={group.group}>
 						<AnimatePresence>
-							{!collapsed && (
+							{isOpen && (
 								<motion.p
 									initial={{ opacity: 0 }}
 									animate={{ opacity: 1 }}
 									exit={{ opacity: 0 }}
-									className={cn('text-[10px] font-semibold uppercase tracking-widest px-3 mb-2', tokens.sidebar.groupLabel)}
+									className="text-[10px] font-semibold uppercase tracking-widest px-3 mb-2"
+									style={{ color: 'var(--color-sidebar-text)' }}
 								>
 									{group.group}
 								</motion.p>
@@ -86,18 +98,25 @@ export function Sidebar() {
 									<NavLink
 										key={item.path}
 										to={item.path}
-										onClick={() => isMobile && setMobileOpen(false)}
-										className={cn(
-											'flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all duration-150 relative',
-											isActive ? tokens.sidebar.bgActive : tokens.sidebar.bgHover,
-											isActive ? tokens.sidebar.textActive : tokens.sidebar.text
-										)}
+										onClick={closeMobile}
+										className="flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all duration-150 relative"
+										style={{
+											backgroundColor: isActive
+												? 'var(--color-sidebar-bg-active)'
+												: 'var(--color-sidebar-bg-hover)',
+											color: isActive
+												? 'var(--color-sidebar-text-active)'
+												: 'var(--color-sidebar-text)',
+										}}
 									>
-										<span className={cn(isActive ? tokens.sidebar.iconActive : tokens.sidebar.icon, 'flex-shrink-0')}>
+										<span
+											className="shrink-0"
+											style={{ color: isActive ? 'var(--color-sidebar-icon-active)' : 'var(--color-sidebar-text)' }}
+										>
 											{iconMap[item.icon]}
 										</span>
 										<AnimatePresence>
-											{!collapsed && (
+											{isOpen && (
 												<motion.span
 													initial={{ opacity: 0, width: 0 }}
 													animate={{ opacity: 1, width: 'auto' }}
@@ -110,12 +129,16 @@ export function Sidebar() {
 											)}
 										</AnimatePresence>
 										<AnimatePresence>
-											{!collapsed && item.badge && (
+											{isOpen && item.badge && (
 												<motion.span
 													initial={{ opacity: 0, scale: 0.8 }}
 													animate={{ opacity: 1, scale: 1 }}
 													exit={{ opacity: 0, scale: 0.8 }}
-													className={cn('ml-auto text-[10px] font-semibold px-1.5 py-0.5 rounded-full', tokens.sidebar.badge)}
+													className="ml-auto text-[10px] font-semibold px-1.5 py-0.5 rounded-full"
+													style={{
+														backgroundColor: 'var(--color-sidebar-badge-bg)',
+														color: 'var(--color-sidebar-badge-text)',
+													}}
 												>
 													{item.badge}
 												</motion.span>
@@ -124,7 +147,8 @@ export function Sidebar() {
 										{isActive && (
 											<motion.div
 												layoutId="activeSidebarIndicator"
-												className={cn('absolute left-0 top-1/2 -translate-y-1/2 w-[3px] h-5 rounded-full', tokens.sidebar.activeIndicator)}
+												className="absolute left-0 top-1/2 -translate-y-1/2 w-0.75 h-5 rounded-full"
+												style={{ backgroundColor: 'var(--color-primary)' }}
 												transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
 											/>
 										)}
@@ -134,90 +158,121 @@ export function Sidebar() {
 						</div>
 					</div>
 				))}
-			</nav>
 
-			{/* User */}
-			<div className={cn('p-3 border-t', tokens.sidebar.border)}>
-				<div className={cn(
-					'flex items-center gap-3 px-3 py-2.5 rounded-xl',
-					'hover:bg-white/[0.06] transition-colors cursor-pointer'
-				)}>
-					<Avatar name="Admin User" avatar="AU" color="#3b82f6" size="sm" />
+				{/* User */}
+				<div>
 					<AnimatePresence>
-						{!collapsed && (
-							<motion.div
-								initial={{ opacity: 0, width: 0 }}
-								animate={{ opacity: 1, width: 'auto' }}
-								exit={{ opacity: 0, width: 0 }}
-								transition={{ duration: 0.2 }}
-								className="overflow-hidden"
+						{isOpen && (
+							<motion.p
+								initial={{ opacity: 0 }}
+								animate={{ opacity: 1 }}
+								exit={{ opacity: 0 }}
+								className="text-[10px] font-semibold uppercase tracking-widest px-3 mb-2"
+								style={{ color: 'var(--color-sidebar-text)' }}
 							>
-								<p className={cn('text-sm font-medium truncate', tokens.sidebar.userName)}>Admin User</p>
-								<p className={cn('text-[10px] truncate', tokens.sidebar.userEmail)}>admin@auralis.care</p>
-							</motion.div>
+								Account
+							</motion.p>
 						)}
 					</AnimatePresence>
+					<div className="space-y-0.5">
+						<div
+							className="flex items-center gap-3 px-3 py-2.5 rounded-xl cursor-pointer"
+							style={{ transition: 'background-color 150ms' }}
+							onMouseEnter={e => (e.currentTarget.style.backgroundColor = 'var(--color-sidebar-bg-hover)')}
+							onMouseLeave={e => (e.currentTarget.style.backgroundColor = 'transparent')}
+						>
+							<Avatar name="Admin User" avatar="AU" color="#3b82f6" size="sm" />
+							<AnimatePresence>
+								{isOpen && (
+									<motion.div
+										initial={{ opacity: 0, width: 0 }}
+										animate={{ opacity: 1, width: 'auto' }}
+										exit={{ opacity: 0, width: 0 }}
+										transition={{ duration: 0.2 }}
+										className="overflow-hidden"
+									>
+										<p className="text-sm font-medium truncate" style={{ color: 'var(--color-sidebar-text)' }}>
+											Admin User
+										</p>
+										<p className="text-[10px] truncate" style={{ color: 'var(--color-sidebar-text)' }}>
+											admin@auralis.care
+										</p>
+									</motion.div>
+								)}
+							</AnimatePresence>
+						</div>
+					</div>
 				</div>
-			</div>
+			</nav>
 
-			{/* Collapse button */}
+			{/* Collapse toggle */}
 			{!isMobile && (
-				<button
-					onClick={() => setCollapsed(!collapsed)}
-					className={cn(
-						'absolute -right-3 top-[72px] z-10',
-						'w-6 h-6 rounded-full flex items-center justify-center shadow-lg',
-						tokens.sidebar.collapseBtn
-					)}
+				<div
+					className="px-3 py-2 shrink-0"
+					style={{ borderTop: '1px solid var(--color-sidebar-border)' }}
 				>
-					{collapsed ? <ChevronRight className="w-3 h-3" /> : <ChevronLeft className="w-3 h-3" />}
-				</button>
+					<button
+						onClick={toggle}
+						className="flex items-center justify-center w-full h-9 rounded-xl transition-colors duration-200"
+						style={{
+							backgroundColor: isOpen ? 'transparent' : 'var(--color-sidebar-bg-hover)',
+							color: 'var(--color-sidebar-text)',
+						}}
+					>
+						{isOpen ? <ChevronLeft className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}
+					</button>
+				</div>
 			)}
 		</div>
 	)
 
-	if (isMobile) {
-		return (
-			<>
-				{/* Mobile overlay */}
-				<AnimatePresence>
-					{mobileOpen && (
+	return (
+		<>
+			{/* Desktop sidebar */}
+			<aside
+				className="hidden lg:flex flex-col h-screen sticky top-0 transition-all duration-300 shrink-0"
+				style={{ width: isOpen ? 260 : 72 }}
+			>
+				{sidebarContent}
+			</aside>
+
+			{/* Mobile sidebar */}
+			<AnimatePresence>
+				{isMobileOpen && (
+					<>
 						<motion.div
 							initial={{ opacity: 0 }}
 							animate={{ opacity: 1 }}
 							exit={{ opacity: 0 }}
-							className="fixed inset-0 z-40 bg-black/50 backdrop-blur-sm md:hidden"
-							onClick={() => setMobileOpen(false)}
+							className="fixed inset-0 z-40 lg:hidden"
+							style={{ backgroundColor: 'var(--color-overlay)' }}
+							onClick={closeMobile}
 						/>
-					)}
-				</AnimatePresence>
-				<AnimatePresence>
-					{mobileOpen && (
-						<motion.div
+						<motion.aside
 							initial={{ x: -280 }}
 							animate={{ x: 0 }}
 							exit={{ x: -280 }}
-							transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-							className="fixed left-0 top-0 bottom-0 z-50 w-[260px]"
+							transition={{ type: 'spring', damping: 30, stiffness: 300 }}
+							className="fixed left-0 top-0 bottom-0 z-50 lg:hidden"
+							style={{ width: 260 }}
 						>
-							{content}
-						</motion.div>
-					)}
-				</AnimatePresence>
-			</>
-		)
-	}
-
-	return <div className="w-[260px] flex-shrink-0">{content}</div>
+							{sidebarContent}
+						</motion.aside>
+					</>
+				)}
+			</AnimatePresence>
+		</>
+	)
 }
 
 export function MobileMenuButton() {
-	const { setMobileOpen, isMobile } = useSidebar()
+	const { toggleMobile, isMobile } = useSidebar()
 	if (!isMobile) return null
 	return (
 		<button
-			onClick={() => setMobileOpen(true)}
-			className="p-2 rounded-lg hover:bg-slate-100 text-slate-500"
+			onClick={toggleMobile}
+			className="p-2 rounded-lg"
+			style={{ color: 'var(--color-text-muted)' }}
 		>
 			<Menu className="w-5 h-5" />
 		</button>

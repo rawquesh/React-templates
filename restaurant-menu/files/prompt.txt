@@ -1,0 +1,673 @@
+You are a senior frontend product engineer and elite UI system designer.
+
+Build a complete, production-quality, UI-only Restaurant QR Menu + Table Orders Admin inside the restaurant-menu folder, which already contains an empty ReactJS + Vite project.
+
+Important:
+- Build the full frontend only, with mock data and realistic UX flows.
+- Do not build a backend.
+- Do not leave placeholders, unfinished sections, generic lorem ipsum, or “coming soon” blocks unless explicitly designed as intentional empty states.
+- Return the implementation directly as real project files.
+- You may install any npm packages needed to make the UI feel premium, modern, animated, and marketplace-ready.
+- The final result must look like a polished premium product that could be sold on CodeCanyon.
+
+PROJECT GOAL
+Create a beautiful admin/dashboard web app for restaurants, cafes, cloud kitchens, lounges, and hospitality businesses to manage:
+- QR menus
+- categories
+- menu items
+- table orders
+- dine-in order flow
+- kitchen statuses
+- staff / waiters
+- branches
+- payments
+- analytics
+- promotions
+- announcements
+- settings
+
+This is UI only, so use local mock data, fake charts, local state, and simulated activity. The app should feel realistic and complete even without backend integration.
+
+CORE REQUIREMENTS
+1. Add a fake authentication flow:
+- Initial route must be /login
+- Create a premium fake login page
+- On clicking “Sign In”, navigate to the main dashboard shell
+- No real auth required
+- Keep login state in frontend only
+- Include email + password fields, remember me checkbox, forgot password link UI, social sign-in buttons UI, and a beautiful side panel/branding area
+- The login screen must feel premium and screenshot-worthy, not generic
+
+2. Add 3 complete themes with a switcher in the top-right of the app header:
+- Theme 1: light sidebar + light pages
+- Theme 2: dark sidebar + white pages (default)
+- Theme 3: complete dark theme
+
+
+3. Theme switching implementation note — this is critical:
+- Use CSS class-based theme switching only
+- Use classes such as .theme-theme1, .theme-theme2, .theme-theme3 on the root app element
+- Define ALL colors as CSS variables inside those theme classes
+- No Tailwind dark: variants at all
+- This is the correct Tailwind v4 approach for this project
+- Tailwind utilities should reference CSS variables, not separate dark: class strategies
+- Theme transitions should feel smooth and premium
+
+4. Add a theme switch toggle/dropdown in the top-right:
+- clearly visible
+- beautifully styled
+- animated transition between themes
+- theme choice should apply across all screens
+- use frontend state only
+- no localStorage required unless you choose to add it safely
+- make the transition feel premium and smooth
+
+5. The whole UI must have:
+- glassy modern look
+- cool animations
+- layered depth
+- soft blur panels
+- premium micro-interactions
+- great responsiveness
+- refined visual hierarchy
+
+TECH STACK
+Use:
+- ReactJS
+- Vite
+- Tailwind CSS
+- TypeScript if helpful, otherwise clean JavaScript is fine
+- Framer Motion for animations
+- lucide-react for icons
+- Recharts or another polished chart library
+- clsx and tailwind-merge if useful
+- Radix UI / Headless UI / shadcn-style architecture if helpful
+- React Router for routing
+- TanStack Table if useful
+- React Hook Form and Zod if useful
+- any other high-quality libraries that improve the result
+
+TAILWIND + THEME SYSTEM REQUIREMENT
+This requirement is mandatory and should be followed exactly:
+
+CSS class-based theme switching (.theme-theme1, .theme-theme2, .theme-theme3) with all colors as CSS variables.
+No Tailwind dark: variants at all.
+This is the correct Tailwind v4 approach.
+
+Implementation expectations:
+- Define semantic CSS variables such as --bg, --bg-elevated, --card, --glass, --sidebar, --sidebar-elevated, --text, --text-muted, --border, --primary, --primary-foreground, --success, --warning, --danger, --ring, --chart-1, --chart-2, etc.
+- Apply one theme class to the root wrapper
+- All Tailwind classes should consume those CSS variables through arbitrary values or token mapping
+- Do not build a parallel dark mode system using dark:
+- Do not mix theme systems
+- Keep theming centralized and buyer-friendly
+
+DESIGN DIRECTION
+The design should be:
+- glassy
+- modern
+- premium
+- elegant
+- immersive
+- polished
+- operationally useful
+- screenshot-friendly
+- suitable for CodeCanyon
+
+Visual inspiration direction:
+- premium hospitality dashboard
+- modern restaurant operations software
+- refined POS-adjacent admin
+- upscale but practical
+- more premium than a generic food admin template
+
+VISUAL STYLE
+Use:
+- translucent cards
+- soft backdrop blur
+- subtle gradient accents used sparingly
+- layered surfaces
+- soft shadows
+- thin elegant borders
+- refined spacing rhythm
+- polished forms and tables
+- premium data panels
+- delightful but restrained motion
+
+Do NOT make it:
+- overly playful
+- cartoon food app style
+- neon cyberpunk
+- generic Tailwind blocks
+- too dark and unreadable
+- too colorful and noisy
+- empty and flat
+
+COLOR SYSTEM
+Create a full tokenized theme system.
+
+Theme 1: Light Sidebar + Light Pages
+- sidebar: soft tinted light panel
+- pages: off-white / white glass surfaces
+- primary accent: refined blue
+- supporting accents: emerald, amber, rose, cyan only if used carefully
+
+Theme 2: Dark Sidebar + White Pages
+- sidebar: rich dark charcoal / espresso / navy-tinted tone
+- pages: crisp white / light neutral
+- create strong contrast between navigation and content area
+- primary accent remains blue
+- content area should still feel premium and glassy
+
+Theme 3: Complete Dark Theme
+- sidebar: dark
+- pages: dark
+- cards: layered dark glass
+- text contrast must remain excellent
+- accents should stay tasteful, not glowing or neon
+
+Across all themes define tokens for:
+- app background
+- page background
+- sidebar background
+- sidebar active item
+- card backgrounds
+- glass overlay
+- borders
+- dividers
+- text primary / secondary / muted
+- input backgrounds
+- hover states
+- focus rings
+- chart colors
+- button colors
+- success / warning / danger / info states
+- table row hover
+- order status chips
+- kitchen status colors
+
+TYPOGRAPHY RULES
+This is a dashboard/admin product, so keep typography compact and disciplined:
+- page title strong but not oversized
+- section headings smaller than page title
+- body copy easy to scan
+- small labels crisp and readable
+- prices, order counts, and KPI stats should use tabular numerals where appropriate
+- avoid giant landing-page typography inside the app
+- login page can be slightly more expressive, but still premium and restrained
+
+APP STRUCTURE
+Build this as a real application shell:
+- full-height layout
+- left sidebar navigation
+- top header
+- main scrollable content region
+- responsive behavior for desktop, tablet, and mobile
+- mobile drawer sidebar
+- tablet collapsed sidebar
+- desktop full sidebar
+
+Use proper route-based structure with React Router:
+- /login
+- /dashboard
+- /menu
+- /categories
+- /orders
+- /tables
+- /kitchen
+- /staff
+- /promotions
+- /payments
+- /reports
+- /branches
+- /announcements
+- /settings
+
+AUTH FLOW
+- App starts on /login
+- Clicking Sign In routes to /dashboard
+- Create fake route protection UI behavior if you want, but keep it frontend only
+- Add logout action in profile menu that returns to /login
+- Provide smooth page transition between login and dashboard
+
+LOGIN PAGE DESIGN
+Create a visually impressive fake login page with:
+- split layout or highly polished centered layout
+- custom logo
+- product/app name (choose a premium name such as ServaTable, MenuVista, DineFlow Admin, QRDish Pro, Platera Desk, TableMint, or another strong name)
+- short marketing tagline
+- premium sign-in card
+- email field
+- password field
+- remember me
+- forgot password link
+- sign in button
+- social login buttons UI
+- subtle restaurant operations stat block or side branding panel
+- decorative glassy background elements
+- tasteful motion on load
+- responsive mobile version
+
+TOP HEADER
+Include:
+- page title
+- contextual subtitle or breadcrumb
+- search field
+- notifications button
+- quick add action
+- top-right theme switcher
+- profile avatar dropdown
+- optional branch/date/status filters where relevant
+
+Theme switcher requirements:
+- place in top-right
+- allow switching all 3 themes
+- make it look premium, like a compact segmented control or dropdown pill
+- animate active state indicator
+- animate theme surface/color transitions
+- make it screenshot-worthy
+
+SIDEBAR
+Design a premium sidebar with:
+- custom SVG logo mark
+- app/workspace name
+- nav groups
+- icons + labels
+- active state
+- hover animation
+- collapse behavior
+- profile section at bottom
+
+For theme 2 and theme 3, the sidebar should feel especially strong and visually premium.
+
+MAIN PAGES / MODULES
+
+1. Dashboard
+Include:
+- today’s orders
+- active tables
+- live kitchen tickets
+- average order value
+- total sales
+- pending bills
+- busiest hour
+- completion rate
+- charts for order trends, sales trends, top categories, payment mix
+- live order activity feed
+- busy tables panel
+- kitchen alerts
+- low-stock or unavailable menu notices
+- quick actions
+
+2. Menu
+Create a premium menu management UI with:
+- category tabs/filters
+- menu item cards and table/list modes
+- item image placeholders/cards
+- price
+- tags
+- dietary indicators
+- availability status
+- bestseller markers
+- add/edit item modal UI
+- option groups / addons UI
+- preview card showing how item appears in QR menu
+
+3. Categories
+Include:
+- category cards
+- sort/order UI
+- visibility toggles
+- item counts
+- category color/icon marker
+- add/edit category modal
+- drag-style visual language if useful
+
+4. Orders
+Create a strong table orders management screen with:
+- order table
+- filters by status, branch, waiter, payment status, table, date
+- search
+- order detail drawer/modal
+- order timeline
+- line items
+- bill summary
+- payment status chip
+- order source badges such as QR, Waiter, Counter
+- action menu UI for confirm / preparing / served / completed / cancelled
+
+5. Tables
+Create a table management screen with:
+- floor/table cards or grid
+- occupied / reserved / available / cleaning states
+- seat capacity
+- active bill status
+- server assigned
+- visual table layout blocks
+- booking/reservation indicators
+- quick actions for opening/closing tables
+- table detail drawer/modal
+
+6. Kitchen
+Create a kitchen display / order operations screen with:
+- kitchen ticket cards
+- statuses like New, Preparing, Ready, Served
+- priority markers
+- ticket timer
+- station grouping if useful
+- queue columns or kanban style
+- prep load summary
+- kitchen alerts
+- visual urgency handling
+
+7. Staff
+Include:
+- staff cards
+- roles like Waiter, Cashier, Kitchen Staff, Manager
+- shift indicators
+- assigned tables
+- performance widgets
+- status badges
+- profile/detail modal
+
+8. Promotions
+Include:
+- coupon/promo cards
+- active / expired / scheduled states
+- target audience tags
+- promotion performance mini stats
+- create/edit promotion modal
+- featured banner preview for QR menu
+
+9. Payments
+Include:
+- revenue cards
+- transaction table
+- payment method split
+- pending settlements
+- refunded transactions UI
+- receipt/invoice preview card
+- transaction details modal
+- filters by branch, date, method, status
+
+10. Reports
+Include:
+- sales trend
+- order trend
+- item popularity
+- top-selling dishes
+- branch performance
+- table turnover
+- cancellation rate
+- payment method usage
+- export buttons/cards UI
+
+11. Branches
+Include:
+- branch cards
+- revenue
+- order volume
+- staff count
+- table count
+- branch manager info
+- operating hours
+- branch comparison widgets
+- map/location placeholder card UI
+
+12. Announcements
+Include:
+- pinned notices
+- categories
+- scheduled / published / draft states
+- composer modal UI
+- audience tags like all staff, kitchen team, branch specific
+
+13. Settings
+Include sections/tabs such as:
+- General
+- Brand Profile
+- Branches
+- Order Rules
+- QR Menu Settings
+- Taxes & Billing
+- Notifications
+- Team & Roles
+- Appearance
+- Integrations
+
+QR MENU PREVIEW TOUCH
+Because this product is about QR menus too, include some visual QR-menu-related UI:
+- menu preview panel
+- mobile preview card/mock device
+- item card preview
+- category navigation preview
+- QR code placeholder card UI
+- branding/customization preview panel
+
+INDUSTRY FIT
+The app should feel usable for:
+- restaurants
+- cafes
+- bistros
+- lounges
+- cloud kitchens
+
+Design it so it can be rebranded easily for different food/hospitality businesses.
+
+COMPONENT SYSTEM
+Build a reusable premium UI system with:
+- buttons
+- icon buttons
+- inputs
+- selects
+- combobox/search
+- tabs
+- pills/badges
+- cards
+- tables
+- modal/dialogs
+- drawers/sheets
+- dropdowns
+- tooltips
+- avatars
+- progress bars
+- skeleton loaders
+- toasts
+- stats cards
+- chart containers
+- segmented controls
+- empty states
+- filters
+- status chips
+- ticket cards
+- QR preview blocks
+
+All components must feel part of the same visual system.
+
+ANIMATION DIRECTION
+Use animation generously but tastefully.
+
+Use Framer Motion for:
+- login page entrance
+- route/page transitions
+- sidebar expand/collapse
+- theme switch transitions
+- KPI card reveals
+- modal/drawer animations
+- hover microinteractions
+- order status transitions
+- list stagger reveals
+- notification dropdown
+- profile menu
+- chart container reveals
+- skeleton-to-content transitions
+- kitchen ticket state emphasis
+
+Animation style should be:
+- smooth
+- premium
+- elegant
+- slightly springy
+- not cartoonish
+- not slow
+- not distracting
+
+Include:
+- hover lift on clickable cards/buttons
+- subtle scale/fade transitions
+- animated active nav indicators
+- animated theme toggle state
+- shimmer skeletons
+- tasteful blur transitions
+- nice loading choreography
+
+Respect reduced motion preferences where practical.
+
+MOCK DATA
+Create realistic mock data for:
+- menu items
+- categories
+- orders
+- tables
+- staff
+- payments
+- branches
+- promotions
+- announcements
+- activity feed
+- reports
+- kitchen tickets
+
+Use believable names, dishes, timings, statuses, prices, payment values, branches, and operational labels.
+Seed enough data to make the product feel rich and ready for screenshots.
+
+SAMPLE DATA FLAVOR
+Use examples such as:
+- categories: Starters, Mains, Pizza, Burgers, Beverages, Desserts, Chef Specials
+- items: Truffle Pasta, Smoky BBQ Burger, Margherita Pizza, Citrus Cooler, Grilled Herb Chicken, Tiramisu, Paneer Steak Bowl
+- statuses: New, Preparing, Ready, Served, Completed, Cancelled
+- payment methods: Cash, Card, UPI, Wallet
+- order sources: QR, Waiter, Counter
+- branches: City Center, Riverside Bistro, Urban Table House, Midtown Kitchen
+
+UX QUALITY BAR
+This must feel like a premium purchased product, not a rough demo.
+
+That means:
+- every page must look complete
+- all views should have realistic structure
+- include polished empty states
+- include loading states
+- include responsive mobile-friendly layouts
+- include high-quality tables and cards
+- include good spacing and hierarchy
+- include believable avatars and labels
+- include polished filters and action bars
+- include thoughtful detail panels
+
+CODE QUALITY
+Use a clean, scalable folder structure, for example:
+- components
+- layouts
+- pages
+- routes
+- data
+- hooks
+- utils
+- lib
+- theme
+- assets
+
+Keep code modular and reusable.
+Avoid giant files.
+Create shared patterns for dashboard sections, cards, tables, status chips, dialogs, and detail drawers.
+
+BUYER-FRIENDLY STRUCTURE
+Make it easy for a buyer to customize:
+- centralized theme config
+- centralized app branding config
+- easy nav config
+- easy mock data editing
+- reusable visual tokens
+- clean route definitions
+
+Add a clear config file for:
+- product name
+- logo text
+- theme definitions
+- nav labels
+- branch defaults
+- order statuses
+- menu/category labels
+
+SCREENSHOT OPTIMIZATION
+This product is intended for CodeCanyon sale.
+
+Optimize the UI for:
+- attractive dashboard screenshots
+- strong login screen screenshot
+- beautiful theme variations
+- polished charts/tables/cards
+- impressive order and kitchen screens
+- QR menu preview visuals
+- high first-impression value
+
+IMPORTANT VISUAL GUARDRAILS
+Do NOT produce:
+- generic admin template aesthetics
+- default Tailwind blocks with no polish
+- clashing colors
+- heavy neon gradients
+- cheesy food app visuals
+- giant white empty gaps
+- inconsistent shadows, borders, radii, or spacing
+- mixed theme strategies
+- any Tailwind dark: usage
+
+Instead produce:
+- refined premium dashboard UI
+- glassy modern surfaces
+- cool but elegant motion
+- premium login screen
+- beautiful 3-theme system
+- practical and believable restaurant workflows
+- compact, professional, sellable layout
+- centralized CSS-variable theme architecture
+
+DELIVERABLE EXPECTATIONS
+The final output must include:
+- fully working frontend app
+- fake login page at /login
+- route to dashboard after sign in
+- logout back to /login
+- 3 working themes with top-right switcher
+- CSS class-based theme system using CSS variables
+- no Tailwind dark: variants anywhere
+- fully routed pages
+- reusable component system
+- glassy premium visual design
+- motion-rich microinteractions
+- responsive layouts
+- realistic mock data
+- install/run-ready code
+
+SETUP EXPECTATIONS
+You may:
+- install dependencies
+- configure Tailwind properly
+- add fonts
+- add animation libraries
+- add chart libraries
+- add UI primitives
+- add utility packages
+- do whatever is needed to make this genuinely premium
+
+Do not ask me for permission first. Just implement.
+
+FINAL OUTPUT MODE
+Return implementation directly, file by file.
+Create all necessary files.
+Do not give long explanations.
+Do not stop halfway.
+Do not just describe the approach.
+Actually build the full UI package.

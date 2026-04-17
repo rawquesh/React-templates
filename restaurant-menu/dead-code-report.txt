@@ -1,0 +1,31 @@
+[93m[4mUnused files[24m[39m (2)
+src/components/ui/EmptyState.tsx
+src/components/ui/Skeleton.tsx  
+[93m[4mUnused dependencies[24m[39m (8)
+@radix-ui/react-checkbox   package.json:13:4
+@radix-ui/react-label      package.json:16:4
+@radix-ui/react-separator  package.json:20:4
+@radix-ui/react-slider     package.json:21:4
+@radix-ui/react-tooltip    package.json:24:4
+date-fns                   package.json:26:4
+react-hook-form            package.json:31:4
+zod                        package.json:35:4
+[93m[4mUnused exports[24m[39m (16)
+THEME_ORDER                  src/theme/themes.ts:38:14           
+CardDescription    function  src/components/ui/Card.tsx:62:17    
+CardContent        function  src/components/ui/Card.tsx:67:17    
+CardFooter         function  src/components/ui/Card.tsx:72:17    
+qrMenuPreview                src/data/mockData.ts:206:14         
+formatNumber       function  src/lib/utils.ts:9:17               
+formatDate         function  src/lib/utils.ts:23:17              
+getRelativeTime    function  src/lib/utils.ts:40:17              
+getInitials        function  src/lib/utils.ts:54:17              
+generateId         function  src/lib/utils.ts:63:17              
+debounce           function  src/lib/utils.ts:92:17              
+clamp              function  src/lib/utils.ts:103:17             
+percentChange      function  src/lib/utils.ts:107:17             
+DEFAULT_BRANCH               src/config/appConfig.ts:107:14      
+DEFAULT_BRANCHES             src/config/appConfig.ts:108:14      
+DropdownMenuLabel  function  src/components/ui/Dropdown.tsx:81:17
+[93m[4mUnused exported types[24m[39m (1)
+ThemeConfig  interface  src/theme/themes.ts:3:18

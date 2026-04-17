@@ -36,12 +36,12 @@ export function ServicesPage() {
 				<div className="relative flex-1 min-w-[200px] max-w-md">
 					<Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
 					<input type="text" placeholder="Search services..." value={search} onChange={e => setSearch(e.target.value)}
-						className="w-full h-10 pl-10 pr-4 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/30" />
+						className="w-full h-10 pl-10 pr-4 rounded-lg border border-default bg-default text-sm placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/30" />
 				</div>
-				<div className="flex gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-lg border border-slate-200 dark:border-slate-700">
+				<div className="flex gap-1 bg-default-tertiary p-1 rounded-lg border border-default">
 					{categories.map(cat => (
 						<button key={cat} onClick={() => setCatFilter(cat)}
-							className={cn('px-3 py-1.5 text-xs font-medium rounded-md transition-all', catFilter === cat ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm' : 'text-slate-500 hover:text-slate-700')}>
+							className={cn('px-3 py-1.5 text-xs font-medium rounded-md transition-all', catFilter === cat ? 'bg-default-tertiary text-default-primary shadow-sm' : 'text-slate-500 hover:text-slate-700')}>
 							{cat}
 						</button>
 					))}
@@ -59,7 +59,7 @@ export function ServicesPage() {
 				].map((s, i) => (
 					<Card key={i} className="p-4">
 						<p className="text-xs font-medium text-slate-500 mb-1">{s.label}</p>
-						<p className="text-2xl font-bold text-slate-900 dark:text-slate-100">{s.value}</p>
+						<p className="text-2xl font-bold text-default-primary">{s.value}</p>
 					</Card>
 				))}
 			</motion.div>
@@ -69,13 +69,13 @@ export function ServicesPage() {
 				{filtered.map((svc, i) => (
 					<motion.div key={svc.id} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.04 }}
 						whileHover={{ y: -3 }}
-						className="rounded-xl border bg-white/90 dark:bg-slate-900/90 border-slate-200/80 dark:border-slate-700/80 shadow-sm transition-all duration-200 cursor-pointer overflow-hidden"
+						className="rounded-xl border bg-surface border-default shadow-sm transition-all duration-200 cursor-pointer overflow-hidden"
 						onClick={() => setSelected(svc)}>
 						<div className="h-1" style={{ background: `linear-gradient(90deg, ${svc.color}, ${svc.color}40)` }} />
 						<div className="p-5">
 							<div className="flex items-start justify-between mb-3">
 								<div className="flex-1">
-									<p className="font-semibold text-slate-900 dark:text-slate-100">{svc.name}</p>
+									<p className="font-semibold text-default-primary">{svc.name}</p>
 									<Badge className="mt-1">{svc.category}</Badge>
 								</div>
 							</div>
@@ -91,13 +91,13 @@ export function ServicesPage() {
 							<div>
 								<div className="flex items-center justify-between mb-1">
 									<span className="text-xs text-slate-400">Popularity</span>
-									<span className="text-xs font-medium text-slate-700 dark:text-slate-300">{svc.popularity}%</span>
+									<span className="text-xs font-medium text-default-secondary">{svc.popularity}%</span>
 								</div>
-								<div className="h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+								<div className="h-1.5 bg-default-tertiary rounded-full overflow-hidden">
 									<div className="h-full rounded-full" style={{ width: `${svc.popularity}%`, backgroundColor: svc.color }} />
 								</div>
 							</div>
-							<div className="flex items-center justify-between mt-3 pt-3 border-t border-slate-100 dark:border-slate-800">
+							<div className="flex items-center justify-between mt-3 pt-3 border-t border-default-subtle">
 								<span className="text-xs text-slate-400">{branchName(svc.branch)}</span>
 								<span className="text-xs text-slate-400">{svc.staff.length} staff</span>
 							</div>
@@ -110,30 +110,30 @@ export function ServicesPage() {
 			<Modal open={!!selected} onOpenChange={() => setSelected(null)} title="Service Details" size="lg">
 				{selected && (
 					<div className="space-y-5 mt-2">
-						<div className="flex items-center gap-4 p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50">
+						<div className="flex items-center gap-4 p-4 rounded-xl bg-default-tertiary">
 							<div className="w-12 h-12 rounded-xl flex items-center justify-center text-white text-lg font-bold" style={{ backgroundColor: selected.color }}>
 								{selected.name.charAt(0)}
 							</div>
 							<div>
-								<p className="text-lg font-semibold text-slate-900 dark:text-slate-100">{selected.name}</p>
+								<p className="text-lg font-semibold text-default-primary">{selected.name}</p>
 								<Badge className="mt-1">{selected.category}</Badge>
 							</div>
 						</div>
-						<p className="text-sm text-slate-600 dark:text-slate-400">{selected.description}</p>
+						<p className="text-sm text-default-secondary">{selected.description}</p>
 						<div className="grid grid-cols-3 gap-3">
-							<div className="text-center p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50">
+							<div className="text-center p-3 rounded-xl bg-default-tertiary">
 								<Clock className="w-4 h-4 mx-auto text-slate-400 mb-1" />
-								<p className="text-lg font-bold text-slate-900 dark:text-slate-100">{selected.duration}</p>
+								<p className="text-lg font-bold text-default-primary">{selected.duration}</p>
 								<p className="text-xs text-slate-400">minutes</p>
 							</div>
-							<div className="text-center p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50">
+							<div className="text-center p-3 rounded-xl bg-default-tertiary">
 								<DollarSign className="w-4 h-4 mx-auto text-slate-400 mb-1" />
-								<p className="text-lg font-bold text-slate-900 dark:text-slate-100">{formatCurrency(selected.price)}</p>
+								<p className="text-lg font-bold text-default-primary">{formatCurrency(selected.price)}</p>
 								<p className="text-xs text-slate-400">price</p>
 							</div>
-							<div className="text-center p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50">
+							<div className="text-center p-3 rounded-xl bg-default-tertiary">
 								<TrendingUp className="w-4 h-4 mx-auto text-slate-400 mb-1" />
-								<p className="text-lg font-bold text-slate-900 dark:text-slate-100">{selected.popularity}%</p>
+								<p className="text-lg font-bold text-default-primary">{selected.popularity}%</p>
 								<p className="text-xs text-slate-400">popularity</p>
 							</div>
 						</div>
@@ -156,7 +156,7 @@ export function ServicesPage() {
 					</div>
 					<Select value="sv1" onValueChange={() => {}} options={categories.slice(1).map(c => ({ value: c, label: c }))} placeholder="Select category" />
 					<Input label="Description" placeholder="Brief service description..." />
-					<div className="flex justify-end gap-3 pt-4 border-t border-slate-100 dark:border-slate-800">
+					<div className="flex justify-end gap-3 pt-4 border-t border-default-subtle">
 						<Button variant="secondary" onClick={() => setShowAdd(false)}>Cancel</Button>
 						<Button onClick={() => setShowAdd(false)}>Add Service</Button>
 					</div>

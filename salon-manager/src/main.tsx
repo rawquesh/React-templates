@@ -4,6 +4,7 @@ import { createRoot } from 'react-dom/client'
 import { RouterProvider } from 'react-router-dom'
 import { router } from './router'
 import { ThemeProvider } from './theme/themeContext'
+import { SidebarProvider } from './hooks/SidebarContext'
 
 const container = document.querySelector('#root')
 if (container) {
@@ -11,7 +12,9 @@ if (container) {
 	root.render(
 		<StrictMode>
 			<ThemeProvider>
-				<RouterProvider router={router} />
+				<SidebarProvider>
+					<RouterProvider router={router} />
+				</SidebarProvider>
 			</ThemeProvider>
 		</StrictMode>
 	)

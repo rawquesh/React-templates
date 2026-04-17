@@ -10,10 +10,10 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const variantStyles = {
 	primary: 'bg-blue-500 hover:bg-blue-600 text-white shadow-lg shadow-blue-500/20',
-	secondary: 'bg-slate-100 hover:bg-slate-200 text-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-200',
-	ghost: 'hover:bg-slate-100 dark:hover:bg-white/10 text-slate-600 dark:text-slate-300',
+	secondary: 'bg-default-tertiary hover:bg-default-secondary text-default-secondary',
+	ghost: 'hover:bg-default-tertiary text-default-secondary',
 	danger: 'bg-red-500 hover:bg-red-600 text-white shadow-lg shadow-red-500/20',
-	outline: 'border border-slate-300 dark:border-slate-600 hover:bg-slate-50 dark:hover:bg-white/5 text-slate-700 dark:text-slate-200',
+	outline: 'border border-default hover:bg-default-tertiary text-default-secondary',
 }
 
 const sizeStyles = {

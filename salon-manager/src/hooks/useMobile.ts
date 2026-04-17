@@ -28,21 +28,3 @@ export function useTablet(breakpoint = 1024) {
 
 	return isTablet
 }
-
-export function useSidebar() {
-	const isMobile = useMobile()
-	const isTablet = useTablet()
-
-	let defaultCollapsed = false
-	if (isMobile) defaultCollapsed = true
-	if (isTablet) defaultCollapsed = true
-
-	const [collapsed, setCollapsed] = useState(defaultCollapsed)
-	const [mobileOpen, setMobileOpen] = useState(false)
-
-	useEffect(() => {
-		setCollapsed(defaultCollapsed)
-	}, [defaultCollapsed])
-
-	return { collapsed, setCollapsed, mobileOpen, setMobileOpen, isMobile, isTablet }
-}

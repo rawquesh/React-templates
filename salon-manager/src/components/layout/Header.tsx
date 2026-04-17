@@ -22,7 +22,7 @@ const themeIcons: Record<string, React.ReactNode> = {
 export function Header() {
 	const location = useLocation()
 	const navigate = useNavigate()
-	const { theme, setTheme, tokens } = useTheme()
+	const { theme, setTheme } = useTheme()
 	const [showTheme, setShowTheme] = useState(false)
 	const [showNotifications, setShowNotifications] = useState(false)
 
@@ -55,12 +55,22 @@ export function Header() {
 	}
 
 	return (
-		<header className={cn('h-16 flex items-center justify-between px-6 border-b relative z-[60]', tokens.header.bg, tokens.header.border)}>
+		<header
+			className="h-16 flex items-center justify-between px-6 border-b relative z-60"
+			style={{
+				backgroundColor: 'var(--color-bg-glass)',
+				borderColor: 'var(--color-border)',
+			}}
+		>
 			{/* Left: Page title */}
 			<div className="flex items-center gap-4">
 				<div>
-					<h1 className={cn('text-base font-semibold', tokens.header.text)}>{pageInfo.title}</h1>
-					<p className={cn('text-xs', tokens.header.textMuted)}>{pageInfo.subtitle}</p>
+					<h1 className="text-base font-semibold" style={{ color: 'var(--color-text-primary)' }}>
+						{pageInfo.title}
+					</h1>
+					<p className="text-xs" style={{ color: 'var(--color-text-muted)' }}>
+						{pageInfo.subtitle}
+					</p>
 				</div>
 			</div>
 
@@ -68,7 +78,10 @@ export function Header() {
 			<div className="flex items-center gap-2">
 				{/* Search */}
 				<div className="relative hidden md:block">
-					<Search className={cn('w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none', tokens.header.textMuted)} />
+					<Search
+						className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+						style={{ color: 'var(--color-text-muted)' }}
+					/>
 					<input
 						type="text"
 						placeholder="Search..."
@@ -77,10 +90,12 @@ export function Header() {
 							'placeholder:text-slate-400',
 							'focus:outline-none focus:ring-2 focus:ring-blue-500/30',
 							'transition-all duration-150 shadow-sm',
-							tokens.main.inputBg,
-							tokens.main.inputBorder,
-							'focus:border-blue-500',
 						)}
+						style={{
+							backgroundColor: 'var(--color-input-bg)',
+							borderColor: 'var(--color-input-border)',
+							color: 'var(--color-text-primary)',
+						}}
 					/>
 				</div>
 
@@ -88,20 +103,20 @@ export function Header() {
 				<div className="relative">
 					<button
 						onClick={() => setShowTheme(!showTheme)}
-						className={cn(
-							'h-9 flex items-center gap-1.5 px-2.5 rounded-lg transition-all duration-150',
-							'shadow-sm',
-							tokens.main.inputBg,
-							tokens.main.inputBorder,
-						)}
+						className="h-9 flex items-center gap-1.5 px-2.5 rounded-lg transition-all duration-150 shadow-sm"
+						style={{
+							backgroundColor: 'var(--color-input-bg)',
+							borderColor: 'var(--color-input-border)',
+							color: 'var(--color-text-muted)',
+						}}
 					>
-						<span className={tokens.header.textMuted}>
+						<span>
 							{themeIcons[themeMeta[theme].icon]}
 						</span>
-						<span className={cn('text-xs font-medium hidden lg:inline', tokens.header.text)}>
+						<span className="text-xs font-medium hidden lg:inline" style={{ color: 'var(--color-text-primary)' }}>
 							{themeMeta[theme].label}
 						</span>
-						<ChevronDown className={tokens.header.textMuted} style={{ width: 12, height: 12 }} />
+						<ChevronDown style={{ width: 12, height: 12, color: 'var(--color-text-muted)' }} />
 					</button>
 
 					<AnimatePresence>
@@ -115,11 +130,13 @@ export function Header() {
 									transition={{ duration: 0.15 }}
 									className={cn(
 										'absolute right-0 top-full mt-2 z-50 w-52 rounded-xl border p-1 shadow-xl',
-										'bg-white dark:bg-slate-900',
-										'border-slate-200 dark:border-slate-700'
+										'bg-surface',
+										'border-default'
 									)}
 								>
-									<p className="text-[10px] font-semibold uppercase tracking-widest text-slate-400 px-3 pt-2 pb-1">Appearance</p>
+									<p className="text-[10px] font-semibold uppercase tracking-widest text-default-muted px-3 pt-2 pb-1">
+										Appearance
+									</p>
 									{(Object.keys(themeMeta) as ThemeMode[]).map(key => {
 										const meta = themeMeta[key]
 										return (
@@ -129,11 +146,11 @@ export function Header() {
 												className={cn(
 													'w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-left transition-colors',
 													theme === key
-														? 'bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400'
-														: 'text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800'
+														? 'bg-blue-50 text-blue-600'
+														: 'text-default-primary hover:bg-default-tertiary'
 												)}
 											>
-												<span className="w-7 h-7 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-500">
+												<span className="w-7 h-7 rounded-lg bg-slate-100 flex items-center justify-center text-slate-500">
 													{themeIcons[meta.icon]}
 												</span>
 												<div>
@@ -143,7 +160,8 @@ export function Header() {
 												{theme === key && (
 													<motion.div
 														layoutId="themeActive"
-														className="ml-auto w-1.5 h-1.5 rounded-full bg-blue-500"
+														className="ml-auto w-1.5 h-1.5 rounded-full"
+														style={{ backgroundColor: 'var(--color-primary)' }}
 													/>
 												)}
 											</button>
@@ -159,15 +177,15 @@ export function Header() {
 				<div className="relative">
 					<button
 						onClick={() => setShowNotifications(!showNotifications)}
-						className={cn(
-							'relative h-9 w-9 rounded-lg flex items-center justify-center transition-colors',
-							'hover:bg-slate-100 dark:hover:bg-slate-800',
-							tokens.header.textMuted
-						)}
+						className="relative h-9 w-9 rounded-lg flex items-center justify-center transition-colors hover:bg-default-tertiary"
+						style={{ color: 'var(--color-text-muted)' }}
 					>
 						<Bell className="w-4.5 h-4.5" />
 						{unreadCount > 0 && (
-							<span className="absolute top-1 right-1 w-4 h-4 rounded-full bg-red-500 text-[9px] font-bold text-white flex items-center justify-center">
+							<span
+								className="absolute top-1 right-1 w-4 h-4 rounded-full text-[9px] font-bold flex items-center justify-center"
+								style={{ backgroundColor: 'var(--color-primary)', color: 'var(--color-sidebar-logo-text)' }}
+							>
 								{unreadCount}
 							</span>
 						)}
@@ -184,36 +202,56 @@ export function Header() {
 									transition={{ duration: 0.15 }}
 									className={cn(
 										'absolute right-0 top-full mt-2 z-50 w-80 rounded-xl border shadow-xl',
-										'bg-white dark:bg-slate-900',
-										'border-slate-200 dark:border-slate-700'
+										'bg-surface',
+										'border-default'
 									)}
 								>
-									<div className={cn('flex items-center justify-between px-4 py-3 border-b', tokens.main.divider)}>
-										<p className={cn('text-sm font-semibold', tokens.main.text)}>Notifications</p>
-										<button onClick={() => setShowNotifications(false)} className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-300">
+									<div
+										className="flex items-center justify-between px-4 py-3 border-b"
+										style={{ borderColor: 'var(--color-border)' }}
+									>
+										<p className="text-sm font-semibold" style={{ color: 'var(--color-text-primary)' }}>
+											Notifications
+										</p>
+										<button
+											onClick={() => setShowNotifications(false)}
+											className="text-default-muted hover:text-default-secondary"
+										>
 											<X className="w-4 h-4" />
 										</button>
 									</div>
 									<div className="max-h-80 overflow-y-auto">
 										{notifications.map(n => (
-											<div key={n.id} className={cn(
-												'flex items-start gap-3 px-4 py-3 border-b border-slate-50 dark:border-slate-800/60 last:border-0',
-												'hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors cursor-pointer'
-											)}>
-												<div className={cn(
-													'w-2 h-2 rounded-full mt-1.5 flex-shrink-0',
-													n.unread ? 'bg-blue-500' : 'bg-slate-300 dark:bg-slate-600'
-												)} />
+											<div
+												key={n.id}
+												className="flex items-start gap-3 px-4 py-3 border-b last:border-0 hover:bg-default-tertiary transition-colors cursor-pointer"
+												style={{ borderColor: 'var(--color-border-subtle)' }}
+											>
+												<div
+													className="w-2 h-2 rounded-full mt-1.5 shrink-0"
+													style={{ backgroundColor: n.unread ? 'var(--color-primary)' : 'var(--color-border)' }}
+												/>
 												<div>
-													<p className={cn('text-sm font-medium', tokens.main.text)}>{n.title}</p>
-													<p className={cn('text-xs mt-0.5', tokens.main.textMuted)}>{n.message}</p>
-													<p className={cn('text-[10px] mt-1', tokens.main.textSubtle)}>{n.time}</p>
+													<p className="text-sm font-medium" style={{ color: 'var(--color-text-primary)' }}>
+														{n.title}
+													</p>
+													<p className="text-xs mt-0.5" style={{ color: 'var(--color-text-muted)' }}>
+														{n.message}
+													</p>
+													<p className="text-[10px] mt-1" style={{ color: 'var(--color-text-muted)' }}>
+														{n.time}
+													</p>
 												</div>
 											</div>
 										))}
 									</div>
-									<div className={cn('px-4 py-2.5 border-t', tokens.main.divider)}>
-										<button className="text-xs font-medium text-blue-500 hover:text-blue-600">View all notifications</button>
+									<div className="px-4 py-2.5 border-t" style={{ borderColor: 'var(--color-border)' }}>
+										<button
+											className="text-xs font-medium"
+											style={{ color: 'var(--color-primary)' }}
+										>
+											View all notifications
+										</button>
 									</div>
 								</motion.div>
 							</>
@@ -222,7 +260,13 @@ export function Header() {
 				</div>
 
 				{/* Quick Add */}
-				<button className="hidden md:flex h-9 items-center gap-2 px-4 rounded-lg bg-blue-500 hover:bg-blue-600 text-white text-sm font-medium transition-colors shadow-lg shadow-blue-500/20">
+				<button
+					className="hidden md:flex h-9 items-center gap-2 px-4 rounded-lg text-sm font-medium transition-colors shadow-lg"
+					style={{
+						backgroundColor: 'var(--color-primary)',
+						color: 'var(--color-sidebar-logo-text)',
+					}}
+				>
 					<Plus className="w-4 h-4" />
 					New
 				</button>
@@ -230,15 +274,24 @@ export function Header() {
 				{/* Profile */}
 				<DropdownMenu>
 					<DropdownTrigger asChild>
-						<button className={cn('flex items-center gap-2 ml-1 p-1 rounded-xl transition-colors', 'hover:bg-slate-100 dark:hover:bg-slate-800')}>
+						<button
+							className="flex items-center gap-2 ml-1 p-1 rounded-xl transition-colors hover:bg-default-tertiary"
+						>
 							<Avatar name="Admin User" avatar="AU" color="#3b82f6" size="sm" />
-							<ChevronDown className={cn('w-3 h-3 hidden lg:block', tokens.header.textMuted)} />
+							<ChevronDown
+								className="w-3 h-3 hidden lg:block"
+								style={{ color: 'var(--color-text-muted)' }}
+							/>
 						</button>
 					</DropdownTrigger>
 					<DropdownContent align="end">
-						<div className="px-3 py-2.5 border-b border-slate-100 dark:border-slate-800">
-							<p className={cn('text-sm font-semibold', tokens.main.text)}>Admin User</p>
-							<p className={tokens.main.textMuted}>admin@auralis.care</p>
+						<div className="px-3 py-2.5 border-b border-default-subtle">
+							<p className="text-sm font-semibold" style={{ color: 'var(--color-text-primary)' }}>
+								Admin User
+							</p>
+							<p className="text-xs" style={{ color: 'var(--color-text-muted)' }}>
+								admin@auralis.care
+							</p>
 						</div>
 						<div className="py-1">
 							<DropdownItem icon={<User className="w-4 h-4" />}>My Profile</DropdownItem>
