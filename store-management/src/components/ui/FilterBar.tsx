@@ -69,28 +69,3 @@ export function PageHeader({ title, description, actions, breadcrumbs, className
   );
 }
 
-interface SectionCardProps {
-  title: string;
-  subtitle?: string;
-  action?: ReactNode;
-  children: ReactNode;
-  className?: string;
-  noPadding?: boolean;
-}
-
-export function SectionCard({ title, subtitle, action, children, className = '', noPadding }: SectionCardProps) {
-  return (
-    <div className={`bg-white rounded-[var(--radius-lg)] border border-[var(--color-border)] shadow-sm ${className}`}>
-      {(title || action) && (
-        <div className="flex items-start justify-between gap-4 px-5 pt-5 pb-4 border-b border-[var(--color-border)]">
-          <div>
-            <h2 className="text-base font-semibold text-[var(--color-text)]">{title}</h2>
-            {subtitle && <p className="text-sm text-[var(--color-text-muted)] mt-0.5">{subtitle}</p>}
-          </div>
-          {action && <div className="flex-shrink-0">{action}</div>}
-        </div>
-      )}
-      <div className={noPadding ? '' : 'p-5'}>{children}</div>
-    </div>
-  );
-}

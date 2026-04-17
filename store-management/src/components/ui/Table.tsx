@@ -1,5 +1,4 @@
 import type { ReactNode } from 'react';
-import { ChevronUp, ChevronDown, ChevronsUpDown } from 'lucide-react';
 
 interface Column<T> {
   key: string;
@@ -69,7 +68,7 @@ export function Table<T>({
           {loading ? (
             Array.from({ length: 5 }).map((_, i) => (
               <tr key={i} className="border-b border-[var(--color-border)] last:border-0">
-                {columns.map((col, j) => (
+                {columns.map((_col, j) => (
                   <td key={j} className="px-4 py-3">
                     <div className="h-4 bg-[var(--color-neutral-100)] rounded animate-pulse" />
                   </td>
@@ -122,63 +121,3 @@ export function Table<T>({
   );
 }
 
-interface SortableColumn<T> extends Column<T> {
-  sortKey?: string;
-}
-
-interface SortableTableProps<T> extends Omit<TableProps<T>, 'columns'> {
-  columns: SortableColumn<T>[];
-  sortKey?: string;
-  sortDir?: 'asc' | 'desc';
-  onSort?: (key: string) => void;
-}
-
-export function SortableTable<T>({
-  columns,
-  data,
-  keyExtractor,
-  onRowClick,
-  emptyMessage,
-  loading,
-  stickyHeader,
-  className,
-  selectedKeys,
-  onSelect,
-  selectAll,
-  onSelectAll,
-  sortKey,
-  sortDir,
-  onSort,
-}: SortableTableProps<T>) {
-  return (
-    <Table
-      columns={columns.map((col) => ({
-        ...col,
-        header: col.sortable ? (
-          <button
-            onClick={() => col.sortKey && onSort?.(col.sortKey)}
-            className="inline-flex items-center gap-1 hover:text-[var(--color-text)] cursor-pointer font-semibold uppercase tracking-wider text-xs"
-          >
-            {col.header}
-            {sortKey === col.sortKey ? (
-              sortDir === 'asc' ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />
-            ) : (
-              <ChevronsUpDown className="w-3.5 h-3.5 opacity-40" />
-            )}
-          </button>
-        ) : col.header,
-      }))}
-      data={data}
-      keyExtractor={keyExtractor}
-      onRowClick={onRowClick}
-      emptyMessage={emptyMessage}
-      loading={loading}
-      stickyHeader={stickyHeader}
-      className={className}
-      selectedKeys={selectedKeys}
-      onSelect={onSelect}
-      selectAll={selectAll}
-      onSelectAll={onSelectAll}
-    />
-  );
-}

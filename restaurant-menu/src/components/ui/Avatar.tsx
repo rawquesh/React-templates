@@ -1,4 +1,3 @@
-import React from 'react';
 import * as AvatarPrimitive from '@radix-ui/react-avatar';
 import { cn } from '../../lib/cn';
 
@@ -19,18 +18,12 @@ const sizeStyles: Record<string, string> = {
   xl: 'w-16 h-16 text-base',
 };
 
-const statusColors: Record<string, string> = {
-  online: 'bg-success',
-  offline: 'bg-muted',
-  busy: 'bg-danger',
-  away: 'bg-warning',
-};
 
-export function Avatar({ src, alt, fallback, size = 'md', className, status }: AvatarProps) {
+export function Avatar({ src, alt, fallback, size = 'md', className }: AvatarProps) {
   return (
     <div className="relative inline-flex">
       <AvatarPrimitive.Root className={cn(
-        'inline-flex items-center justify-center rounded-full overflow-hidden flex-shrink-0',
+        'inline-flex items-center justify-center rounded-full overflow-hidden shrink-0',
         sizeStyles[size],
         className
       )}>

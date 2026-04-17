@@ -42,5 +42,3 @@ export const branding = {
 	supportUrl: "https://horizondigital.co/support",
 	docsUrl: "https://docs.horizondigital.co",
 };
-
-export type Branding = typeof branding;

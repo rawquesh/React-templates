@@ -1,6 +1,6 @@
 export type ThemeName = 'theme1' | 'theme2' | 'theme3';
 
-export interface ThemeConfig {
+interface ThemeConfig {
   name: ThemeName;
   label: string;
   description: string;
@@ -35,4 +35,3 @@ export const themes: Record<ThemeName, ThemeConfig> = {
   },
 };
 
-export const THEME_ORDER: ThemeName[] = ['theme1', 'theme2', 'theme3'];

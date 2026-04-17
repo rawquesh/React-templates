@@ -201,12 +201,3 @@ export const dashboardStats = {
   customerRating: 4.8,
   newOrdersToday: 12,
 };
-
-// ===== QR MENU PREVIEW DATA =====
-export const qrMenuPreview = {
-  restaurantName: 'ServaTable',
-  tagline: 'Fresh. Flavorful. Forever.',
-  theme: 'modern',
-  accentColor: '#3b82f6',
-  items: menuItems.slice(0, 6).map(m => ({ name: m.name, price: m.price, tags: m.tags })),
-};

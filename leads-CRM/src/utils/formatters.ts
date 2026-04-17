@@ -12,11 +12,6 @@ export function formatDate(dateStr: string): string {
 	return date.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
 }
 
-export function formatDateShort(dateStr: string): string {
-	const date = new Date(dateStr);
-	return date.toLocaleDateString("en-US", { month: "short", day: "numeric" });
-}
-
 export function formatRelativeDate(dateStr: string): string {
 	const date = new Date(dateStr);
 	const now = new Date();
@@ -30,7 +25,7 @@ export function formatRelativeDate(dateStr: string): string {
 	if (hours < 24) return `${hours}h ago`;
 	if (days === 1) return "Yesterday";
 	if (days < 7) return `${days} days ago`;
-	return formatDateShort(dateStr);
+	return formatDate(dateStr);
 }
 
 export function getInitials(name: string): string {
@@ -44,9 +39,4 @@ export function getInitials(name: string): string {
 
 export function isOverdue(dateStr: string): boolean {
 	return new Date(dateStr) < new Date();
-}
-
-export function getDaysUntil(dateStr: string): number {
-	const diff = new Date(dateStr).getTime() - new Date().getTime();
-	return Math.ceil(diff / (1000 * 60 * 60 * 24));
 }

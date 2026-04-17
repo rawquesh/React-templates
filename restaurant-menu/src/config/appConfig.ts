@@ -1,4 +1,4 @@
-import { LayoutDashboard, UtensilsCrossed, Layers, ShoppingBag, LayoutGrid, ChefHat, Users, Tag, CreditCard, BarChart3, Building2, Bell, Settings, QrCode } from 'lucide-react';
+import { LayoutDashboard, UtensilsCrossed, Layers, ShoppingBag, LayoutGrid, ChefHat, Users, Tag, CreditCard, BarChart3, Building2, Bell, Settings } from 'lucide-react';
 
 export const APP_CONFIG = {
   name: 'ServaTable',
@@ -104,10 +104,3 @@ export const APP_CONFIG = {
   dietaryTags: ['Vegetarian', 'Vegan', 'Gluten-Free', 'Halal', 'Kosher', 'Spicy', 'New', 'Bestseller'],
 };
 
-export const DEFAULT_BRANCH = 'City Center';
-export const DEFAULT_BRANCHES = [
-  { id: 'b1', name: 'City Center', address: '42 Market Street, Downtown' },
-  { id: 'b2', name: 'Riverside Bistro', address: '8 Harbor View Lane' },
-  { id: 'b3', name: 'Urban Table House', address: '15 High Street, West Wing' },
-  { id: 'b4', name: 'Midtown Kitchen', address: '200 Midtown Plaza' },
-];

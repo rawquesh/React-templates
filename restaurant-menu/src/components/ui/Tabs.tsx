@@ -73,11 +73,3 @@ export function Tabs({ value, onValueChange, tabs, className, variant = 'default
     </TabsPrimitive.Root>
   );
 }
-
-export function TabContent({ value, children }: { value: string; children: React.ReactNode }) {
-  return (
-    <TabsPrimitive.Content value={value} className="outline-none mt-4">
-      {children}
-    </TabsPrimitive.Content>
-  );
-}

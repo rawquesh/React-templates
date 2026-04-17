@@ -69,20 +69,3 @@ export function Badge({
 		</span>
 	);
 }
-
-export function StatusDot({ status }: { status: "online" | "away" | "offline" }) {
-	const colors = {
-		online: "bg-(--color-success)",
-		away: "bg-(--color-warning)",
-		offline: "bg-(--color-text-muted)",
-	};
-	return (
-		<span
-			className={[
-				"w-2 h-2 rounded-full",
-				colors[status],
-				status === "online" ? "animate-pulse" : "",
-			].join(" ")}
-		/>
-	);
-}

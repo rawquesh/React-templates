@@ -77,11 +77,3 @@ export function DropdownMenuItem({
 export function DropdownMenuSeparator() {
   return <DropdownMenuPrimitive.Separator className="my-1 h-px bg-default" />;
 }
-
-export function DropdownMenuLabel({ children, className }: { children: React.ReactNode; className?: string }) {
-  return (
-    <DropdownMenuPrimitive.Label className={cn('px-3 py-1.5 text-xs font-semibold text-muted uppercase tracking-wider', className)}>
-      {children}
-    </DropdownMenuPrimitive.Label>
-  );
-}

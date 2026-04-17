@@ -7,8 +7,6 @@ export { Select } from './Select';
 export { Modal } from './Modal';
 export { Tabs } from './Tabs';
 export { Progress } from './Progress';
-export { Skeleton } from './Skeleton';
-export { EmptyState } from './EmptyState';
 export { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuLabel } from './DropdownMenu';
 export { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider } from './Tooltip';
 export { ToastProvider, useToast } from './Toast';

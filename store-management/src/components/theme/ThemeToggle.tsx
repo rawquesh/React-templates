@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { Palette, Check } from 'lucide-react';
 import { THEMES, useTheme, type ThemeId } from './ThemeContext';
 

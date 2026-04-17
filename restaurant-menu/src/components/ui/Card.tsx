@@ -58,21 +58,3 @@ export function CardTitle({ children, className }: CardTitleProps) {
   return <h3 className={cn('text-sm font-semibold text-primary', className)}>{children}</h3>;
 }
 
-interface CardDescriptionProps { children: React.ReactNode; className?: string; }
-export function CardDescription({ children, className }: CardDescriptionProps) {
-  return <p className={cn('text-xs text-muted mt-0.5', className)}>{children}</p>;
-}
-
-interface CardContentProps { children: React.ReactNode; className?: string; }
-export function CardContent({ children, className }: CardContentProps) {
-  return <div className={cn(className)}>{children}</div>;
-}
-
-interface CardFooterProps { children: React.ReactNode; className?: string; }
-export function CardFooter({ children, className }: CardFooterProps) {
-  return (
-    <div className={cn('flex items-center gap-2 mt-4 pt-4 border-t border-default', className)}>
-      {children}
-    </div>
-  );
-}

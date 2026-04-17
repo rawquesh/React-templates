@@ -3,7 +3,6 @@ import { useNavigate } from 'react-router';
 import { Bell, Search, Menu, X, Settings, LogOut, User, HelpCircle } from 'lucide-react';
 import { SearchInput } from '../ui/Input';
 import { Avatar } from '../ui/Avatar';
-import { Badge } from '../ui/Badge';
 import { themeConfig } from '../../config/theme';
 import { recentActivity } from '../../data/analytics';
 import { ThemeToggle } from '../theme/ThemeToggle';

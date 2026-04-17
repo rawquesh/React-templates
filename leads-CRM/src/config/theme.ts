@@ -93,12 +93,6 @@ export const leadSources = [
 	"Direct Call",
 ] as const;
 
-export const taskPriorities = [
-	{ value: "low", label: "Low", color: "muted" },
-	{ value: "medium", label: "Medium", color: "info" },
-	{ value: "high", label: "High", color: "warning" },
-	{ value: "urgent", label: "Urgent", color: "danger" },
-] as const;
 
 export const industries = [
 	"SaaS / Technology",

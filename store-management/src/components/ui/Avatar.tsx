@@ -57,29 +57,3 @@ export function Avatar({ src, name, size = 'md', className = '' }: AvatarProps) 
   );
 }
 
-interface AvatarGroupProps {
-  avatars: { src?: string; name: string }[];
-  max?: number;
-  size?: AvatarProps['size'];
-}
-
-export function AvatarGroup({ avatars, max = 4, size = 'md' }: AvatarGroupProps) {
-  const visible = avatars.slice(0, max);
-  const remaining = avatars.length - max;
-  const sizeMap2 = { sm: 'w-7 h-7 text-xs -ml-2', md: 'w-9 h-9 text-sm -ml-2.5', lg: 'w-11 h-11 text-base -ml-3', xl: 'w-14 h-14 text-lg -ml-3.5' };
-
-  return (
-    <div className="flex items-center">
-      {visible.map((av, i) => (
-        <div key={i} className={`${i > 0 ? sizeMap2[size] : ''} relative`}>
-          <Avatar src={av.src} name={av.name} size={size} className="ring-2 ring-white" />
-        </div>
-      ))}
-      {remaining > 0 && (
-        <span className={`${sizeMap2[size]} ${colorIndex('more')} text-white rounded-full flex items-center justify-center font-semibold ring-2 ring-white`}>
-          +{remaining}
-        </span>
-      )}
-    </div>
-  );
-}

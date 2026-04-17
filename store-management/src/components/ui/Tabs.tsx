@@ -1,5 +1,4 @@
 import type { ReactNode } from 'react';
-import { useState } from 'react';
 
 interface Tab {
   id: string;
@@ -94,13 +93,3 @@ export function Tabs({ tabs, value, onChange, className = '', variant = 'default
   );
 }
 
-interface TabPanelProps {
-  children: ReactNode;
-  value: string;
-  activeTab: string;
-}
-
-export function TabPanel({ children, value, activeTab }: TabPanelProps) {
-  if (value !== activeTab) return null;
-  return <>{children}</>;
-}

@@ -1,5 +1,3 @@
-import type { ReactNode } from 'react';
-
 interface ToggleProps {
   checked: boolean;
   onChange: (checked: boolean) => void;
