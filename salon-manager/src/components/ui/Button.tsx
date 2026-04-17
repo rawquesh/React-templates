@@ -2,10 +2,11 @@ import { forwardRef, type ButtonHTMLAttributes } from 'react'
 import { cn } from '@/lib/utils'
 import { motion } from 'framer-motion'
 
-interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+interface ButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'style'> {
 	variant?: 'primary' | 'secondary' | 'ghost' | 'danger' | 'outline'
 	size?: 'sm' | 'md' | 'lg' | 'icon'
 	loading?: boolean
+	style?: React.CSSProperties
 }
 
 const variantStyles = {
@@ -24,7 +25,7 @@ const sizeStyles = {
 }
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(
-	{ className, variant = 'primary', size = 'md', loading, children, disabled, ...props },
+	{ className, variant = 'primary', size = 'md', loading, children, disabled, style, ...props },
 	ref
 ) {
 	return (
@@ -40,7 +41,9 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
 				className
 			)}
 			disabled={disabled || loading}
-			{...props}
+			style={style as any}
+			// eslint-disable-next-line @typescript-eslint/no-explicit-any
+			{...(props as any)}
 		>
 			{loading && (
 				<svg className="animate-spin h-4 w-4" viewBox="0 0 24 24" fill="none">

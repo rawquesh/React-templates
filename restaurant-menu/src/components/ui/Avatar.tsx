@@ -39,11 +39,11 @@ export function Avatar({ src, alt, fallback, size = 'md', className, status }: A
           {fallback}
         </AvatarPrimitive.Fallback>
       </AvatarPrimitive.Root>
-      {status && (
+      {/* {status && (
         <span
           className={cn('absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full border-2 border-surface', statusColors[status])}
         />
-      )}
+      )} */}
     </div>
   );
 }

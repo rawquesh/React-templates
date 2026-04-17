@@ -49,7 +49,7 @@ export function Select({ value, onValueChange, options, placeholder = 'Select...
                 <SelectPrimitive.Item
                   key={opt.value}
                   value={opt.value}
-                  disabled={opt.disabled}
+                  disabled={opt.disabled ?? false}
                   className={cn(
                     'relative flex items-center gap-2 px-2.5 py-2 text-sm rounded-lg cursor-pointer',
                     'text-primary outline-none select-none',

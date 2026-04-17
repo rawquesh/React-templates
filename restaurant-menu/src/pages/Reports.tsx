@@ -3,7 +3,9 @@ import { motion } from 'framer-motion';
 import {
   BarChart, LineChart, AreaChart, Area,
   PieChart, Pie, Cell, XAxis, YAxis, CartesianGrid,
-  Tooltip, ResponsiveContainer, Legend
+  Tooltip, ResponsiveContainer,
+  Line,
+  Bar
 } from 'recharts';
 import {
   Download, ShoppingBag, DollarSign, TrendingUp, Clock, FileText, RefreshCw
@@ -13,7 +15,7 @@ import { Select } from '../components/ui/Select';
 import { Badge } from '../components/ui/Badge';
 import { CardHeader, CardTitle } from '../components/ui/Card';
 import { StatCard } from '../components/ui/StatCard';
-import { salesTrendData, weeklyRevenueData, categorySalesData, menuItems, hourlyData } from '../data/mockData';
+import { weeklyRevenueData, categorySalesData, menuItems, hourlyData } from '../data/mockData';
 import { formatCurrency } from '../lib/utils';
 
 const CustomTooltip = ({ active, payload, label }: { active?: boolean; payload?: Array<{value: number; name: string; color: string}>; label?: string }) => {

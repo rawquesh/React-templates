@@ -155,7 +155,7 @@ export function Sidebar({ collapsed, onToggle, mobileOpen, onMobileClose }: Side
           )}
           style={{ color: 'var(--color-sidebar-text)' }}
         >
-          <Settings size={18} style={{ color: 'var(--color-sidebar-icon)' }} />
+          {/* <Settings size={18} style={{ color: 'var(--color-sidebar-icon)' }} />
           <AnimatePresence>
             {!collapsed && (
               <motion.span
@@ -166,7 +166,7 @@ export function Sidebar({ collapsed, onToggle, mobileOpen, onMobileClose }: Side
                 Settings
               </motion.span>
             )}
-          </AnimatePresence>
+          </AnimatePresence> */}
         </NavLink>
 
         {/* Profile */}
@@ -217,7 +217,7 @@ export function Sidebar({ collapsed, onToggle, mobileOpen, onMobileClose }: Side
 
       {/* Desktop sidebar */}
       <aside
-        className="hidden lg:flex flex-col h-full relative flex-shrink-0 transition-all duration-300 ease-in-out"
+        className="hidden lg:flex flex-col h-screen sticky top-0 shrink-0 transition-all duration-300 ease-in-out"
         style={{
           backgroundColor: 'var(--color-sidebar-bg)',
           borderRight: '1px solid var(--color-sidebar-border)',
@@ -244,7 +244,7 @@ export function Sidebar({ collapsed, onToggle, mobileOpen, onMobileClose }: Side
         initial={{ x: '-100%' }}
         animate={{ x: mobileOpen ? 0 : '-100%' }}
         transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-        className="lg:hidden fixed inset-y-0 left-0 z-50 w-[260px] flex flex-col"
+        className="lg:hidden fixed inset-0 left-0 z-50 w-[260px] flex flex-col h-screen"
         style={{
           backgroundColor: 'var(--color-sidebar-bg)',
           borderRight: '1px solid var(--color-sidebar-border)',

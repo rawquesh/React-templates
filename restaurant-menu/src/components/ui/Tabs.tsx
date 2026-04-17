@@ -22,7 +22,7 @@ export function Tabs({ value, onValueChange, tabs, className, variant = 'default
     <TabsPrimitive.Root value={value} onValueChange={onValueChange} className={className}>
       <TabsPrimitive.List
         className={cn(
-          'flex items-center gap-1',
+          'flex items-center gap-1 overflow-x-auto scrollbar-hide',
           variant === 'pill' && 'bg-tertiary rounded-xl p-1',
           variant === 'underline' && 'border-b border-default',
           className

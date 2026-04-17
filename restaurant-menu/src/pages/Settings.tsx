@@ -33,8 +33,8 @@ interface SettingRowProps {
 
 function SettingRow({ label, description, children }: SettingRowProps) {
   return (
-    <div className="flex items-start justify-between py-4 border-b border-default last:border-0">
-      <div className="flex-1 min-w-0 pr-4">
+    <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between py-4 gap-2 border-b border-default last:border-0">
+      <div className="flex-1 min-w-0">
         <p className="text-sm font-medium" style={{ color: 'var(--color-text-primary)' }}>{label}</p>
         {description && <p className="text-xs mt-0.5" style={{ color: 'var(--color-text-muted)' }}>{description}</p>}
       </div>
@@ -92,15 +92,15 @@ export function SettingsPage() {
   const [timezone, setTimezone] = useState('America/New_York');
 
   return (
-    <div className="max-w-[1000px]">
+    <div className="max-w-full lg:max-w-250">
       <div className="mb-6">
         <h2 className="text-lg font-bold" style={{ color: 'var(--color-text-primary)' }}>Settings</h2>
         <p className="text-xs mt-0.5" style={{ color: 'var(--color-text-muted)' }}>Configure your restaurant operations platform</p>
       </div>
 
-      <div className="flex gap-6">
+      <div className="flex flex-col md:flex-row gap-4 md:gap-6">
         {/* Tab Nav */}
-        <div className="w-48 shrink-0 hidden lg:block">
+        <div className="w-full md:w-48 shrink-0 hidden lg:block">
           <div className="sticky top-6 space-y-0.5">
             {tabs.map((tab) => (
               <button
@@ -117,7 +117,7 @@ export function SettingsPage() {
         </div>
 
         {/* Mobile Tabs */}
-        <div className="lg:hidden w-full mb-4">
+        <div className="lg:hidden w-full">
           <Tabs value={activeTab} onValueChange={setActiveTab} tabs={tabs} variant="pill" />
         </div>
 
@@ -143,7 +143,7 @@ export function SettingsPage() {
 
                 <SettingSection title="Regional Settings" description="Localization preferences" icon={<Globe size={16} />}>
                   <div className="px-5 space-y-4">
-                    <div className="grid grid-cols-2 gap-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <Select label="Currency" value={currency} onValueChange={setCurrency}
                         options={[
                           { value: 'USD', label: 'USD ($)' },
@@ -177,7 +177,7 @@ export function SettingsPage() {
             {activeTab === 'branding' && (
               <SettingSection title="Brand Profile" description="Customize your restaurant's visual identity" icon={<Palette size={16} />}>
                 <div className="px-5 space-y-4">
-                  <div className="flex items-center gap-4">
+                  <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
                     <div className="w-20 h-20 rounded-2xl flex items-center justify-center" style={{ background: 'linear-gradient(135deg, var(--color-primary), #60a5fa)' }}>
                       <span className="font-black text-2xl" style={{ color: 'var(--color-text-inverse)' }}>S</span>
                     </div>

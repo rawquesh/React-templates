@@ -18,7 +18,9 @@ export function Categories() {
   const moveUp = (index: number) => {
     if (index === 0) return;
     const newCats = [...cats];
-    [newCats[index - 1], newCats[index]] = [newCats[index], newCats[index - 1]];
+    const a = newCats[index - 1]!;
+    const b = newCats[index]!;
+    [newCats[index - 1], newCats[index]] = [b, a];
     setCats(newCats.map((c, i) => ({ ...c, sortOrder: i + 1 })));
   };
 

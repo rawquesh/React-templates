@@ -54,7 +54,7 @@ export function Button({
         className
       )}
       disabled={disabled || isLoading}
-      {...(props as React.ComponentProps<typeof motion.button>)}
+      {...(props as unknown as React.ComponentProps<typeof motion.button>)}
     >
       {isLoading ? (
         <svg className="animate-spin h-4 w-4" viewBox="0 0 24 24" fill="none">
