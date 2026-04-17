@@ -7,8 +7,8 @@ import { Input } from '@/components/ui/Input'
 
 export function LoginPage() {
 	const navigate = useNavigate()
-	const [email, setEmail] = useState('')
-	const [password, setPassword] = useState('')
+	const [email, setEmail] = useState('admin@auralis.care')
+	const [password, setPassword] = useState('password123')
 	const [showPassword, setShowPassword] = useState(false)
 	const [loading, setLoading] = useState(false)
 	const [error, setError] = useState('')
@@ -250,7 +250,7 @@ export function LoginPage() {
 						<p className="text-xs text-slate-400 text-center">
 							<span className="font-medium text-slate-600">Demo credentials:</span>{' '}
 							<span className="font-mono text-slate-500">admin@auralis.care</span> /{' '}
-							<span className="font-mono text-slate-500">••••••••</span>
+							<span className="font-mono text-slate-500">password123</span>
 						</p>
 					</div>
 				</motion.div>

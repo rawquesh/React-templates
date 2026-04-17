@@ -26,13 +26,13 @@ export function App() {
       <BrowserRouter>
         <Routes>
           <Route path="/login" element={<Login />} />
+          <Route index element={<Navigate to="/login" replace />} />
           <Route
             path="/"
             element={
               <AppShell theme={theme} onThemeChange={setTheme} />
             }
           >
-            <Route index element={<Navigate to="/dashboard" replace />} />
             <Route path="dashboard" element={<Dashboard />} />
             <Route path="menu" element={<Menu />} />
             <Route path="categories" element={<Categories />} />

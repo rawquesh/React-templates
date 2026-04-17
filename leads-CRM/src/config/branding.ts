@@ -33,7 +33,7 @@ export const branding = {
 	},
 
 	// Default theme
-	defaultTheme: "theme1" as "theme1" | "theme2" | "theme3",
+	defaultTheme: "theme2" as "theme1" | "theme2" | "theme3",
 
 	// Primary brand color
 	primaryColor: "#3b82f6",
