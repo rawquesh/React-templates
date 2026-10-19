@@ -5,10 +5,8 @@ import { AppShell } from "@/components/layout/AppShell";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
-import { Badge } from "@/components/ui/Badge";
 import { Avatar } from "@/components/ui/Avatar";
 import { teamMembers } from "@/data/mockData";
-import { formatCurrency } from "@/utils/formatters";
 
 export function TeamPage() {
 	const [selectedMember, setSelectedMember] = useState<string | null>(null);

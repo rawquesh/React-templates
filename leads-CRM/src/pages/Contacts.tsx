@@ -1,13 +1,11 @@
 import { useState, useMemo } from "react";
-import { motion } from "framer-motion";
-import { Plus, Search, Mail, Phone, Building2, MoreHorizontal, Filter } from "lucide-react";
+import {Plus, Search, Mail, Phone, Building2, MoreHorizontal} from "lucide-react";
 import { AppShell } from "@/components/layout/AppShell";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
 import { Avatar } from "@/components/ui/Avatar";
-import { Drawer } from "@/components/ui/Drawer";
 import { Pagination } from "@/components/ui/Table";
 import { Modal } from "@/components/ui/Modal";
 import { Input, Select } from "@/components/ui/Input";
@@ -82,7 +80,7 @@ export function ContactsPage() {
 						<div className="xl:col-span-2">
 							<Card padding="none">
 								<div className="divide-y divide-(--color-border-subtle)">
-									{paged.map((contact, i) => (
+									{paged.map((contact) => (
 										<div
 											key={contact.id}
 											className={[

@@ -1,5 +1,4 @@
 import { type ReactNode } from "react";
-import { Badge } from "./Badge";
 
 interface Column<T> {
 	key: string;
@@ -52,11 +51,11 @@ export function Table<T extends { id: string }>({
 										className="w-4 h-4 rounded border-(--color-border) text-(--color-primary) focus:ring-(--color-primary)"
 										checked={selectedIds?.size === data.length}
 										onChange={(e) => {
-											if (e.target.checked) {
-												data.forEach((d) => onSelect(d.id, false, false));
-											} else {
-												onSelect(data[0]?.id, false, false);
-											}
+											const checked = e.target.checked;
+											data.forEach((d) => {
+												const isSelected = selectedIds?.has(d.id) ?? false;
+												if (checked !== isSelected) onSelect(d.id, false, false);
+											});
 										}}
 									/>
 								</div>

@@ -182,9 +182,14 @@ export default function Customers() {
         title="Customers"
         description={`${customerStats.total} total customers`}
         actions={
-          <Button icon={<Plus className="w-4 h-4" />} onClick={() => setShowAddModal(true)}>
-            Add Customer
-          </Button>
+          <div className="flex items-center gap-3">
+            <Button variant="outline" icon={<Download className="w-4 h-4" />} onClick={handleExport}>
+              Export
+            </Button>
+            <Button icon={<Plus className="w-4 h-4" />} onClick={() => setShowAddModal(true)}>
+              Add Customer
+            </Button>
+          </div>
         }
       />
 

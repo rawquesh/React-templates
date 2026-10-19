@@ -3,7 +3,7 @@ import { Search } from 'lucide-react';
 
 interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
   label?: string;
-  error?: string;
+  error?: string | undefined;
   hint?: string;
   icon?: ReactNode;
   iconRight?: ReactNode;
@@ -43,7 +43,7 @@ export function Input({ label, error, hint, icon, iconRight, className = '', id,
 
 interface SelectProps extends SelectHTMLAttributes<HTMLSelectElement> {
   label?: string;
-  error?: string;
+  error?: string | undefined;
   hint?: string;
   children: ReactNode;
 }
@@ -73,7 +73,7 @@ export function Select({ label, error, hint, className = '', id, children, ...pr
 
 interface TextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
   label?: string;
-  error?: string;
+  error?: string | undefined;
   hint?: string;
 }
 

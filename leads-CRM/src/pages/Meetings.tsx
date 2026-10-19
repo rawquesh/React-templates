@@ -1,6 +1,6 @@
-import { useState, useMemo } from "react";
+import {useState} from "react";
 import { motion } from "framer-motion";
-import { Plus, Video, Phone, MapPin, Calendar, Clock, Users as UsersIcon, ChevronRight } from "lucide-react";
+import {Plus, Video, Phone, MapPin, Clock, Users as UsersIcon} from "lucide-react";
 import { AppShell } from "@/components/layout/AppShell";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Card } from "@/components/ui/Card";
@@ -9,7 +9,7 @@ import { Badge } from "@/components/ui/Badge";
 import { Avatar } from "@/components/ui/Avatar";
 import { Modal } from "@/components/ui/Modal";
 import { Input, Textarea, Select } from "@/components/ui/Input";
-import { meetings, contacts, teamMembers } from "@/data/mockData";
+import {meetings, teamMembers} from "@/data/mockData";
 
 export function MeetingsPage() {
 	const [tab, setTab] = useState<"upcoming" | "past">("upcoming");

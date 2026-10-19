@@ -1,5 +1,3 @@
-import { APP_CONFIG } from '../config/appConfig';
-
 // ===== CATEGORIES =====
 export const categories = [
   { id: 'c1', name: 'Starters', icon: '🍽️', color: '#f59e0b', description: 'Appetizers & small plates', itemCount: 12, sortOrder: 1, isActive: true },
@@ -123,7 +121,7 @@ export const branches = [
 // ===== ANNOUNCEMENTS =====
 export const announcements = [
   { id: 'a1', title: 'New Summer Menu Launching June 1st', content: 'We are thrilled to introduce our refreshed summer menu featuring seasonal ingredients, new cold-pressed beverages, and exclusive grilled specials. All staff must review the new items before the launch date.', category: 'Menu Update', status: 'published', audience: 'All Staff', branchIds: ['b1', 'b2', 'b3', 'b4'], isPinned: true, createdAt: hoursAgo(24), publishedAt: hoursAgo(20) },
-  { id: 'a2', title: 'Kitchen Equipment Maintenance — Sunday 6AM', content: 'Scheduled maintenance for the main grill station and oven. Kitchen team should coordinate prep schedule accordingly.预计 downtime: 2 hours.', category: 'Operations', status: 'published', audience: 'Kitchen Team', branchIds: ['b1'], isPinned: false, createdAt: hoursAgo(48), publishedAt: hoursAgo(46) },
+  { id: 'a2', title: 'Kitchen Equipment Maintenance — Sunday 6AM', content: 'Scheduled maintenance for the main grill station and oven. Kitchen team should coordinate prep schedule accordingly. Expected downtime: 2 hours.', category: 'Operations', status: 'published', audience: 'Kitchen Team', branchIds: ['b1'], isPinned: false, createdAt: hoursAgo(48), publishedAt: hoursAgo(46) },
   { id: 'a3', title: 'Staff Training: Allergy Awareness Module', content: 'All front-of-house staff must complete the online allergy awareness training module by end of this month. Certificate must be submitted to management.', category: 'Training', status: 'published', audience: 'Front of House', branchIds: ['b1', 'b2', 'b3', 'b4'], isPinned: false, createdAt: hoursAgo(72), publishedAt: hoursAgo(70) },
   { id: 'a4', title: 'Customer Feedback: March Highlights', content: 'Thank you to everyone who contributed to our March customer satisfaction survey. We received 847 responses with a 4.7/5 average rating. Top praised: staff friendliness, food quality, and ambiance.', category: 'General', status: 'published', audience: 'All Staff', branchIds: ['b1', 'b2', 'b3', 'b4'], isPinned: false, createdAt: hoursAgo(120), publishedAt: hoursAgo(118) },
   { id: 'a5', title: 'Upcoming: Easter Weekend Specials', content: 'Draft announcement for Easter weekend special menu and extended hours. To be published next week after finalizing the menu with the chef.', category: 'Events', status: 'draft', audience: 'All Staff', branchIds: ['b1', 'b2', 'b3'], isPinned: false, createdAt: hoursAgo(5), publishedAt: null },

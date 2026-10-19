@@ -1,13 +1,13 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { Building2, MapPin, Phone, Mail, Users, DollarSign, BarChart3, Plus, MoreHorizontal } from 'lucide-react'
+import {Building2, MapPin, Phone, Mail, Users, Plus} from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
 import { Badge } from '@/components/ui/Badge'
 import { Modal } from '@/components/ui/Modal'
 import { Input } from '@/components/ui/Input'
 import { branches, reportData } from '@/data/mockData'
-import { formatCurrency, cn } from '@/lib/utils'
+import {formatCurrency} from '@/lib/utils'
 
 const containerVariants = { hidden: { opacity: 0 }, show: { opacity: 1, transition: { staggerChildren: 0.05 } } }
 const itemVariants = { hidden: { opacity: 0, y: 10 }, show: { opacity: 1, y: 0, transition: { duration: 0.3, ease: [0.16, 1, 0.3, 1] } } }

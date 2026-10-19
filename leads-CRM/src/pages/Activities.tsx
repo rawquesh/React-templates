@@ -10,16 +10,15 @@ import {
 	CheckCircle,
 	Users,
 	MessageSquare,
-	Filter,
+	
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { AppShell } from "@/components/layout/AppShell";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Card } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
-import { Avatar } from "@/components/ui/Avatar";
 import { activities, teamMembers } from "@/data/mockData";
-import { formatDate, formatRelativeDate } from "@/utils/formatters";
+import {formatDate} from "@/utils/formatters";
 
 type ActivityType = "email" | "call" | "meeting" | "note" | "deal_won" | "deal_lost" | "status_change" | "task" | "follow_up";
 
@@ -35,12 +34,6 @@ const activityConfig: Record<ActivityType, { icon: LucideIcon; color: string; la
 	follow_up: { icon: MessageSquare, color: "#ec4899", label: "Follow-up" },
 };
 
-const grouped = activities.reduce<Record<string, typeof activities>>((acc, act) => {
-	const date = formatDate(act.timestamp);
-	if (!acc[date]) acc[date] = [];
-	acc[date].push(act);
-	return acc;
-}, {});
 
 export function ActivitiesPage() {
 	const [typeFilter, setTypeFilter] = useState("");
@@ -105,7 +98,7 @@ export function ActivitiesPage() {
 						{/* Timeline */}
 						<div className="space-y-8">
 							{dates.map((date) => {
-								const dayActivities = groupedFiltered[date];
+								const dayActivities = groupedFiltered[date] ?? [];
 								return (
 									<div key={date}>
 										<div className="flex items-center gap-4 mb-4">

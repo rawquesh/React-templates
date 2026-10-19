@@ -1,19 +1,17 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { format, addDays } from 'date-fns'
-import { ChevronLeft, ChevronRight, Clock, Users, MapPin } from 'lucide-react'
+import {ChevronLeft, ChevronRight} from 'lucide-react'
 import { Button } from '@/components/ui/Button'
-import { Card } from '@/components/ui/Card'
 import { Badge } from '@/components/ui/Badge'
 import { Avatar } from '@/components/ui/Avatar'
-import { scheduleSlots, staff } from '@/data/mockData'
+import {scheduleSlots} from '@/data/mockData'
 import { cn } from '@/lib/utils'
 
 const containerVariants = { hidden: { opacity: 0 }, show: { opacity: 1, transition: { staggerChildren: 0.04 } } }
 const itemVariants = { hidden: { opacity: 0, y: 10 }, show: { opacity: 1, y: 0, transition: { duration: 0.3, ease: [0.16, 1, 0.3, 1] } } }
 
 const now = new Date()
-const weekDays = Array.from({ length: 7 }, (_, i) => addDays(now, i - 3))
 
 const statusColors: Record<string, string> = {
 	completed: 'bg-emerald-500',
@@ -26,6 +24,7 @@ const statusColors: Record<string, string> = {
 
 export function SchedulePage() {
 	const [weekOffset, setWeekOffset] = useState(0)
+	const weekDays = Array.from({ length: 7 }, (_, i) => addDays(now, i - 3 + weekOffset * 7))
 
 	return (
 		<motion.div variants={containerVariants} initial="hidden" animate="show" className="p-6 space-y-6">
@@ -33,7 +32,7 @@ export function SchedulePage() {
 			<motion.div variants={itemVariants} className="flex items-center justify-between">
 				<div>
 					<h2 className="text-base font-semibold text-default-primary">
-						{format(addDays(now, -3), 'MMMM yyyy')}
+						{format(addDays(now, -3 + weekOffset * 7), 'MMMM yyyy')}
 					</h2>
 					<p className="text-xs text-slate-400">Weekly schedule overview</p>
 				</div>

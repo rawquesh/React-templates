@@ -1,7 +1,12 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import {
-  Search, Download, DollarSign, CreditCard, Smartphone, Banknote, Wallet
+	Search,
+	Download,
+	CreditCard,
+	Smartphone,
+	Banknote,
+	Wallet
 } from 'lucide-react';
 import { Button } from '../components/ui/Button';
 import { Input } from '../components/ui/Input';
@@ -9,8 +14,15 @@ import { Badge } from '../components/ui/Badge';
 import { Select } from '../components/ui/Select';
 import { DataTable } from '../components/ui/Table';
 import {
-  PieChart, Pie, Cell, ResponsiveContainer, BarChart, Bar,
-  XAxis, YAxis, CartesianGrid, Tooltip
+	PieChart,
+	Pie,
+	Cell,
+	ResponsiveContainer,
+	BarChart,
+	Bar,
+	XAxis,
+	YAxis,
+	CartesianGrid
 } from 'recharts';
 import { payments, paymentMethodData } from '../data/mockData';
 import { formatCurrency, formatDateTime } from '../lib/utils';

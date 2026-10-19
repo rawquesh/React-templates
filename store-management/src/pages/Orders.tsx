@@ -172,6 +172,7 @@ export default function Orders() {
       key: 'date',
       header: 'Date',
       width: '140px',
+      sortable: true,
       render: (order: Order) => (
         <span className="text-sm text-[var(--color-text-secondary)]">
           {new Date(order.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
@@ -190,6 +191,7 @@ export default function Orders() {
       header: 'Total',
       width: '110px',
       align: 'right' as const,
+      sortable: true,
       render: (order: Order) => <span className="text-sm font-semibold text-[var(--color-text)]">${order.total.toFixed(2)}</span>,
     },
     {
@@ -347,6 +349,9 @@ export default function Orders() {
           onSelect={handleSelect}
           selectAll={selectedIds.size === paginatedOrders.length && paginatedOrders.length > 0}
           onSelectAll={handleSelectAll}
+          sortKey={sortKey}
+          sortDirection={sortDir}
+          onSort={handleSort}
           emptyMessage="No orders match your filters"
         />
       </Card>

@@ -1,16 +1,12 @@
 import { useState, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
-import { motion } from "framer-motion";
 import {
 	Plus,
 	Search,
-	Filter,
 	MoreHorizontal,
 	Download,
-	Mail,
-	Phone,
-	ChevronDown,
 	X,
+	
 } from "lucide-react";
 import { AppShell } from "@/components/layout/AppShell";
 import { PageHeader } from "@/components/layout/PageHeader";
@@ -18,12 +14,12 @@ import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
 import { Avatar } from "@/components/ui/Avatar";
-import { Table, Pagination } from "@/components/ui/Table";
+import {Pagination} from "@/components/ui/Table";
 import { Modal } from "@/components/ui/Modal";
 import { Input, Select, Textarea } from "@/components/ui/Input";
 import { leads, teamMembers } from "@/data/mockData";
 import { leadStatuses, leadSources } from "@/config/theme";
-import { formatCurrency, formatRelativeDate, formatDate } from "@/utils/formatters";
+import {formatCurrency, formatRelativeDate} from "@/utils/formatters";
 
 export function LeadsPage() {
 	const navigate = useNavigate();
@@ -34,7 +30,6 @@ export function LeadsPage() {
 	const [priorityFilter, setPriorityFilter] = useState("");
 	const [page, setPage] = useState(1);
 	const [showAddModal, setShowAddModal] = useState(false);
-	const [showFilters, setShowFilters] = useState(false);
 	const perPage = 10;
 
 	const filtered = useMemo(() => {
@@ -143,7 +138,7 @@ export function LeadsPage() {
 		{
 			key: "actions",
 			label: "",
-			render: (lead: (typeof leads)[0]) => (
+			render: (_lead: (typeof leads)[0]) => (
 				<button
 					className="p-1.5 rounded-lg hover:bg-(--color-bg-tertiary) transition-colors opacity-0 group-hover:opacity-100"
 					onClick={(e) => e.stopPropagation()}

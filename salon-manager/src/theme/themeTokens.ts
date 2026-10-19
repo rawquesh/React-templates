@@ -76,6 +76,16 @@ const darkShared = {
 		inputBorder: 'border-white/[0.1]',
 		inputBorderFocus: 'border-blue-400',
 	},
+	chart: {
+		1: '#3b82f6',
+		2: '#10b981',
+		3: '#f59e0b',
+		4: '#ef4444',
+		5: '#8b5cf6',
+		6: '#06b6d4',
+		7: '#f97316',
+		8: '#84cc16',
+	},
 }
 
 export const themeTokens = {

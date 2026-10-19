@@ -1,20 +1,36 @@
 import { motion } from 'framer-motion'
 import {
-	CalendarDays, Users, DollarSign, UserCog, Clock, Star,
-	TrendingUp, TrendingDown, CalendarPlus, AlertCircle, CheckCircle,
-	ArrowRight, ChevronRight, ArrowUpRight, Calendar
+	CalendarDays,
+	Users,
+	DollarSign,
+	UserCog,
+	Clock,
+	Star,
+	TrendingUp,
+	AlertCircle,
+	ArrowRight,
+	ChevronRight,
+	Calendar
 } from 'lucide-react'
 import {
-	AreaChart, Area, BarChart, Bar, PieChart, Pie, Cell,
-	XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend
+	AreaChart,
+	Area,
+	BarChart,
+	Bar,
+	PieChart,
+	Pie,
+	Cell,
+	XAxis,
+	YAxis,
+	CartesianGrid,
+	Tooltip,
+	ResponsiveContainer
 } from 'recharts'
 import { format } from 'date-fns'
 import { StatCard } from '@/components/ui/StatCard'
 import { ChartContainer } from '@/components/ui/ChartContainer'
-import { Card, CardHeader, CardTitle } from '@/components/ui/Card'
 import { Badge } from '@/components/ui/Badge'
 import { Avatar } from '@/components/ui/Avatar'
-import { Table } from '@/components/ui/Table'
 import { Button } from '@/components/ui/Button'
 import {
 	appointments, kpiSummary, reportData, activityFeed, branches, staff
@@ -299,7 +315,7 @@ export function DashboardPage() {
 							<YAxis dataKey="name" type="category" tick={{ fontSize: 10, fill: '#94a3b8' }} axisLine={false} tickLine={false} width={120} />
 							<Tooltip content={<CustomTooltip />} />
 							<Bar dataKey="revenue" radius={[0, 4, 4, 0]} name="Revenue">
-								{reportData.branchPerformance.map((entry, i) => (
+								{reportData.branchPerformance.map((_, i) => (
 									<Cell key={i} fill={branches[i]?.color || '#3b82f6'} />
 								))}
 							</Bar>

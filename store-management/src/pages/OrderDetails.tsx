@@ -68,7 +68,7 @@ function getShipmentProgress(status: Order['status']) {
   };
   return steps.map((s) => ({
     ...s,
-    active: statusStep[status] >= s.step,
+    active: (statusStep[status] ?? 0) >= s.step,
   }));
 }
 
@@ -173,7 +173,7 @@ export default function OrderDetails() {
                 </div>
                 {i < shipmentSteps.length - 1 && (
                   <div className={`flex-1 h-0.5 mx-2 mb-6 transition-colors ${
-                    shipmentSteps[i + 1].active ? 'bg-[var(--color-primary)]' : 'bg-[var(--color-border)]'
+                    shipmentSteps[i + 1]?.active ? 'bg-[var(--color-primary)]' : 'bg-[var(--color-border)]'
                   }`} />
                 )}
               </div>

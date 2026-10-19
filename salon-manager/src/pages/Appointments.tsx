@@ -2,8 +2,14 @@ import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { format } from 'date-fns'
 import {
-	Search, Filter, Plus, Calendar, Clock, MapPin, MoreHorizontal,
-	ChevronRight, CheckCircle, XCircle, UserCheck, AlertTriangle
+	Search,
+	Plus,
+	Clock,
+	MoreHorizontal,
+	CheckCircle,
+	XCircle,
+	UserCheck,
+	AlertTriangle
 } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
@@ -14,7 +20,7 @@ import { Select } from '@/components/ui/Select'
 import { Input } from '@/components/ui/Input'
 import { Table } from '@/components/ui/Table'
 import { appointments, branches, staff, services } from '@/data/mockData'
-import { formatCurrency, cn } from '@/lib/utils'
+import {formatCurrency} from '@/lib/utils'
 
 const statusIcons: Record<string, React.ReactNode> = {
 	completed: <CheckCircle className="w-3.5 h-3.5 text-emerald-500" />,

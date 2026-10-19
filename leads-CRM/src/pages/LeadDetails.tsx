@@ -7,21 +7,13 @@ import {
 	Phone,
 	Building2,
 	Calendar,
-	Clock,
-	Tag,
-	Star,
-	MoreHorizontal,
 	Edit2,
-	Trash2,
-	User,
 	Plus,
-	CheckSquare,
 	MessageSquare,
 	ChevronRight,
-	ExternalLink,
+	
 } from "lucide-react";
 import { AppShell } from "@/components/layout/AppShell";
-import { PageHeader } from "@/components/layout/PageHeader";
 import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
@@ -203,6 +195,26 @@ export function LeadDetailsPage() {
 										</div>
 									</Card>
 
+									{/* Primary Contact */}
+									{contact && (
+										<Card>
+											<h3 className="text-sm font-semibold text-(--color-text-primary) mb-3">Primary Contact</h3>
+											<div className="flex items-center gap-4">
+												<div
+													className="w-11 h-11 rounded-full flex items-center justify-center text-sm font-bold shrink-0"
+													style={{ backgroundColor: "var(--color-primary-soft)", color: "var(--color-primary)" }}
+												>
+													{contact.name.split(" ").map((w) => w[0]).join("").slice(0, 2).toUpperCase()}
+												</div>
+												<div className="min-w-0">
+													<p className="text-sm font-medium text-(--color-text-primary)">{contact.name}</p>
+													<p className="text-xs text-(--color-text-muted)">{contact.role}</p>
+													<p className="text-xs text-(--color-text-muted) truncate">{contact.email} · {contact.phone}</p>
+												</div>
+											</div>
+										</Card>
+									)}
+
 									{/* Notes */}
 									<Card>
 										<h3 className="text-sm font-semibold text-(--color-text-primary) mb-3">Notes</h3>
@@ -215,7 +227,7 @@ export function LeadDetailsPage() {
 									<Card>
 										<h3 className="text-sm font-semibold text-(--color-text-primary) mb-4">Activity Timeline</h3>
 										<div className="space-y-4">
-											{leadActivities.map((activity, i) => (
+											{leadActivities.map((activity) => (
 												<div key={activity.id} className="flex gap-4">
 													<div
 														className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0"

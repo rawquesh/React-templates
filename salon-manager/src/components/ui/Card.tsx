@@ -1,8 +1,8 @@
-import { type HTMLAttributes } from 'react'
+import type { HTMLAttributes } from 'react'
 import { cn } from '@/lib/utils'
-import { motion } from 'framer-motion'
+import { motion, type HTMLMotionProps } from 'framer-motion'
 
-interface CardProps extends HTMLAttributes<HTMLDivElement> {
+interface CardProps extends HTMLMotionProps<'div'> {
 	hover?: boolean
 	padding?: 'none' | 'sm' | 'md' | 'lg'
 }
@@ -17,7 +17,7 @@ const paddingMap = {
 export function Card({ className, hover = false, padding = 'md', children, ...props }: CardProps) {
 	return (
 		<motion.div
-			whileHover={hover ? { y: -2 } : undefined}
+			{...(hover ? { whileHover: { y: -2 } } : {})}
 			transition={{ duration: 0.2 }}
 			className={cn(
 				'rounded-xl border backdrop-blur-xl transition-all duration-200',

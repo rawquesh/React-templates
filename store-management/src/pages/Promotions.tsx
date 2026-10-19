@@ -23,7 +23,7 @@ import { Table } from '../components/ui/Table';
 import { Dropdown } from '../components/ui/Dropdown';
 import { PageHeader } from '../components/ui/FilterBar';
 import { exportToCSV } from '../utils/export';
-import { coupons as initialCoupons, promotions as bannerPromos, type Coupon, type Promotion } from '../data/coupons';
+import { coupons as initialCoupons, promotions as bannerPromos, type Coupon } from '../data/coupons';
 
 function CouponTypeIcon({ type }: { type: Coupon['type'] }) {
   if (type === 'percent') return <Percent className="w-4 h-4" />;
@@ -64,7 +64,7 @@ export default function Promotions() {
   };
 
   const resetForm = () => {
-    setFormName(''); setFormCode(''); setFormType('percent'); setFormValue('');
+    setFormName(''); setFormDesc(''); setFormCode(''); setFormType('percent'); setFormValue('');
     setFormMinOrder(''); setFormMaxDiscount(''); setFormUsageLimit('');
     setFormStartDate(''); setFormEndDate('');
   };
@@ -75,7 +75,7 @@ export default function Promotions() {
       id: `cp-${Date.now()}`,
       code,
       name: formName || code,
-      description: '',
+      description: formDesc,
       type: formType,
       value: Number(formValue) || 0,
       minOrderAmount: formMinOrder ? Number(formMinOrder) : undefined,
@@ -407,6 +407,7 @@ export default function Promotions() {
       >
         <div className="space-y-4">
           <Input label="Coupon Name" placeholder="e.g. Summer Sale 20% Off" value={formName} onChange={(e) => setFormName(e.target.value)} />
+          <Input label="Description" placeholder="e.g. 20% off for first-time buyers" value={formDesc} onChange={(e) => setFormDesc(e.target.value)} />
           <div className="grid grid-cols-2 gap-4">
             <Input label="Coupon Code" placeholder="e.g. SUMMER20" value={formCode} onChange={(e) => setFormCode(e.target.value)} hint="Leave blank to auto-generate" />
             <Select label="Discount Type" value={formType} onChange={(e) => setFormType(e.target.value as Coupon['type'])}>

@@ -1,17 +1,16 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { Search, DollarSign, CreditCard, Banknote, AlertTriangle, CheckCircle, Clock, MoreHorizontal, Download, TrendingUp } from 'lucide-react'
+import {Search, DollarSign, CreditCard, Banknote, AlertTriangle, CheckCircle, Clock, MoreHorizontal, Download} from 'lucide-react'
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, PieChart, Pie, Cell } from 'recharts'
 import { Button } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
 import { Badge } from '@/components/ui/Badge'
-import { Avatar } from '@/components/ui/Avatar'
 import { Modal } from '@/components/ui/Modal'
 import { Table } from '@/components/ui/Table'
 import { Select } from '@/components/ui/Select'
 import { ChartContainer } from '@/components/ui/ChartContainer'
 import { payments } from '@/data/mockData'
-import { formatCurrency, cn } from '@/lib/utils'
+import {formatCurrency} from '@/lib/utils'
 
 const containerVariants = { hidden: { opacity: 0 }, show: { opacity: 1, transition: { staggerChildren: 0.05 } } }
 const itemVariants = { hidden: { opacity: 0, y: 10 }, show: { opacity: 1, y: 0, transition: { duration: 0.3, ease: [0.16, 1, 0.3, 1] } } }
@@ -111,7 +110,7 @@ export function PaymentsPage() {
 							<Tooltip content={({ active, payload, label }) => active && payload?.length ? (
 								<div className="bg-surface border-default rounded-lg px-3 py-2 shadow-lg text-xs">
 									<p className="font-medium text-default-primary">{label}</p>
-									<p className="text-slate-500">Revenue: <span className="font-medium">${payload[0].value?.toLocaleString()}</span></p>
+									<p className="text-slate-500">Revenue: <span className="font-medium">${payload[0]?.value?.toLocaleString()}</span></p>
 								</div>
 							) : null} />
 							<Bar dataKey="revenue" fill="#10b981" radius={[4, 4, 0, 0]} name="Revenue" opacity={0.8} />

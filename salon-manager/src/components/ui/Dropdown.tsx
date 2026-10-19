@@ -1,5 +1,5 @@
 import * as DropdownMenuPrimitive from '@radix-ui/react-dropdown-menu'
-import { motion, AnimatePresence } from 'framer-motion'
+import { motion } from 'framer-motion'
 import { cn } from '@/lib/utils'
 
 export function DropdownMenu({ children }: { children: React.ReactNode }) {
@@ -58,7 +58,7 @@ export function DropdownItem({
 }) {
 	return (
 		<DropdownMenuPrimitive.Item
-			onSelect={onSelect}
+			{...(onSelect ? { onSelect: () => onSelect() } : {})}
 			className={cn(
 				'flex items-center gap-2.5 px-3 py-2 text-sm rounded-lg cursor-pointer outline-none transition-colors duration-100',
 				danger

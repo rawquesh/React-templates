@@ -1,8 +1,13 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
-  Clock, AlertTriangle, ChefHat, CheckCircle2, Flame,
-  Pause, Play, Volume2
+	Clock,
+	AlertTriangle,
+	CheckCircle2,
+	Flame,
+	Pause,
+	Play,
+	Volume2
 } from 'lucide-react';
 import { Badge } from '../components/ui/Badge';
 import { Button } from '../components/ui/Button';
