@@ -12,6 +12,20 @@
 
 ---
 
+## 🔗 Live Demos
+
+Try the interactive previews running directly in production:
+
+| Template | Vertical | Live Demo |
+|---|---|---|
+| **FitCore Admin** | Gym & Fitness Center | [gym-dashboard.up.railway.app](https://gym-dashboard.up.railway.app/) |
+| **Leads CRM** | Agency Sales CRM | [leads-crm.up.railway.app](https://leads-crm.up.railway.app/) |
+| **ServaTable** | Restaurant & Kitchen Display | [restaurant-menu.up.railway.app](https://restaurant-menu.up.railway.app/) |
+| **Auralis Care** | Salon, Spa & Clinic | [salon-manager.up.railway.app](https://salon-manager.up.railway.app/) |
+| **StoreFlow** | Retail & Inventory | [store-management.up.railway.app](https://store-management.up.railway.app/) |
+
+---
+
 ## 🌟 Why React Templates?
 
 Most admin template collections give you a single generic dashboard with placeholder cards. These are **five complete, domain-specific applications** — each one models a real business vertical with realistic pages, workflows, and data:
@@ -48,13 +62,13 @@ Sortable tables, filter bars, add/edit modals, Kanban boards, detail drawers, se
 
 ## 📸 Showcase
 
-| FitCore Admin | Leads CRM |
+| FitCore Admin ([Live Demo](https://gym-dashboard.up.railway.app/)) | Leads CRM ([Live Demo](https://leads-crm.up.railway.app/)) |
 |---|---|
-| ![FitCore Admin](./assets/fitcore/Fitcore%20Cover%20Images.png) | ![Leads CRM](./assets/LeadsCRM/LeadsCRM%20Cover%20Image.png) |
+| [![FitCore Admin](./assets/fitcore/Fitcore%20Cover%20Images.png)](https://gym-dashboard.up.railway.app/) | [![Leads CRM](./assets/LeadsCRM/LeadsCRM%20Cover%20Image.png)](https://leads-crm.up.railway.app/) |
 
-| ServaTable | Auralis Care | StoreFlow |
+| ServaTable ([Live Demo](https://restaurant-menu.up.railway.app/)) | Auralis Care ([Live Demo](https://salon-manager.up.railway.app/)) | StoreFlow ([Live Demo](https://store-management.up.railway.app/)) |
 |---|---|---|
-| ![ServaTable](./assets/restaurant/restaurant%20Cover%20Image.png) | ![Auralis Care](./assets/auralis%20care/salon%20Cover%20Image.png) | ![StoreFlow](./assets/storeflow/storeflow%20cover%20image.png) |
+| [![ServaTable](./assets/restaurant/restaurant%20Cover%20Image.png)](https://restaurant-menu.up.railway.app/) | [![Auralis Care](./assets/auralis%20care/salon%20Cover%20Image.png)](https://salon-manager.up.railway.app/) | [![StoreFlow](./assets/storeflow/storeflow%20cover%20image.png)](https://store-management.up.railway.app/) |
 
 More preview screenshots for each template live in the [`assets/`](./assets) folder.
 
@@ -63,6 +77,8 @@ More preview screenshots for each template live in the [`assets/`](./assets) fol
 ## 📦 The Templates
 
 ### 1. FitCore Admin — `gym-dashboard/`
+> 🌐 **Live Demo:** [https://gym-dashboard.up.railway.app/](https://gym-dashboard.up.railway.app/)
+
 Gym & fitness center membership and attendance dashboard.
 
 - **Pages**: Login, Dashboard, Members, Attendance, Membership Plans, Trainers, Class Schedule, Payments, Reports, Branches, Announcements, Settings, Help & Support
@@ -72,6 +88,8 @@ Gym & fitness center membership and attendance dashboard.
 - **Extras**: Playwright test config, Biome lint config
 
 ### 2. Leads CRM — `leads-CRM/`
+> 🌐 **Live Demo:** [https://leads-crm.up.railway.app/](https://leads-crm.up.railway.app/)
+
 Sales CRM for agencies and service businesses.
 
 - **Pages**: Login, Dashboard, Leads, Lead Details (`/leads/:id`), Pipeline (7-stage Kanban), Contacts, Companies, Activities timeline, Tasks, Meetings, Reports, Team, Settings
@@ -82,6 +100,8 @@ Sales CRM for agencies and service businesses.
 - **Extras**: lazy-loaded routes with Suspense fallback
 
 ### 3. ServaTable — `restaurant-menu/`
+> 🌐 **Live Demo:** [https://restaurant-menu.up.railway.app/](https://restaurant-menu.up.railway.app/)
+
 Restaurant operations console + customer-facing menu.
 
 - **Pages**: Login, Dashboard, Menu, Categories, Orders, Tables, Kitchen (KDS Kanban), Staff, Promotions, Payments, Reports, Branches, Announcements, Settings (10 tabs)
@@ -91,6 +111,8 @@ Restaurant operations console + customer-facing menu.
 - **Mock data**: full menu with categories, orders, tables, staff, promotions, 4 branches (`src/data/mockData.ts`)
 
 ### 4. Auralis Care — `salon-manager/`
+> 🌐 **Live Demo:** [https://salon-manager.up.railway.app/](https://salon-manager.up.railway.app/)
+
 Salon, spa & clinic appointment management.
 
 - **Pages**: Login, Dashboard, Appointments, Customers, Staff, Services, Schedule (week view), Payments, Reports, Branches, Announcements, Settings
@@ -100,6 +122,8 @@ Salon, spa & clinic appointment management.
 - **Mock data**: appointments, customers, staff, services, transactions (`src/data/mockData.ts`)
 
 ### 5. StoreFlow — `store-management/`
+> 🌐 **Live Demo:** [https://store-management.up.railway.app/](https://store-management.up.railway.app/)
+
 Retail store orders, inventory & customer management.
 
 - **Pages**: Auth, Dashboard, Orders, Order Details (`/orders/:orderId`), Products, Product Details (`/products/:productId`), Inventory, Customers, Promotions, Reports, Settings
@@ -111,119 +135,3 @@ Retail store orders, inventory & customer management.
 ---
 
 ## 🏗️ Repository Structure
-
-```
-React-templates/
-├── gym-dashboard/        # FitCore Admin — gym management
-│   ├── src/
-│   │   ├── pages/        # 13 pages (Login, Dashboard, Members, ...)
-│   │   ├── components/   # UI primitives (Radix-based) + layout
-│   │   ├── contexts/     # Theme + Auth providers
-│   │   └── data/         # Typed mock data
-│   ├── tailwind.config.js
-│   ├── playwright.config.ts
-│   └── package.json
-├── leads-CRM/            # Leads CRM — agency sales pipeline
-│   ├── src/
-│   │   ├── pages/        # 13 pages, lazy-loaded
-│   │   ├── config/       # branding.ts + theme.ts (rebrand here)
-│   │   ├── context/      # Theme + Sidebar providers
-│   │   └── data/         # Typed mock data
-│   └── package.json
-├── restaurant-menu/      # ServaTable — restaurant operations
-│   ├── src/
-│   │   ├── pages/        # 14 pages incl. Kitchen KDS
-│   │   ├── config/       # appConfig.ts
-│   │   ├── theme/        # themes.ts (3 themes)
-│   │   └── data/         # Typed mock data
-│   └── package.json
-├── salon-manager/        # Auralis Care — salon & spa
-│   ├── src/
-│   │   ├── pages/        # 12 pages
-│   │   ├── config/       # appConfig.tsx
-│   │   ├── theme/        # themeTokens.ts + themeContext
-│   │   └── data/         # Typed mock data
-│   └── package.json
-├── store-management/     # StoreFlow — retail management
-│   ├── src/
-│   │   ├── pages/        # 11 pages
-│   │   ├── config/       # theme.ts (all-in-one config)
-│   │   └── data/         # analytics + typed mock data
-│   └── package.json
-├── assets/               # Cover art & preview screenshots per template
-├── LICENSE               # MIT
-└── README.md
-```
-
-Each template is **fully independent** — its own `package.json`, its own dependencies, its own dev server. There is no shared code between them and no backend to run.
-
----
-
-## 💻 System Requirements
-
-- **Node.js** 20+ (22 recommended)
-- **pnpm** 10 (`npm i -g pnpm`)
-- A modern browser — that's it. No databases, no API keys, no environment files.
-
----
-
-## ⚡ Quick Start
-
-```bash
-# 1. Clone the repo
-git clone https://github.com/rawquesh/React-templates.git
-cd React-templates
-
-# 2. Pick a template and install
-cd store-management
-pnpm install
-
-# 3. Run it
-pnpm dev
-```
-
-Open the URL Vite prints (usually `http://localhost:5173`). Repeat for any other template — each runs standalone on its own port.
-
-**Production build:**
-
-```bash
-pnpm build        # type-checks are clean; outputs to dist/
-```
-
----
-
-## 🎨 Customization
-
-Every template is built to be rebranded without touching components:
-
-| Template | Rebrand here | What to change |
-|---|---|---|
-| FitCore Admin | `src/contexts/ThemeContext.tsx`, `src/data/mockData.ts` | theme list, gym name, members/plans |
-| Leads CRM | `src/config/branding.ts` | app name, tagline, logo text, default theme |
-| ServaTable | `src/config/appConfig.ts`, `src/theme/themes.ts` | restaurant name, currency, tax rate, theme tokens |
-| Auralis Care | `src/config/appConfig.tsx`, `src/theme/themeTokens.ts` | business name, services, hours, theme palettes |
-| StoreFlow | `src/config/theme.ts` | store name, address, currency, colors, layout |
-
-To connect a real backend later, replace the `src/data/mockData.ts` exports in any template with API calls — the pages consume plain typed objects, so the UI layer doesn't care where they come from.
-
----
-
-## ✅ Verification
-
-All five templates were audited before open-sourcing. Each one:
-
-- passes `tsc` with **zero errors** under strict settings (`exactOptionalPropertyTypes`, `noUncheckedIndexedAccess`, `noUnusedLocals`/`noUnusedParameters`),
-- produces a clean `vite build`,
-- had dead controls fixed: unwired "Add" buttons now open working modals (ServaTable staff/tables, FitCore member actions), stubbed theme switchers wired to the real theme context (Leads CRM), broken select-all checkboxes repaired, and schedule navigation that ignored its own state fixed (Auralis Care).
-
-```bash
-cd <template>
-./node_modules/.bin/tsc -b --force   # 0 errors
-./node_modules/.bin/vite build       # clean build
-```
-
----
-
-## 📄 License
-
-MIT — see [LICENSE](LICENSE). Use these templates in personal and commercial projects freely.
