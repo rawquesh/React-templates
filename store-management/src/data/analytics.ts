@@ -23,7 +23,7 @@ function generateDateRange(days: number) {
   const dates: string[] = [];
   for (let i = days - 1; i >= 0; i--) {
     const d = new Date(Date.now() - i * 24 * 60 * 60 * 1000);
-    dates.push(d.toISOString().split('T')[0]);
+    dates.push(d.toISOString().split('T')[0] ?? '');
   }
   return dates;
 }

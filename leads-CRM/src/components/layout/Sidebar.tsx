@@ -34,7 +34,7 @@ const iconMap: Record<string, React.ComponentType<{ size?: number; className?: s
 };
 
 export function Sidebar() {
-	const { isOpen, isMobileOpen, toggle, closeMobile, toggleMobile } = useSidebar();
+	const { isOpen, isMobileOpen, toggle, closeMobile } = useSidebar();
 	const location = useLocation();
 
 	const sidebarContent = (

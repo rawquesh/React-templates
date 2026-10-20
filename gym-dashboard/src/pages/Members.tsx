@@ -6,7 +6,7 @@ import {
   Download, UserCheck, UserX, Edit2, Shield
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { Card, Badge, Avatar, Button, Input, Select, Progress, Modal, useToast } from '@/components/ui';
+import { Card, Badge, Avatar, Button, Input, Select, Progress, Modal, useToast, DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem } from '@/components/ui';
 import { members, plans, branches, getPlanById, getBranchById, getTrainerById } from '@/data/mockData';
 import type { Member, MemberStatus } from '@/data/mockData';
 
@@ -230,12 +230,24 @@ const Members = () => {
                             <Badge variant={statusColors[member.status].variant}>{statusColors[member.status].label}</Badge>
                           </td>
                           <td className="px-4 py-3 text-right">
-                            <button
-                              className="p-1.5 rounded-lg text-text-muted hover:text-text-primary hover:bg-gray-100 transition-colors"
-                              onClick={(e) => { e.stopPropagation(); }}
-                            >
-                              <MoreHorizontal className="h-4 w-4" />
-                            </button>
+                            <DropdownMenu>
+                              <DropdownMenuTrigger asChild>
+                                <button
+                                  className="p-1.5 rounded-lg text-text-muted hover:text-text-primary hover:bg-gray-100 transition-colors"
+                                  onClick={(e) => { e.stopPropagation(); }}
+                                >
+                                  <MoreHorizontal className="h-4 w-4" />
+                                </button>
+                              </DropdownMenuTrigger>
+                              <DropdownMenuContent align="end">
+                                <DropdownMenuItem onClick={() => setSelectedMember(member)}>
+                                  <User className="h-3.5 w-3.5" /> View details
+                                </DropdownMenuItem>
+                                <DropdownMenuItem onClick={() => toast({ type: 'success', title: 'Message sent', message: `Message sent to ${member.firstName} ${member.lastName}` })}>
+                                  <Mail className="h-3.5 w-3.5" /> Send message
+                                </DropdownMenuItem>
+                              </DropdownMenuContent>
+                            </DropdownMenu>
                           </td>
                         </motion.tr>
                       );

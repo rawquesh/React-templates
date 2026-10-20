@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { Megaphone, Plus, Pin, PinOff, Edit, Trash2, Eye, Calendar, Users, UserCheck, Building2 } from 'lucide-react'
+import {Megaphone, Plus, Pin, Calendar} from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
 import { Badge } from '@/components/ui/Badge'
@@ -68,7 +68,7 @@ export function AnnouncementsPage() {
 						)}
 						<div className="p-5">
 							<div className="flex items-start gap-4">
-								<div className={cn('w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0', categoryColors[ann.category] || categoryColors.notice)}>
+								<div className={cn('w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0', categoryColors[ann.category] || categoryColors['notice'])}>
 									<Megaphone className="w-5 h-5" />
 								</div>
 								<div className="flex-1 min-w-0">
@@ -134,7 +134,7 @@ export function AnnouncementsPage() {
 							</div>
 							<div className="p-3 rounded-lg bg-default-tertiary">
 								<p className="text-xs text-slate-400">Audience</p>
-								<p className="text-sm font-medium text-default-primary">{audienceLabels[selected.audience[0]] || selected.audience.join(', ')}</p>
+								<p className="text-sm font-medium text-default-primary">{(selected.audience[0] ? audienceLabels[selected.audience[0]] : undefined) || selected.audience.join(', ')}</p>
 							</div>
 							<div className="p-3 rounded-lg bg-default-tertiary">
 								<p className="text-xs text-slate-400">Author</p>

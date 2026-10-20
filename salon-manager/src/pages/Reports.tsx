@@ -1,12 +1,12 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { Download, BarChart3, TrendingUp, Users, Scissors, XCircle } from 'lucide-react'
+import {Download, BarChart3, TrendingUp, Users, XCircle} from 'lucide-react'
 import { BarChart, Bar, LineChart, Line, AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend, PieChart, Pie, Cell } from 'recharts'
 import { Button } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
 import { ChartContainer } from '@/components/ui/ChartContainer'
-import { reportData, branches } from '@/data/mockData'
-import { formatCurrency, cn } from '@/lib/utils'
+import {reportData} from '@/data/mockData'
+import {cn} from '@/lib/utils'
 
 const containerVariants = { hidden: { opacity: 0 }, show: { opacity: 1, transition: { staggerChildren: 0.05 } } }
 const itemVariants = { hidden: { opacity: 0, y: 10 }, show: { opacity: 1, y: 0, transition: { duration: 0.3, ease: [0.16, 1, 0.3, 1] } } }

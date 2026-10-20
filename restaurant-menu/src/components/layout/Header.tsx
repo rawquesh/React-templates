@@ -1,10 +1,9 @@
-import React, { useState } from 'react';
+import {useState} from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Search, Bell, Plus, Menu, LogOut, User, Settings,
 } from 'lucide-react';
-import { cn } from '../../lib/cn';
 import { APP_CONFIG } from '../../config/appConfig';
 import { Avatar } from '../ui/Avatar';
 import { ThemeSwitcher } from '../ui/ThemeSwitcher';

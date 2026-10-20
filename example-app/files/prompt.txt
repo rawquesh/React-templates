@@ -1,7 +1,0 @@
-I want you to go through react project at store-management folder and write a overview about the project at store-management\files\overview.md, make sure to write key features and points of the ui templete. (the project is not an functional app but a UI template), once you have a good picture of the project write store-management\files\docs.html, store-management\files\description.html similar to example-app\files\description.html, example-app\files\docs.html, those are for Cadecanyon item listing 
-
-
-Original prompt to create the app:
-"
-[PROMPT]
-"

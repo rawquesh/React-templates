@@ -1,8 +1,9 @@
-import React, { useState } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
-  ChevronLeft, ChevronRight, Settings, X
+	ChevronLeft,
+	ChevronRight,
+	X
 } from 'lucide-react';
 import { cn } from '../../lib/cn';
 import { APP_CONFIG } from '../../config/appConfig';
@@ -18,7 +19,7 @@ interface SidebarProps {
 export function Sidebar({ collapsed, onToggle, mobileOpen, onMobileClose }: SidebarProps) {
   const location = useLocation();
 
-  const renderNavItem = (item: { label: string; path: string; icon: React.ComponentType<{ size?: number; className?: string }> }, groupIndex: number, itemIndex: number) => {
+  const renderNavItem = (item: { label: string; path: string; icon: React.ComponentType<{ size?: number; className?: string }> }, _groupIndex: number, _itemIndex: number) => {
     const isActive = location.pathname === item.path;
     const Icon = item.icon;
 

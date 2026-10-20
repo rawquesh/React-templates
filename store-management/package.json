@@ -1,5 +1,5 @@
 {
-	"name": "vitamin",
+	"name": "storeflow",
 	"type": "module",
 	"license": "MIT",
 	"private": true,
@@ -42,7 +42,6 @@
 		"@types/react-dom": "19.2.3",
 		"@vitejs/plugin-react": "6.0.1",
 		"happy-dom": "20.8.9",
-		"msw": "2.12.14",
 		"tailwindcss": "4.2.2",
 		"typescript": "6.0.2",
 		"vite": "8.0.3",
@@ -55,14 +54,8 @@
 		"onlyBuiltDependencies": [
 			"@biomejs/biome",
 			"@tailwindcss/oxide",
-			"esbuild",
-			"msw"
+			"esbuild"
 		]
 	},
-	"packageManager": "pnpm@10.11.1",
-	"msw": {
-		"workerDirectory": [
-			"public"
-		]
-	}
+	"packageManager": "pnpm@10.11.1"
 }

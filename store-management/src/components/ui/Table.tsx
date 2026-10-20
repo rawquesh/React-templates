@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { ArrowDown, ArrowUp, ChevronsUpDown } from 'lucide-react';
 
 interface Column<T> {
   key: string;
@@ -22,6 +23,9 @@ interface TableProps<T> {
   onSelect?: (key: string, checked: boolean) => void;
   selectAll?: boolean;
   onSelectAll?: (checked: boolean) => void;
+  sortKey?: string;
+  sortDirection?: 'asc' | 'desc';
+  onSort?: (key: string) => void;
 }
 
 export function Table<T>({
@@ -37,6 +41,9 @@ export function Table<T>({
   onSelect,
   selectAll,
   onSelectAll,
+  sortKey,
+  sortDirection,
+  onSort,
 }: TableProps<T>) {
   return (
     <div className={`overflow-x-auto rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-white ${className}`}>
@@ -53,15 +60,34 @@ export function Table<T>({
                 />
               </th>
             )}
-            {columns.map((col) => (
-              <th
-                key={col.key}
-                className={`px-4 py-3 text-xs font-semibold text-[var(--color-text-secondary)] uppercase tracking-wider whitespace-nowrap ${col.align === 'center' ? 'text-center' : col.align === 'right' ? 'text-right' : 'text-left'}`}
-                style={{ width: col.width }}
-              >
-                {col.header}
-              </th>
-            ))}
+            {columns.map((col) => {
+              const isSorted = sortKey === col.key;
+              const sortable = col.sortable && onSort !== undefined;
+              return (
+                <th
+                  key={col.key}
+                  className={`px-4 py-3 text-xs font-semibold text-[var(--color-text-secondary)] uppercase tracking-wider whitespace-nowrap ${col.align === 'center' ? 'text-center' : col.align === 'right' ? 'text-right' : 'text-left'}`}
+                  style={{ width: col.width }}
+                >
+                  {sortable ? (
+                    <button
+                      type="button"
+                      onClick={() => onSort(col.key)}
+                      className={`inline-flex items-center gap-1 uppercase tracking-wider cursor-pointer hover:text-[var(--color-text)] transition-colors ${isSorted ? 'text-[var(--color-primary)]' : ''}`}
+                    >
+                      {col.header}
+                      {isSorted ? (
+                        sortDirection === 'asc' ? <ArrowUp className="w-3.5 h-3.5" /> : <ArrowDown className="w-3.5 h-3.5" />
+                      ) : (
+                        <ChevronsUpDown className="w-3.5 h-3.5 opacity-40" />
+                      )}
+                    </button>
+                  ) : (
+                    col.header
+                  )}
+                </th>
+              );
+            })}
           </tr>
         </thead>
         <tbody>

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import {useState} from 'react';
 import { motion } from 'framer-motion';
 import {
   ShoppingBag, DollarSign, LayoutGrid, ChefHat, TrendingUp, Zap,
@@ -9,12 +9,12 @@ import {
 } from 'recharts';
 import { StatCard } from '../components/ui/StatCard';
 import { Badge } from '../components/ui/Badge';
-import { Card, CardHeader, CardTitle } from '../components/ui/Card';
+import {CardHeader, CardTitle} from '../components/ui/Card';
 import {
   salesTrendData, hourlyData, categorySalesData,
   kitchenTickets, orders, activityFeed, dashboardStats
 } from '../data/mockData';
-import { formatCurrency, formatTime, getStatusColor } from '../lib/utils';
+import {formatCurrency, getStatusColor} from '../lib/utils';
 
 const CustomTooltip = ({ active, payload, label }: { active?: boolean; payload?: Array<{value: number; name: string; color: string}>; label?: string }) => {
   if (!active || !payload?.length) return null;

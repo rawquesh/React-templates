@@ -1,13 +1,18 @@
-import React, { useState } from 'react';
+import {useState} from 'react';
 import { motion } from 'framer-motion';
 import {
-  Plus, Search, Grid3x3, List, MoreHorizontal,
-  Edit2, Trash2, Eye, Copy, Star, QrCode
+	Plus,
+	Search,
+	Grid3x3,
+	List,
+	MoreHorizontal,
+	Edit2,
+	Trash2,
+	Star
 } from 'lucide-react';
 import { Button } from '../components/ui/Button';
 import { Input } from '../components/ui/Input';
 import { Badge } from '../components/ui/Badge';
-import { Card } from '../components/ui/Card';
 import { Modal } from '../components/ui/Modal';
 import { Select } from '../components/ui/Select';
 import { menuItems, categories } from '../data/mockData';

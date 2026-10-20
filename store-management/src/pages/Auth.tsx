@@ -1,11 +1,19 @@
 import { useState } from 'react';
-import { useNavigate, Link } from 'react-router';
+import { useNavigate } from 'react-router';
 import { Eye, EyeOff, ArrowRight, CheckCircle2 } from 'lucide-react';
 import { Input } from '../components/ui/Input';
 import { Button } from '../components/ui/Button';
 import { themeConfig } from '../config/theme';
 
 type AuthMode = 'login' | 'signup';
+
+interface AuthErrors {
+  firstName?: string;
+  lastName?: string;
+  email?: string;
+  password?: string;
+  confirmPassword?: string;
+}
 
 export default function Auth() {
   const navigate = useNavigate();
@@ -27,7 +35,7 @@ export default function Auth() {
     confirmPassword: '',
   });
 
-  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [errors, setErrors] = useState<AuthErrors>({});
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -42,7 +50,7 @@ export default function Auth() {
     setLoading(true);
     setErrors({});
 
-    const newErrors: Record<string, string> = {};
+    const newErrors: AuthErrors = {};
     if (!signupForm.firstName.trim()) newErrors.firstName = 'First name is required';
     if (!signupForm.lastName.trim()) newErrors.lastName = 'Last name is required';
     if (!signupForm.email.trim()) newErrors.email = 'Email is required';

@@ -209,7 +209,17 @@ const LoginPage = () => {
                 <div className="flex items-center justify-between mb-1.5">
                   <label className="text-sm font-medium text-text-secondary">Password</label>
                   {isLogin && (
-                    <button type="button" className="text-xs text-primary-600 hover:text-primary-700 font-medium">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (!form.email) {
+                          toast({ type: 'error', title: 'Email required', message: 'Enter your email address first' });
+                        } else {
+                          toast({ type: 'success', title: 'Reset link sent', message: `Password reset instructions sent to ${form.email}` });
+                        }
+                      }}
+                      className="text-xs text-primary-600 hover:text-primary-700 font-medium"
+                    >
                       Forgot password?
                     </button>
                   )}

@@ -9,10 +9,10 @@ import {
 	DollarSign,
 	Zap,
 	ArrowRight,
-	Calendar,
 	Clock,
 	ChevronRight,
 	MoreHorizontal,
+	
 } from "lucide-react";
 import {
 	AreaChart,
@@ -27,16 +27,15 @@ import {
 	CartesianGrid,
 	Tooltip,
 	ResponsiveContainer,
-	Legend,
+	
 } from "recharts";
 import { AppShell } from "@/components/layout/AppShell";
 import { PageHeader } from "@/components/layout/PageHeader";
-import { Card, StatCard, GlassCard } from "@/components/ui/Card";
+import {Card, StatCard} from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
 import { Avatar } from "@/components/ui/Avatar";
-import { Button } from "@/components/ui/Button";
-import { kpiCards, deals, leads, meetings, tasks, activities, reportData, contacts } from "@/data/mockData";
-import { formatCurrency, formatRelativeDate, formatDate } from "@/utils/formatters";
+import {kpiCards, deals, leads, meetings, tasks, activities, reportData} from "@/data/mockData";
+import {formatCurrency, formatRelativeDate} from "@/utils/formatters";
 import { leadStatuses } from "@/config/theme";
 import { branding } from "@/config/branding";
 
@@ -83,22 +82,13 @@ export function DashboardPage() {
 	const pipelineByStage = dealStages.map((stage) => ({
 		name: stage.label,
 		value: activeDeals.filter((d) => d.stage === stage.value).reduce((s, d) => s + d.amount, 0),
-		color: COLORS[dealStages.indexOf(stage) % COLORS.length],
+		color: COLORS[dealStages.indexOf(stage) % COLORS.length] ?? "#3b82f6",
 	})).filter((s) => s.value > 0);
 
 	const upcomingMeetings = meetings.filter((m) => m.status === "scheduled").slice(0, 4);
 	const pendingTasks = tasks.filter((t) => t.status === "pending").slice(0, 5);
 	const recentActivities = activities.slice(0, 6);
 
-	const stageColorMap: Record<string, string> = {
-		new: "#3b82f6",
-		contacted: "#6366f1",
-		qualified: "#f59e0b",
-		proposal: "#8b5cf6",
-		negotiation: "#f97316",
-		won: "#22c55e",
-		lost: "#ef4444",
-	};
 
 	return (
 		<AppShell>
@@ -216,7 +206,7 @@ export function DashboardPage() {
 											))}
 										</Pie>
 										<Tooltip
-											formatter={(value: number) => formatCurrency(value, true)}
+											formatter={(value) => formatCurrency(Number(value), true)}
 											contentStyle={{
 												backgroundColor: "var(--color-surface)",
 												border: "1px solid var(--color-border)",
@@ -263,7 +253,7 @@ export function DashboardPage() {
 										<XAxis type="number" tick={{ fontSize: 10, fill: "var(--color-text-muted)" }} axisLine={false} tickLine={false} />
 										<YAxis type="category" dataKey="source" tick={{ fontSize: 11, fill: "var(--color-text-muted)" }} axisLine={false} tickLine={false} width={90} />
 										<Tooltip
-											formatter={(value: number, name: string) => [value, name]}
+											formatter={(value, name) => [Number(value), String(name)]}
 											contentStyle={{
 												backgroundColor: "var(--color-surface)",
 												border: "1px solid var(--color-border)",

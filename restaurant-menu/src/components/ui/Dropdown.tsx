@@ -49,8 +49,8 @@ export function DropdownMenuItem({
 }: DropdownMenuItemProps) {
   return (
     <DropdownMenuPrimitive.Item
-      onClick={onClick}
-      disabled={disabled}
+      {...(onClick ? { onClick } : {})}
+      {...(disabled !== undefined ? { disabled } : {})}
       className={cn(
         'flex items-center gap-2 px-3 py-2 text-sm rounded-lg cursor-pointer outline-none select-none',
         'transition-colors duration-100',

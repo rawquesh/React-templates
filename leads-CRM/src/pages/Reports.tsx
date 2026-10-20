@@ -1,21 +1,17 @@
 import { useState } from "react";
-import { motion } from "framer-motion";
 import {
 	Download,
 	TrendingUp,
-	TrendingDown,
 	Users,
 	DollarSign,
 	Target,
-	Clock,
+	
 } from "lucide-react";
 import {
 	AreaChart,
 	Area,
 	BarChart,
 	Bar,
-	LineChart,
-	Line,
 	PieChart,
 	Pie,
 	Cell,
@@ -24,7 +20,7 @@ import {
 	CartesianGrid,
 	Tooltip,
 	ResponsiveContainer,
-	Legend,
+	
 } from "recharts";
 import { AppShell } from "@/components/layout/AppShell";
 import { PageHeader } from "@/components/layout/PageHeader";
@@ -33,7 +29,6 @@ import { Button } from "@/components/ui/Button";
 import { reportData } from "@/data/mockData";
 import { formatCurrency } from "@/utils/formatters";
 
-const COLORS = ["#3b82f6", "#10b981", "#f59e0b", "#ef4444", "#8b5cf6", "#06b6d4"];
 
 function CustomTooltip({ active, payload, label }: { active?: boolean; payload?: Array<{ value: number; color: string; name: string }>; label?: string }) {
 	if (!active || !payload?.length) return null;

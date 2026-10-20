@@ -18,8 +18,37 @@ export function Staff() {
   const [roleFilter, setRoleFilter] = useState('all');
   const [showAddModal, setShowAddModal] = useState(false);
   const [selectedStaff, setSelectedStaff] = useState<typeof staff[number] | null>(null);
+  const [staffList, setStaffList] = useState(staff);
+  const [newName, setNewName] = useState('');
+  const [newRole, setNewRole] = useState('Waiter');
+  const [newEmail, setNewEmail] = useState('');
+  const [newPhone, setNewPhone] = useState('');
+  const [newShift, setNewShift] = useState('Day');
 
-  const filteredStaff = staff.filter((s) => {
+  const handleAddStaff = () => {
+    if (!newName.trim()) return;
+    const initials = newName.trim().split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase();
+    const member = {
+      id: `s${Date.now()}`,
+      name: newName.trim(),
+      role: newRole,
+      avatar: initials,
+      email: newEmail.trim() || `${newName.trim().toLowerCase().replace(/\s+/g, '.')}@servatable.com`,
+      phone: newPhone.trim(),
+      status: 'active',
+      branchId: 'b1',
+      shift: newShift,
+      tables: [],
+      joinedDate: new Date().toISOString().slice(0, 10),
+      ordersToday: 0,
+      performance: 0,
+    };
+    setStaffList([member, ...staffList]);
+    setNewName(''); setNewRole('Waiter'); setNewEmail(''); setNewPhone(''); setNewShift('Day');
+    setShowAddModal(false);
+  };
+
+  const filteredStaff = staffList.filter((s) => {
     const matchesSearch = s.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
       s.role.toLowerCase().includes(searchQuery.toLowerCase());
     const matchesRole = roleFilter === 'all' || s.role === roleFilter;
@@ -186,6 +215,39 @@ export function Staff() {
             </div>
           </div>
         ) : null}
+      </Modal>
+
+      {/* Add Staff Modal */}
+      <Modal
+        open={showAddModal}
+        onOpenChange={setShowAddModal}
+        title="Add Staff Member"
+        description="Add a new member to your restaurant team"
+        size="md"
+      >
+        <div className="space-y-4 mt-2">
+          <Input label="Full Name" placeholder="e.g. Alex Morgan" value={newName} onChange={(e) => setNewName(e.target.value)} />
+          <div className="grid grid-cols-2 gap-4">
+            <Select
+              label="Role"
+              value={newRole}
+              onValueChange={setNewRole}
+              options={['Manager', 'Waiter', 'Cashier', 'Kitchen Staff', 'Host'].map((r) => ({ value: r, label: r }))}
+            />
+            <Select
+              label="Shift"
+              value={newShift}
+              onValueChange={setNewShift}
+              options={['Day', 'Evening', 'Night'].map((s) => ({ value: s, label: `${s} Shift` }))}
+            />
+          </div>
+          <Input label="Email" type="email" placeholder="alex@servatable.com" value={newEmail} onChange={(e) => setNewEmail(e.target.value)} />
+          <Input label="Phone" placeholder="+1 (555) 000-0000" value={newPhone} onChange={(e) => setNewPhone(e.target.value)} />
+          <div className="flex justify-end gap-3 pt-2">
+            <Button variant="secondary" onClick={() => setShowAddModal(false)}>Cancel</Button>
+            <Button onClick={handleAddStaff} disabled={!newName.trim()}>Add Staff</Button>
+          </div>
+        </div>
       </Modal>
     </div>
   );

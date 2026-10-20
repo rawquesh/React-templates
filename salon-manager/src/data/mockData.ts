@@ -1,4 +1,4 @@
-import { addDays, subDays, format, addHours, subHours } from 'date-fns'
+import {addDays, subDays, format} from 'date-fns'
 
 const now = new Date()
 
@@ -150,6 +150,13 @@ export const activityFeed = [
 ]
 
 // --- Reports ---
+const branchStats = [
+	{ revenue: 28500, bookings: 124, utilization: 87 },
+	{ revenue: 19200, bookings: 88, utilization: 72 },
+	{ revenue: 42600, bookings: 196, utilization: 94 },
+	{ revenue: 16800, bookings: 76, utilization: 68 },
+]
+
 export const reportData = {
 	bookingsTrend: [
 		{ month: 'Jan', bookings: 420, revenue: 52000 },
@@ -175,11 +182,11 @@ export const reportData = {
 		{ name: 'Ava Thompson', revenue: 9600, appointments: 19, rating: 4.8 },
 		{ name: 'Rachel Green', revenue: 8900, appointments: 18, rating: 4.7 },
 	],
-	branchPerformance: branches.map(b => ({
+	branchPerformance: branches.map((b, i) => ({
 		name: b.name,
-		revenue: [28500, 19200, 42600, 16800][branches.indexOf(b)],
-		bookings: [124, 88, 196, 76][branches.indexOf(b)],
-		utilization: [87, 72, 94, 68][branches.indexOf(b)],
+		revenue: branchStats[i]?.revenue ?? 0,
+		bookings: branchStats[i]?.bookings ?? 0,
+		utilization: branchStats[i]?.utilization ?? 0,
 	})),
 	dailyBookings: Array.from({ length: 14 }, (_, i) => ({
 		date: format(subDays(now, 13 - i), 'MMM dd'),
@@ -206,7 +213,7 @@ export const scheduleSlots = Array.from({ length: 12 }, (_, hour) => {
 	return {
 		hour: `${h.toString().padStart(2, '0')}:00`,
 		appointments: appointments.filter(a => {
-			const apptHour = parseInt(a.startTime.split(':')[0])
+			const apptHour = parseInt(a.startTime.split(':')[0] ?? '0')
 			return apptHour === h
 		}),
 	}

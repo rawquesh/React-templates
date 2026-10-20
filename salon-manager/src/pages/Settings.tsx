@@ -1,8 +1,19 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
 import {
-	Settings, Building, Bell, CreditCard, Users, Palette, Plug,
-	Shield, Mail, Phone, Globe, Save, Check, Sun, Monitor, Moon
+	Settings,
+	Building,
+	Bell,
+	CreditCard,
+	Users,
+	Palette,
+	Plug,
+	Shield,
+	Save,
+	Check,
+	Sun,
+	Monitor,
+	Moon
 } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'

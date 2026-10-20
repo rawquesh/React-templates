@@ -1,18 +1,19 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Sun, Monitor, Moon, Check, Bell, Shield, Palette, Sliders, Users, Link, Globe } from "lucide-react";
+import {Sun, Monitor, Moon, Bell, Shield, Palette, Sliders, Users, Link, Globe} from "lucide-react";
 import { AppShell } from "@/components/layout/AppShell";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
-import { Input, Select, Textarea } from "@/components/ui/Input";
+import {Input, Textarea} from "@/components/ui/Input";
 import { branding } from "@/config/branding";
-import { themes } from "@/config/theme";
+import { themes, type ThemeId } from "@/config/theme";
+import { useTheme } from "@/context/ThemeContext";
 
 export function SettingsPage() {
 	const [activeSection, setActiveSection] = useState("profile");
-	const { theme, setTheme } = { theme: "theme1" as const, setTheme: (t: "theme1" | "theme2" | "theme3") => {} };
+	const { theme, setTheme } = useTheme();
 
 	const sections = [
 		{ id: "profile", label: "Agency Profile", icon: Globe },
@@ -95,13 +96,13 @@ export function SettingsPage() {
 												{Object.values(themes).map((t) => (
 													<button
 														key={t.id}
-														onClick={() => setTheme(t.id as "theme1" | "theme2" | "theme3")}
+														onClick={() => setTheme(t.id as ThemeId)}
 														className={[
 															"p-4 rounded-xl border-2 transition-all text-left",
 															"hover:border-(--color-primary)",
 														].join(" ")}
 														style={{
-															borderColor: "var(--color-border)",
+															borderColor: theme === t.id ? "var(--color-primary)" : "var(--color-border)",
 														}}
 													>
 														<div className="flex items-center gap-3 mb-2">

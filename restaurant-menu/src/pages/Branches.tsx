@@ -169,6 +169,52 @@ export function Branches() {
         </div>
       </div>
 
+      {/* Branch Detail Modal */}
+      <Modal
+        open={!!selectedBranch}
+        onOpenChange={(open) => { if (!open) setSelectedBranch(null); }}
+        title={selectedBranch?.name || 'Branch'}
+        description={selectedBranch?.address ?? ''}
+        size="lg"
+      >
+        {selectedBranch ? (
+          <div className="space-y-5 mt-2">
+            <div className="relative h-44 rounded-xl overflow-hidden">
+              <img src={selectedBranch.image} alt={selectedBranch.name} className="w-full h-full object-cover" />
+              <div className="absolute top-3 right-3">
+                <Badge variant={selectedBranch.status === 'active' ? 'success' : 'muted'} dot>
+                  {selectedBranch.status === 'active' ? 'Active' : 'Inactive'}
+                </Badge>
+              </div>
+            </div>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              {[
+                { label: 'Revenue Today', value: formatCurrency(selectedBranch.todayRevenue) },
+                { label: 'Orders Today', value: selectedBranch.todayOrders.toString() },
+                { label: 'Tables', value: selectedBranch.tables.toString() },
+                { label: 'Staff', value: selectedBranch.staff.toString() },
+              ].map((s) => (
+                <div key={s.label} className="text-center p-3 rounded-xl bg-glass border border-default">
+                  <p className="text-sm font-bold" style={{ color: 'var(--color-text-primary)' }}>{s.value}</p>
+                  <p className="text-[11px]" style={{ color: 'var(--color-text-muted)' }}>{s.label}</p>
+                </div>
+              ))}
+            </div>
+            <div className="grid grid-cols-2 gap-4 text-sm">
+              <div className="flex items-center gap-2" style={{ color: 'var(--color-text-muted)' }}>
+                <Users size={14} /> {selectedBranch.manager} (Manager)
+              </div>
+              <div className="flex items-center gap-2" style={{ color: 'var(--color-text-muted)' }}>
+                <span className="text-xs font-medium">Phone:</span> {selectedBranch.phone}
+              </div>
+            </div>
+            <div className="flex items-center gap-2 text-sm" style={{ color: 'var(--color-text-muted)' }}>
+              <TrendingUp size={14} /> Rating: <span className="font-semibold" style={{ color: 'var(--color-text-primary)' }}>{selectedBranch.rating}★</span>
+            </div>
+          </div>
+        ) : null}
+      </Modal>
+
       {/* Add Branch Modal */}
       <Modal
         open={showAddModal}

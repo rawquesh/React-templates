@@ -3,27 +3,51 @@ import { motion } from 'framer-motion';
 import {
   Users, DollarSign, UserCheck, Plus
 } from 'lucide-react';
-import { Badge } from '../components/ui/Badge';
+import { Badge, type BadgeVariant } from '../components/ui/Badge';
 import { Button } from '../components/ui/Button';
-import { Drawer } from '../components/ui/Modal';
+import { Drawer, Modal } from '../components/ui/Modal';
 import { Select } from '../components/ui/Select';
+import { Input } from '../components/ui/Input';
 import { tables } from '../data/mockData';
 import { formatCurrency } from '../lib/utils';
 
-const statusConfig: Record<string, { color: any; label: string }> = {
+const statusConfig: Record<string, { color: BadgeVariant; label: string }> = {
   available: { color: 'success', label: 'Available' },
   occupied: { color: 'warning', label: 'Occupied' },
   reserved: { color: 'info', label: 'Reserved' },
   cleaning: { color: 'muted', label: 'Cleaning' },
 };
 
+const getStatusConfig = (status: string) => statusConfig[status] ?? { color: 'muted' as BadgeVariant, label: status };
+
 export function Tables() {
   const [selectedTable, setSelectedTable] = useState<typeof tables[number] | null>(null);
   const [selectedBranch] = useState('b1');
   const [selectedStatus, setSelectedStatus] = useState('all');
-  const [showAddModal, _setShowAddModal] = useState(false);
+  const [showAddModal, setShowAddModal] = useState(false);
+  const [tableList, setTableList] = useState(tables);
+  const [newNumber, setNewNumber] = useState('');
+  const [newCapacity, setNewCapacity] = useState('4');
 
-  const filteredTables = tables.filter((t) =>
+  const handleAddTable = () => {
+    if (!newNumber.trim()) return;
+    const table = {
+      id: `t${Date.now()}`,
+      number: newNumber.trim(),
+      capacity: Math.max(1, parseInt(newCapacity) || 4),
+      status: 'available',
+      branchId: 'b1',
+      currentOrder: null,
+      server: null,
+      startTime: null,
+      bill: 0,
+    };
+    setTableList([...tableList, table]);
+    setNewNumber(''); setNewCapacity('4');
+    setShowAddModal(false);
+  };
+
+  const filteredTables = tableList.filter((t) =>
     selectedStatus === 'all' || t.status === selectedStatus
   );
 
@@ -59,7 +83,7 @@ export function Tables() {
             ]}
             size="sm"
           />
-          <Button onClick={() => _setShowAddModal(true)} leftIcon={<Plus size={14} />}>Add Table</Button>
+          <Button onClick={() => setShowAddModal(true)} leftIcon={<Plus size={14} />}>Add Table</Button>
         </div>
       </div>
 
@@ -109,7 +133,7 @@ export function Tables() {
         </div>
         <div className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-5 gap-4">
           {filteredTables.map((table, i) => {
-            const config = statusConfig[table.status];
+            const config = getStatusConfig(table.status);
             const borderColors: Record<string, string> = {
               available: 'var(--color-success)',
               occupied: 'var(--color-warning)',
@@ -145,7 +169,7 @@ export function Tables() {
                   )}
                 </div>
                 <div className="absolute top-2 right-2">
-                  <Badge variant={config!.color} dot>{config!.label}</Badge>
+                  <Badge variant={config.color} dot>{config.label}</Badge>
                 </div>
                 {table.status === 'occupied' && table.bill > 0 && (
                   <div className="absolute bottom-2 left-2 right-2">
@@ -217,7 +241,7 @@ export function Tables() {
           <div className="space-y-6">
             <div className="text-center p-6 rounded-xl bg-glass border border-default">
               <p className="text-4xl mb-2">{selectedTable.status === 'occupied' ? '🪑' : selectedTable.status === 'reserved' ? '📋' : '✓'}</p>
-              <Badge variant={statusConfig[selectedTable.status].color} dot>{statusConfig[selectedTable.status].label}</Badge>
+              <Badge variant={getStatusConfig(selectedTable.status).color} dot>{getStatusConfig(selectedTable.status).label}</Badge>
               <p className="text-xs mt-2" style={{ color: 'var(--color-text-muted)' }}>{selectedTable.capacity} seats</p>
             </div>
 
@@ -257,6 +281,24 @@ export function Tables() {
           </div>
         ) : null}
       </Drawer>
+
+      {/* Add Table Modal */}
+      <Modal
+        open={showAddModal}
+        onOpenChange={setShowAddModal}
+        title="Add Table"
+        description="Add a new table to the floor plan"
+        size="sm"
+      >
+        <div className="space-y-4 mt-2">
+          <Input label="Table Number" placeholder="e.g. C5" value={newNumber} onChange={(e) => setNewNumber(e.target.value)} />
+          <Input label="Capacity (seats)" type="number" min={1} placeholder="4" value={newCapacity} onChange={(e) => setNewCapacity(e.target.value)} />
+          <div className="flex justify-end gap-3 pt-2">
+            <Button variant="secondary" onClick={() => setShowAddModal(false)}>Cancel</Button>
+            <Button onClick={handleAddTable} disabled={!newNumber.trim()}>Add Table</Button>
+          </div>
+        </div>
+      </Modal>
     </div>
   );
 }

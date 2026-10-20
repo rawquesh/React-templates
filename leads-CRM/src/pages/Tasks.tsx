@@ -1,6 +1,5 @@
 import { useState, useMemo } from "react";
-import { motion } from "framer-motion";
-import { Plus, CheckCircle, Clock, AlertCircle, Calendar, User, MoreHorizontal } from "lucide-react";
+import {Plus, Clock, AlertCircle, MoreHorizontal} from "lucide-react";
 import { AppShell } from "@/components/layout/AppShell";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Card } from "@/components/ui/Card";
@@ -148,7 +147,7 @@ export function TasksPage() {
 							{tab === "completed" ? "Completed Tasks" : "Upcoming"}
 						</h3>
 						<div className="space-y-2">
-							{filtered.map((task) => (
+							{(tab === "pending" ? upcomingTasks : filtered).map((task) => (
 								<TaskRow key={task.id} task={task} priorityColors={priorityColors} priorityBadge={priorityBadge} />
 							))}
 						</div>
@@ -203,7 +202,7 @@ function TaskRow({
 					<p className="text-xs text-(--color-text-muted) mt-0.5">{task.description}</p>
 				</div>
 				<div className="flex items-center gap-3 shrink-0">
-					<Badge variant={priorityBadge[task.priority]} size="sm">{task.priority}</Badge>
+					<Badge variant={priorityBadge[task.priority] ?? "muted"} size="sm">{task.priority}</Badge>
 					<span className="text-xs text-(--color-text-muted)">{formatDate(task.dueDate)}</span>
 					<Avatar name={task.assignedTo.name} size="xs" color={task.assignedTo.color} />
 					<button className="p-1 rounded-lg hover:bg-(--color-bg-tertiary) transition-colors">

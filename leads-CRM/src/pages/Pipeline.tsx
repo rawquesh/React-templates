@@ -2,27 +2,18 @@ import { useState, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
 	Plus,
-	Filter,
-	DollarSign,
 	Calendar,
-	User,
-	ChevronDown,
-	MoreHorizontal,
-	Star,
-	Clock,
-	ArrowUpRight,
+	
 } from "lucide-react";
 import { AppShell } from "@/components/layout/AppShell";
 import { PageHeader } from "@/components/layout/PageHeader";
-import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
-import { Badge } from "@/components/ui/Badge";
 import { Avatar } from "@/components/ui/Avatar";
 import { Modal } from "@/components/ui/Modal";
 import { Input, Select, Textarea } from "@/components/ui/Input";
 import { deals, teamMembers } from "@/data/mockData";
 import { dealStages } from "@/config/theme";
-import { formatCurrency, formatDate, formatRelativeDate } from "@/utils/formatters";
+import {formatCurrency, formatDate} from "@/utils/formatters";
 
 const stages = [
 	{ id: "new", label: "New", color: "#3b82f6" },
@@ -51,7 +42,8 @@ export function PipelinePage() {
 		const map: Record<string, typeof deals> = {};
 		stages.forEach((s) => { map[s.id] = []; });
 		filteredDeals.forEach((deal) => {
-			if (map[deal.stage]) map[deal.stage].push(deal);
+			const bucket = map[deal.stage];
+			if (bucket) bucket.push(deal);
 		});
 		return map;
 	}, [filteredDeals]);
@@ -108,6 +100,13 @@ export function PipelinePage() {
 								<option key={o.id} value={o.id}>{o.name}</option>
 							))}
 						</select>
+						<input
+							type="number"
+							placeholder="Min value $"
+							value={minValue}
+							onChange={(e) => setMinValue(e.target.value)}
+							className="h-8 w-32 px-3 text-sm rounded-lg border border-(--color-border) bg-(--color-surface) text-(--color-text-secondary) focus:outline-none focus:ring-2 focus:ring-(--color-primary)"
+						/>
 					</div>
 				</div>
 

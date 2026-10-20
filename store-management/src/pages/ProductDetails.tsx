@@ -1,19 +1,12 @@
 import { useState } from 'react';
 import { useParams } from 'react-router';
 import {
-  ArrowLeft,
   Save,
   Eye,
   Image,
   DollarSign,
-  Package,
-  Truck,
-  Search,
-  Tag,
   Plus,
   X,
-  ChevronUp,
-  ChevronDown,
 } from 'lucide-react';
 import { Button } from '../components/ui/Button';
 import { Badge } from '../components/ui/Badge';
@@ -21,7 +14,6 @@ import { Card } from '../components/ui/Card';
 import { Input, Textarea } from '../components/ui/Input';
 import { Toggle } from '../components/ui/Toggle';
 import { Breadcrumbs } from '../components/ui/Breadcrumbs';
-import { Avatar } from '../components/ui/Avatar';
 import { products, productCategories } from '../data/products';
 import { useToast } from '../components/ui/Toast';
 

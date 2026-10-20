@@ -1,5 +1,4 @@
 import { useState, useMemo } from 'react';
-import { Link } from 'react-router';
 import {
   Plus,
   Grid,
@@ -21,7 +20,6 @@ import { PageHeader } from '../components/ui/FilterBar';
 import { Modal } from '../components/ui/Modal';
 import { useToast } from '../components/ui/Toast';
 import { products, productCategories, productStats, type Product } from '../data/products';
-import { exportToCSV } from '../utils/export';
 
 const PAGE_SIZE = 12;
 
