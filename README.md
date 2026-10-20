@@ -26,14 +26,27 @@ Try the interactive previews running directly in production:
 
 ---
 
+## 📸 Showcase
+
+| FitCore Admin ([Live Demo](https://gym-dashboard.up.railway.app/)) | Leads CRM ([Live Demo](https://leads-crm.up.railway.app/)) |
+|---|---|
+| [![FitCore Admin](./assets/fitcore/Fitcore%20Cover%20Images.png)](https://gym-dashboard.up.railway.app/) | [![Leads CRM](./assets/LeadsCRM/LeadsCRM%20Cover%20Image.png)](https://leads-crm.up.railway.app/) |
+
+| ServaTable ([Live Demo](https://restaurant-menu.up.railway.app/)) | Auralis Care ([Live Demo](https://salon-manager.up.railway.app/)) | StoreFlow ([Live Demo](https://store-management.up.railway.app/)) |
+|---|---|---|
+| [![ServaTable](./assets/restaurant/restaurant%20Cover%20Image.png)](https://restaurant-menu.up.railway.app/) | [![Auralis Care](./assets/auralis%20care/salon%20Cover%20Image.png)](https://salon-manager.up.railway.app/) | [![StoreFlow](./assets/storeflow/storeflow%20cover%20image.png)](https://store-management.up.railway.app/) |
+
+More preview screenshots for each template live in the [`assets/`](./assets) folder.
+
+---
+
 ## 🌟 Why React Templates?
 
-Most admin template collections give you a single generic dashboard with placeholder cards. These are **five complete, domain-specific applications** — each one models a real business vertical with realistic pages, workflows, and data:
+Most template packs are one generic dashboard with the labels swapped. This repo is the opposite: **five complete applications, each built around a real business** — a gym, a sales team, a restaurant, a salon, a retail store — with the pages, workflows, and data those businesses actually run on.
 
-- **No backend needed**: every template ships with rich, realistic mock data. Clone it, run `pnpm dev`, and you're looking at a working product — no API keys, no database, no server.
-- **Three themes per app**: each template includes 3 fully-designed themes (light, dark, and mixed) switchable at runtime — a great starting point for white-labeling.
-- **Type-safe from the ground up**: strict TypeScript (`exactOptionalPropertyTypes`, `noUncheckedIndexedAccess`, `noUnusedLocals`) with zero errors and clean production builds across all five projects.
-- **Real workflows, not placeholders**: Kanban pipelines, kitchen display boards, class scheduling, QR-ready restaurant menus, CSV exports — the interactions actually work.
+- **A working product, not a mockup** — clone it, `pnpm install`, `pnpm dev`. Every button, modal, filter, and board works against rich built-in mock data. No backend, no API keys, no setup.
+- **Built to be rebranded** — each app ships three full themes (light, dark, duo) on a runtime switcher, with branding and theme tokens in a single config file per project.
+- **Code you can build on** — React 19 and strict TypeScript across all five projects: zero type errors, clean production builds, and mock data as plain typed objects, ready to swap for a real API.
 
 ---
 
@@ -57,20 +70,6 @@ React 19, Vite 8, TypeScript 6 (strictest settings), Tailwind CSS 3/4, React Rou
 
 ### 5. Working Interactions
 Sortable tables, filter bars, add/edit modals, Kanban boards, detail drawers, search with pagination, CSV export, theme switchers, login screens — the buttons do things. During the open-source cleanup every dead button and unwired control was either wired up or removed.
-
----
-
-## 📸 Showcase
-
-| FitCore Admin ([Live Demo](https://gym-dashboard.up.railway.app/)) | Leads CRM ([Live Demo](https://leads-crm.up.railway.app/)) |
-|---|---|
-| [![FitCore Admin](./assets/fitcore/Fitcore%20Cover%20Images.png)](https://gym-dashboard.up.railway.app/) | [![Leads CRM](./assets/LeadsCRM/LeadsCRM%20Cover%20Image.png)](https://leads-crm.up.railway.app/) |
-
-| ServaTable ([Live Demo](https://restaurant-menu.up.railway.app/)) | Auralis Care ([Live Demo](https://salon-manager.up.railway.app/)) | StoreFlow ([Live Demo](https://store-management.up.railway.app/)) |
-|---|---|---|
-| [![ServaTable](./assets/restaurant/restaurant%20Cover%20Image.png)](https://restaurant-menu.up.railway.app/) | [![Auralis Care](./assets/auralis%20care/salon%20Cover%20Image.png)](https://salon-manager.up.railway.app/) | [![StoreFlow](./assets/storeflow/storeflow%20cover%20image.png)](https://store-management.up.railway.app/) |
-
-More preview screenshots for each template live in the [`assets/`](./assets) folder.
 
 ---
 
