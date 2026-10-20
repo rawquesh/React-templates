@@ -40,16 +40,6 @@ More preview screenshots for each template live in the [`assets/`](./assets) fol
 
 ---
 
-## 🌟 Why React Templates?
-
-Most template packs are one generic dashboard with the labels swapped. This repo is the opposite: **five complete applications, each built around a real business** — a gym, a sales team, a restaurant, a salon, a retail store — with the pages, workflows, and data those businesses actually run on.
-
-- **A working product, not a mockup** — clone it, `pnpm install`, `pnpm dev`. Every button, modal, filter, and board works against rich built-in mock data. No backend, no API keys, no setup.
-- **Built to be rebranded** — each app ships three full themes (light, dark, duo) on a runtime switcher, with branding and theme tokens in a single config file per project.
-- **Code you can build on** — React 19 and strict TypeScript across all five projects: zero type errors, clean production builds, and mock data as plain typed objects, ready to swap for a real API.
-
----
-
 ## 🚀 Key Features
 
 ### 1. Five Complete Business Verticals
@@ -134,3 +124,119 @@ Retail store orders, inventory & customer management.
 ---
 
 ## 🏗️ Repository Structure
+
+```
+React-templates/
+├── gym-dashboard/        # FitCore Admin — gym management
+│   ├── src/
+│   │   ├── pages/        # 13 pages (Login, Dashboard, Members, ...)
+│   │   ├── components/   # UI primitives (Radix-based) + layout
+│   │   ├── contexts/     # Theme + Auth providers
+│   │   └── data/         # Typed mock data
+│   ├── tailwind.config.js
+│   ├── playwright.config.ts
+│   └── package.json
+├── leads-CRM/            # Leads CRM — agency sales pipeline
+│   ├── src/
+│   │   ├── pages/        # 13 pages, lazy-loaded
+│   │   ├── config/       # branding.ts + theme.ts (rebrand here)
+│   │   ├── context/      # Theme + Sidebar providers
+│   │   └── data/         # Typed mock data
+│   └── package.json
+├── restaurant-menu/      # ServaTable — restaurant operations
+│   ├── src/
+│   │   ├── pages/        # 14 pages incl. Kitchen KDS
+│   │   ├── config/       # appConfig.ts
+│   │   ├── theme/        # themes.ts (3 themes)
+│   │   └── data/         # Typed mock data
+│   └── package.json
+├── salon-manager/        # Auralis Care — salon & spa
+│   ├── src/
+│   │   ├── pages/        # 12 pages
+│   │   ├── config/       # appConfig.tsx
+│   │   ├── theme/        # themeTokens.ts + themeContext
+│   │   └── data/         # Typed mock data
+│   └── package.json
+├── store-management/     # StoreFlow — retail management
+│   ├── src/
+│   │   ├── pages/        # 11 pages
+│   │   ├── config/       # theme.ts (all-in-one config)
+│   │   └── data/         # analytics + typed mock data
+│   └── package.json
+├── assets/               # Cover art & preview screenshots per template
+├── LICENSE               # MIT
+└── README.md
+```
+
+Each template is **fully independent** — its own `package.json`, its own dependencies, its own dev server. There is no shared code between them and no backend to run.
+
+---
+
+## 💻 System Requirements
+
+- **Node.js** 20+ (22 recommended)
+- **pnpm** 10 (`npm i -g pnpm`)
+- A modern browser — that's it. No databases, no API keys, no environment files.
+
+---
+
+## ⚡ Quick Start
+
+```bash
+# 1. Clone the repo
+git clone https://github.com/rawquesh/React-templates.git
+cd React-templates
+
+# 2. Pick a template and install
+cd store-management
+pnpm install
+
+# 3. Run it
+pnpm dev
+```
+
+Open the URL Vite prints (usually `http://localhost:5173`). Repeat for any other template — each runs standalone on its own port.
+
+**Production build:**
+
+```bash
+pnpm build        # type-checks are clean; outputs to dist/
+```
+
+---
+
+## 🎨 Customization
+
+Every template is built to be rebranded without touching components:
+
+| Template | Rebrand here | What to change |
+|---|---|---|
+| FitCore Admin | `src/contexts/ThemeContext.tsx`, `src/data/mockData.ts` | theme list, gym name, members/plans |
+| Leads CRM | `src/config/branding.ts` | app name, tagline, logo text, default theme |
+| ServaTable | `src/config/appConfig.ts`, `src/theme/themes.ts` | restaurant name, currency, tax rate, theme tokens |
+| Auralis Care | `src/config/appConfig.tsx`, `src/theme/themeTokens.ts` | business name, services, hours, theme palettes |
+| StoreFlow | `src/config/theme.ts` | store name, address, currency, colors, layout |
+
+To connect a real backend later, replace the `src/data/mockData.ts` exports in any template with API calls — the pages consume plain typed objects, so the UI layer doesn't care where they come from.
+
+---
+
+## ✅ Verification
+
+All five templates were audited before open-sourcing. Each one:
+
+- passes `tsc` with **zero errors** under strict settings (`exactOptionalPropertyTypes`, `noUncheckedIndexedAccess`, `noUnusedLocals`/`noUnusedParameters`),
+- produces a clean `vite build`,
+- had dead controls fixed: unwired "Add" buttons now open working modals (ServaTable staff/tables, FitCore member actions), stubbed theme switchers wired to the real theme context (Leads CRM), broken select-all checkboxes repaired, and schedule navigation that ignored its own state fixed (Auralis Care).
+
+```bash
+cd <template>
+./node_modules/.bin/tsc -b --force   # 0 errors
+./node_modules/.bin/vite build       # clean build
+```
+
+---
+
+## 📄 License
+
+MIT — see [LICENSE](LICENSE). Use these templates in personal and commercial projects freely.
